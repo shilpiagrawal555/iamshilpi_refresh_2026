@@ -1,0 +1,663 @@
+// Get all sidebar buttons
+const sidebarButtons = document.querySelectorAll('.sidebar-btn');
+const contentArea = document.getElementById('contentArea');
+const mainContent = document.querySelector('.main-content');
+const profileImage = document.getElementById('profileImage');
+const profileImageContainer = document.querySelector('.profile-image-container');
+
+// Category display names and images
+const categoryData = {
+    write: {
+        name: "I write",
+        image: "images/write.jpg"
+    },
+    build: {
+        name: "I build stuff",
+        image: "images/build.jpg"
+    },
+    paint: {
+        name: "I paint",
+        image: "images/paint.jpg"
+    },
+    travel: {
+        name: "I travel",
+        image: "images/travel.jpg"
+    },
+    comedy: {
+        name: "I do standup comedy",
+        image: "images/comedy.jpg"
+    },
+    dance: {
+        name: "I dance",
+        image: "images/dance.jpg"
+    },
+    readwatch: {
+        name: "I read/watch",
+        image: "images/readwatch.jpg"
+    },
+    brag: {
+        name: "I brag",
+        image: "images/brag.jpg"
+    }
+};
+
+// Default profile image
+const defaultImage = "profile.jpg";
+const profileImageLeft = "profile-left.jpg"; // Face looking left
+const profileImageRight = "profile-right.jpg"; // Face looking right
+const profileImageFront = "profile.jpg"; // Face looking front (same photo as default)
+const profileImageUp = "profile-up.jpg"; // Face looking up
+const profileImageDown = "profile-down.jpg"; // Face looking down
+let currentCategory = null;
+
+// Preload the cursor-tracking face images so the first switch doesn't flicker
+[profileImageLeft, profileImageRight, profileImageUp, profileImageDown].forEach(src => {
+    new Image().src = src;
+});
+
+// Helper function to get category name
+function getCategoryName(category) {
+    return categoryData[category]?.name || category;
+}
+
+// Function to show profile picture (default state)
+function showProfile() {
+    currentCategory = null;
+    // Remove active class from all buttons
+    sidebarButtons.forEach(btn => btn.classList.remove('active'));
+    
+    // Move image back to content area
+    const leftSidebar = document.querySelector('.sidebar-left');
+    const stickyHeader = leftSidebar.querySelector('.sidebar-sticky-header');
+    if (stickyHeader) {
+        stickyHeader.remove();
+    }
+    
+    contentArea.innerHTML = `
+        <div class="profile-image-container">
+            <img src="${defaultImage}" alt="Profile Picture" class="profile-image" id="profileImage" onerror="this.style.display='none'">
+        </div>
+    `;
+    contentArea.classList.remove('has-content');
+    mainContent.classList.remove('content-view');
+    
+    // Setup mouse tracking for interactive profile image only on desktop
+    if (!isMobileDevice()) {
+        setupProfileImageInteraction();
+    }
+}
+
+// Global mouse move handler for interactive profile image
+let profileImageMouseHandler = null;
+let profileImageMouseLeaveHandler = null;
+
+// Function to check if device is mobile
+function isMobileDevice() {
+    // Treat anything <= 768px wide as "mobile" (real phones + browser responsive mode)
+    return window.innerWidth <= 768;
+}
+
+// Function to setup interactive profile image based on cursor position
+function setupProfileImageInteraction() {
+    // Don't setup interactive images on mobile - always use default
+    if (isMobileDevice()) {
+        // Remove existing handlers if any (e.g. window resized from desktop to mobile)
+        if (profileImageMouseHandler) {
+            document.removeEventListener('mousemove', profileImageMouseHandler);
+            profileImageMouseHandler = null;
+        }
+        if (profileImageMouseLeaveHandler) {
+            document.documentElement.removeEventListener('mouseleave', profileImageMouseLeaveHandler);
+            profileImageMouseLeaveHandler = null;
+        }
+        if (window._profileImageBlurHandler) {
+            window.removeEventListener('blur', window._profileImageBlurHandler);
+            window._profileImageBlurHandler = null;
+        }
+        // Ensure default image is shown
+        const profileImage = document.getElementById('profileImage');
+        if (profileImage) {
+            profileImage.src = defaultImage;
+            profileImage.alt = "Profile Picture";
+        }
+        return;
+    }
+    
+    // Remove existing handlers if any
+    if (profileImageMouseHandler) {
+        document.removeEventListener('mousemove', profileImageMouseHandler);
+    }
+    if (profileImageMouseLeaveHandler) {
+        document.documentElement.removeEventListener('mouseleave', profileImageMouseLeaveHandler);
+    }
+    if (window._profileImageBlurHandler) {
+        window.removeEventListener('blur', window._profileImageBlurHandler);
+        window._profileImageBlurHandler = null;
+    }
+    
+    profileImageMouseHandler = function(e) {
+        // On mobile, always show default image and do nothing
+        if (isMobileDevice()) {
+            const mobileImg = document.getElementById('profileImage');
+            if (mobileImg && !mobileImg.src.includes(defaultImage)) {
+                mobileImg.src = defaultImage;
+                mobileImg.alt = "Profile Picture";
+            }
+            return;
+        }
+
+        // Only work on home page (when not in content view)
+        if (mainContent.classList.contains('content-view')) {
+            return;
+        }
+        
+        const profileImage = document.getElementById('profileImage');
+        if (!profileImage) return;
+        
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const centerX = viewportWidth / 2;
+        const centerY = viewportHeight / 2;
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+        
+        // Get current image filename
+        const currentSrc = profileImage.src;
+        
+        // Define zone boundaries (using 30% threshold from center for each direction)
+        const leftThreshold = viewportWidth * 0.3;
+        const rightThreshold = viewportWidth * 0.7;
+        const topThreshold = viewportHeight * 0.3;
+        const bottomThreshold = viewportHeight * 0.7;
+        
+        let newImage = defaultImage;
+        let newAlt = "Profile Picture";
+        
+        // Determine which zone the cursor is in
+        // Horizontal zones (left/right) take priority over vertical zones (up/down)
+        if (mouseX < leftThreshold) {
+            // Left zone - face looking left (priority)
+            newImage = profileImageLeft;
+            newAlt = "Profile Picture - Looking Left";
+        } else if (mouseX > rightThreshold) {
+            // Right zone - face looking right (priority)
+            newImage = profileImageRight;
+            newAlt = "Profile Picture - Looking Right";
+        } else if (mouseY < topThreshold) {
+            // Top zone - face looking up (less priority)
+            newImage = profileImageUp;
+            newAlt = "Profile Picture - Looking Up";
+        } else if (mouseY > bottomThreshold) {
+            // Bottom zone - face looking down (less priority)
+            newImage = profileImageDown;
+            newAlt = "Profile Picture - Looking Down";
+        } else {
+            // Center zone - face looking front
+            newImage = profileImageFront;
+            newAlt = "Profile Picture - Looking Front";
+        }
+        
+        // Update image if different
+        if (!currentSrc.includes(newImage)) {
+            profileImage.src = newImage;
+            profileImage.alt = newAlt;
+        }
+    };
+    
+    // Handler to reset to default image when mouse leaves the document/viewport
+    profileImageMouseLeaveHandler = function(e) {
+        // Only reset on desktop and home page
+        if (isMobileDevice()) {
+            return;
+        }
+        
+        // Only work on home page (when not in content view)
+        if (mainContent.classList.contains('content-view')) {
+            return;
+        }
+        
+        // Reset to default image when mouse leaves the document
+        const profileImage = document.getElementById('profileImage');
+        if (profileImage && !profileImage.src.includes(defaultImage)) {
+            profileImage.src = defaultImage;
+            profileImage.alt = "Profile Picture";
+        }
+    };
+    
+    // Handler for when window loses focus (user switches tabs, clicks outside, etc.)
+    const windowBlurHandler = function() {
+        if (isMobileDevice()) {
+            return;
+        }
+        if (mainContent.classList.contains('content-view')) {
+            return;
+        }
+        const profileImage = document.getElementById('profileImage');
+        if (profileImage && !profileImage.src.includes(defaultImage)) {
+            profileImage.src = defaultImage;
+            profileImage.alt = "Profile Picture";
+        }
+    };
+    
+    document.addEventListener('mousemove', profileImageMouseHandler);
+    // Use mouseleave on document.documentElement to detect when mouse leaves the entire page
+    document.documentElement.addEventListener('mouseleave', profileImageMouseLeaveHandler);
+    // Also listen for window blur to catch tab switches
+    window.addEventListener('blur', windowBlurHandler);
+    
+    // Store blur handler reference for cleanup (attach to window object for access)
+    window._profileImageBlurHandler = windowBlurHandler;
+}
+
+// Keep behavior correct when resizing between desktop and mobile
+window.addEventListener('resize', () => {
+    if (isMobileDevice()) {
+        // On mobile: remove handlers and force default image
+        if (profileImageMouseHandler) {
+            document.removeEventListener('mousemove', profileImageMouseHandler);
+            profileImageMouseHandler = null;
+        }
+        if (profileImageMouseLeaveHandler) {
+            document.documentElement.removeEventListener('mouseleave', profileImageMouseLeaveHandler);
+            profileImageMouseLeaveHandler = null;
+        }
+        if (window._profileImageBlurHandler) {
+            window.removeEventListener('blur', window._profileImageBlurHandler);
+            window._profileImageBlurHandler = null;
+        }
+        const img = document.getElementById('profileImage');
+        if (img) {
+            img.src = defaultImage;
+            img.alt = "Profile Picture";
+        }
+    } else {
+        // On desktop: if we're on the home view, ensure interaction is active
+        if (!mainContent.classList.contains('content-view')) {
+            setupProfileImageInteraction();
+        }
+    }
+});
+
+// Make showProfile globally accessible for onclick
+window.showProfile = showProfile;
+
+// Function to render content for a category
+// afterRender (optional) runs once the list is in place - used by the router
+// to open an article straight from a shared link.
+function renderContent(category, afterRender) {
+    const items = contentData[category] || [];
+    const categoryInfo = categoryData[category] || { name: category, image: defaultImage };
+    const categoryName = categoryInfo.name;
+    const categoryImage = categoryInfo.image || defaultImage;
+
+    const isMobile = isMobileDevice();
+
+    // Scroll to top smoothly
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+    // 📱 Mobile layout: image + title + content, no sidebars
+    if (isMobile) {
+        if (items.length === 0) {
+            contentArea.innerHTML = `
+                <div class="mobile-sticky-header">
+                    <div class="mobile-section-hero">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                    </div>
+                    <div class="mobile-section-title">${categoryName}</div>
+                </div>
+                <div class="welcome-message">
+                    <p>No content available yet. Check back soon!</p>
+                </div>
+            `;
+        } else {
+            let contentHTML = `
+                <div class="mobile-sticky-header">
+                    <div class="mobile-section-hero">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                    </div>
+                    <div class="mobile-section-title">${categoryName}</div>
+                </div>
+                <div class="content-items">
+            `;
+
+            items.forEach((item, index) => {
+                const itemUrl = item.url || item.link || '#';
+                contentHTML += `
+                    <div class="content-item" data-url="${itemUrl}" data-index="${index}">
+                        <div class="item-header">
+                            <div class="item-title">${item.title}</div>
+                            <div class="item-date">${item.date}</div>
+                            <div class="item-source">${item.source}</div>
+                        </div>
+                        <div class="item-description">${item.description}</div>
+                    </div>
+                `;
+            });
+
+            contentHTML += `</div>`;
+            contentArea.innerHTML = contentHTML;
+
+            // Add click handlers to content items
+            const contentItems = contentArea.querySelectorAll('.content-item');
+            contentItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    goTo(`${category}/${getItemSlug(items[index], index)}`);
+                });
+            });
+        }
+
+        // Expand layout for content viewing
+        contentArea.classList.add('has-content');
+        mainContent.classList.add('content-view');
+        // Scroll entire page to top after layout has updated
+        requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        if (afterRender) afterRender();
+        return;
+    }
+
+    // 💻 Desktop layout: image + header in left sidebar, content in center
+    // Move profile picture + category name into a single floating (sticky)
+    // block at the top of the sidebar, so they stay in view while the button
+    // list below is tall enough to need page scrolling.
+    const leftSidebar = document.querySelector('.sidebar-left');
+    let stickyHeader = leftSidebar.querySelector('.sidebar-sticky-header');
+    if (!stickyHeader) {
+        stickyHeader = document.createElement('div');
+        stickyHeader.className = 'sidebar-sticky-header';
+        leftSidebar.insertBefore(stickyHeader, leftSidebar.firstChild);
+    }
+
+    const existingImgContainer = contentArea.querySelector('.profile-image-container')
+        || stickyHeader.querySelector('.profile-image-container');
+
+    // Move image from content area to sidebar, or create new one with category-specific image
+    if (existingImgContainer) {
+        // Update the image source to the category-specific image
+        const img = existingImgContainer.querySelector('img');
+        if (img) {
+            img.src = categoryImage;
+            img.alt = categoryName;
+        }
+        stickyHeader.insertBefore(existingImgContainer, stickyHeader.firstChild);
+    } else {
+        const imgContainer = document.createElement('div');
+        imgContainer.className = 'profile-image-container';
+        imgContainer.innerHTML = `<img src="${categoryImage}" alt="${categoryName}" class="profile-image sidebar-profile-image" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">`;
+        stickyHeader.insertBefore(imgContainer, stickyHeader.firstChild);
+    }
+
+    // Add (or update) the category name below the picture
+    let categoryHeader = stickyHeader.querySelector('.category-header-sidebar');
+    if (!categoryHeader) {
+        categoryHeader = document.createElement('div');
+        categoryHeader.className = 'category-header-sidebar';
+        stickyHeader.appendChild(categoryHeader);
+    }
+    categoryHeader.textContent = categoryName;
+    
+    // Scroll to top smoothly
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+    // Swaps the item list into the panel and expands the layout. If the panel
+    // is currently scrolled (mid-article), the caller smooth-scrolls it to top
+    // first and delays this so that scroll is actually visible before the old
+    // content is replaced, instead of instantly snapping.
+    const finishRender = () => {
+        if (items.length === 0) {
+            contentArea.innerHTML = `
+                <div class="welcome-message">
+                    <p>No content available yet. Check back soon!</p>
+                </div>
+            `;
+        } else {
+            let contentHTML = `
+                <div class="content-items">
+            `;
+
+            items.forEach((item, index) => {
+                const itemUrl = item.url || item.link || '#';
+                contentHTML += `
+                    <div class="content-item" data-url="${itemUrl}" data-index="${index}">
+                        <div class="item-header">
+                            <div class="item-title">${item.title}</div>
+                            <div class="item-date">${item.date}</div>
+                            <div class="item-source">${item.source}</div>
+                        </div>
+                        <div class="item-description">${item.description}</div>
+                    </div>
+                `;
+            });
+
+            contentHTML += `</div>`;
+            contentArea.innerHTML = contentHTML;
+
+            // Add click handlers to content items
+            const contentItems = contentArea.querySelectorAll('.content-item');
+            contentItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    goTo(`${category}/${getItemSlug(items[index], index)}`);
+                });
+            });
+        }
+
+        // Expand layout for content viewing
+        contentArea.classList.add('has-content');
+        mainContent.classList.add('content-view');
+
+        // Scroll entire page to top after layout has updated (so it sticks)
+        requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        if (afterRender) afterRender();
+    };
+
+    if (contentArea.scrollTop > 0) {
+        contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(finishRender, 300);
+    } else {
+        finishRender();
+    }
+}
+
+// Function to show individual item content
+async function showItemContent(item, category) {
+    let bodyHTML = "";
+
+    // 1) Prefer inline content field if present
+    if (item.content) {
+        bodyHTML = `
+            <div class="item-full-content">${item.content}</div>
+        `;
+    } 
+    // 2) If a local file path is provided, load it and inject
+    else if (item.file) {
+        try {
+            const response = await fetch(item.file);
+            let fileHTML = await response.text();
+            // Strip first <h1>...</h1> so we don't show duplicate title (title is in sticky header)
+            fileHTML = fileHTML.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '').trim();
+            bodyHTML = `
+                <div class="item-full-content">
+                    ${fileHTML}
+                </div>
+            `;
+        } catch (error) {
+            console.error("Error loading content file:", error);
+            bodyHTML = `
+                <div class="item-full-description">
+                    <p>Sorry, this content could not be loaded.</p>
+                    <p>${item.description || ""}</p>
+                </div>
+            `;
+        }
+    } 
+    // 3) Otherwise, fall back to external URL + description if available
+    else if (item.url && item.url !== "#") {
+        bodyHTML = `
+            <div class="item-full-description">${item.description}</div>
+            <div class="item-link">
+                <a href="${item.url}" target="_blank" class="external-link">Read full article →</a>
+            </div>
+        `;
+    } 
+    // 4) Final fallback to description only
+    else {
+        bodyHTML = `
+            <div class="item-full-description">${item.description}</div>
+        `;
+    }
+
+    // Only the back button floats while reading; title/date/source scroll
+    // normally with the article instead of taking up permanent sticky space.
+    const contentHTML = `
+        <div class="content-viewer">
+            <div class="back-to-list-sticky">
+                <button class="back-to-list-btn" onclick="goTo('${category}')">← Back to List</button>
+            </div>
+            <div class="item-content-header">
+                <div class="item-full-title">${item.title}</div>
+                <div class="item-meta">
+                    <span class="item-full-date">${item.date}</span>
+                    <span class="item-full-source">${item.source}</span>
+                </div>
+            </div>
+            <div class="item-content">
+                ${bodyHTML}
+            </div>
+        </div>
+    `;
+    
+    const swapIn = () => {
+        contentArea.innerHTML = contentHTML;
+    };
+
+    // If the panel is currently scrolled (browsing a long list), smooth-scroll
+    // it to top first so that motion is visible, then swap in the article.
+    if (contentArea.scrollTop > 0) {
+        contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(swapIn, 300);
+    } else {
+        swapIn();
+    }
+}
+
+// Make renderContent globally accessible for back button
+window.renderContent = renderContent;
+
+// ---- Routing: every view has its own URL hash ----
+//   (empty)                  -> home
+//   #write                   -> section list
+//   #write/confirmation-bias -> one article
+// so the browser Back/Forward buttons work and links can be shared.
+
+// Article slug: explicit `slug` in data.js, else the content file's name,
+// else its position in the list.
+function getItemSlug(item, index) {
+    if (item.slug) return item.slug;
+    if (item.file) return item.file.split('/').pop().replace(/\.html?$/i, '');
+    return String(index);
+}
+
+function goTo(path) {
+    if (path) {
+        location.hash = path; // fires hashchange -> route()
+    } else {
+        // Clear the hash entirely (location.hash = '' would leave a bare '#')
+        history.pushState(null, '', location.pathname + location.search);
+        route();
+    }
+}
+window.goTo = goTo;
+
+function route() {
+    const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
+
+    if (!category || !categoryData[category]) {
+        showProfile();
+        return;
+    }
+
+    const items = contentData[category] || [];
+    const index = slug ? items.findIndex((item, i) => getItemSlug(item, i) === slug) : -1;
+    const openItem = index >= 0 ? () => showItemContent(items[index], category) : null;
+
+    if (currentCategory !== category) {
+        // comedy/dance/readwatch/brag exist as two DOM nodes (one per sidebar,
+        // shown/hidden via CSS depending on view), so state is tracked by
+        // category name rather than by the specific node clicked.
+        sidebarButtons.forEach(btn =>
+            btn.classList.toggle('active', btn.getAttribute('data-category') === category));
+        currentCategory = category;
+        renderContent(category, openItem);
+    } else if (openItem) {
+        openItem();
+    } else {
+        renderContent(category);
+    }
+}
+
+window.addEventListener('hashchange', route);
+
+// Add click event listeners to all sidebar buttons
+sidebarButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const category = button.getAttribute('data-category');
+        // Toggle: clicking the currently active category goes back home
+        goTo(currentCategory === category ? '' : category);
+    });
+});
+
+// Mail icon: mailto: does nothing for people with no mail app set up (e.g.
+// Gmail-in-browser users), so also copy the address and confirm with a toast.
+// The link's default mailto still opens a mail app where one exists.
+function showToast(message) {
+    let toast = document.querySelector('.toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.setAttribute('role', 'status');
+        document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('visible');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => toast.classList.remove('visible'), 2500);
+}
+
+const emailLink = document.getElementById('emailLink');
+if (emailLink) {
+    emailLink.addEventListener('click', () => {
+        const email = emailLink.getAttribute('href').replace('mailto:', '');
+        const copied = () => showToast(`Email copied: ${email}`);
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(copied, () => showToast(email));
+        } else {
+            // Older browsers / non-https: fall back to a hidden textarea
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); copied(); } catch (e) { showToast(email); }
+            ta.remove();
+        }
+    });
+}
+
+// Keep the footer copyright year current
+const copyrightYear = document.getElementById('copyrightYear');
+if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
+// Initial view comes from the URL (home if there's no hash)
+route();
+
+

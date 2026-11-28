@@ -1,0 +1,1225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    /* No overflow-x here: html already clips horizontal overflow for the whole
+       page. Setting overflow-x alone on body too made the browser auto-compute
+       its overflow-y as a second, separate hidden scroll container nested
+       inside the real viewport - window.scrollTo() could never reach it, which
+       is why the page didn't land at the top when switching categories. */
+    width: 100%;
+    max-width: 100vw;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* No overflow-x here: html/body already clip horizontal overflow. Setting
+       overflow-x alone on this element made the browser auto-compute overflow-y
+       as a separate hidden scroll container, which the window.scrollTo(0) calls
+       in script.js could never reach - that's what caused the scroll-position bug. */
+    padding-top: 70px; /* space for fixed header */
+}
+
+/* Header */
+.header {
+    padding: 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-left: 0;
+    position: relative;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.home-btn {
+    color: #333;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    /* Taken out of the flex flow so it doesn't eat into the width .social-links
+       centers within (that was pushing the nav links off-center to the right). */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 30px; /* Align with sidebar left edge (main-content padding) */
+}
+
+.home-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.home-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.social-link {
+    color: #333;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.social-link:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* Round social icons (like the old site) */
+.social-links {
+    align-items: center;
+}
+
+.social-icon {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.social-icon svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.social-icon:hover {
+    background-color: #333;
+    border-color: #333;
+    color: #fff;
+}
+
+/* Intro above the home grid */
+.intro {
+    text-align: center;
+    padding: 40px 20px 10px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-wrap: balance; /* even line lengths - no lonely last word */
+}
+
+.intro-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.intro-text {
+    font-size: 17px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* One sentence per line on desktop; each wraps evenly on its own on phones */
+.intro-text span {
+    display: block;
+}
+
+/* Section/article views fill the screen below the header, so no intro there */
+.container:has(.main-content.content-view) .intro {
+    display: none;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 400px 300px;
+    gap: 30px;
+    padding: 30px;
+    width: fit-content;
+    align-items: start;
+    margin: 0 auto;
+    position: relative;
+    transition: grid-template-columns 0.3s ease;
+    max-width: 100%;
+    /* The picture center is at 530px from grid start (300px sidebar + 30px gap + 200px half of center) */
+    /* Grid total width: 300 + 30 + 400 + 30 + 300 = 1060px */
+    /* Grid center is at 530px, which matches picture center, so margin: 0 auto centers both */
+}
+
+/* Expanded layout when showing content - all buttons on left, content on right */
+.main-content.content-view {
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: 1fr; /* single row takes full height so content-area can scroll inside */
+    max-width: 1400px;
+    width: 100%;
+    min-height: 0; /* allow grid to shrink so content-area gets a real height */
+    /* .main-content is a flex child of .container with flex:1 (flex-basis:0%)
+       at the base level. On a tall window where the sidebar's content is
+       shorter than the available viewport space, that flex-basis:0% let this
+       grid container's own content-driven intrinsic size win out over height/
+       max-height, shrinking it to fit the sidebar and leaving the content
+       panel (and page background) visibly cut short of the viewport bottom.
+       An explicit flex-basis here (no grow/shrink) gives it a reliable,
+       content-independent height instead. */
+    flex: 0 0 calc(100vh - 70px);
+    max-height: calc(100vh - 70px); /* cap height so content panel scrolls, not the page */
+    /* dvh = visible height excluding mobile browser bars (iOS Safari); older
+       browsers ignore these and keep the vh values above. */
+    flex: 0 0 calc(100dvh - 70px);
+    max-height: calc(100dvh - 70px);
+}
+
+.main-content.content-view .sidebar-right {
+    display: none;
+}
+
+.main-content:not(.content-view) .sidebar-left .sidebar-btn-right {
+    display: none;
+}
+
+/* Sidebars */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    /* Grid items default to min-height:auto, so without this the sidebar's
+       full content height (which can exceed the viewport) forces the whole
+       grid row to grow to match it - and since .content-area sizes itself to
+       100% of that same row, it was inheriting that oversized, unbounded
+       height too, instead of being properly capped and independently
+       scrollable. */
+    min-height: 0;
+}
+
+/* Pic + heading float together at the top of the sidebar as the page is
+   scrolled to reach lower buttons - top offset clears the fixed site header
+   (70px) plus a bit of breathing room, matching the layout's existing 20px
+   gap rhythm. Plain position:sticky, same approach as the mobile version, so
+   the motion is native-smooth. */
+.sidebar-left .sidebar-sticky-header {
+    position: sticky;
+    top: 90px;
+    z-index: 5;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 24px;
+    /* Forces its own compositing layer - without this, fast/abrupt scrolling
+       could leave stale content briefly painted behind the sticky element. */
+    will-change: transform;
+}
+
+/* Soft fade instead of a hard edge where the floating header ends and the
+   scrollable button list begins - reads as "floating over", not "cut off". */
+.sidebar-left .sidebar-sticky-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24px;
+    background: linear-gradient(to bottom, #f5f5f5, transparent);
+    pointer-events: none;
+}
+
+/* Profile image in sidebar (when content is shown) - capped height so it
+   doesn't dominate the viewport, leaving more of the button list visible
+   and legible as something you can scroll through. */
+.sidebar .profile-image-container {
+    width: 100%;
+    max-height: 220px;
+    margin-bottom: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .profile-image,
+.sidebar .sidebar-profile-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Category header in sidebar */
+.category-header-sidebar {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    text-align: left;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.sidebar-btn {
+    padding: 25px 30px;
+    background-color: #fff;
+    border: 2px solid #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: left;
+    transition: all 0.3s ease;
+    color: #333;
+    width: 100%;
+    position: relative;
+}
+
+
+.sidebar-btn:hover {
+    background-color: #333;
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.sidebar-right .sidebar-btn:hover {
+    transform: translateX(-5px);
+}
+
+.sidebar-btn.active {
+    background-color: #333;
+    color: #fff;
+}
+
+/* Content Area */
+.content-area {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    overflow-y: visible;
+    max-height: none;
+}
+
+/* Content area when showing full content - use more screen space */
+.content-area.has-content {
+    max-height: calc(100vh - 100px);
+    min-height: calc(100vh - 100px);
+}
+
+/* Home page - fixed size image container */
+.content-area:not(.has-content) {
+    width: 400px;
+    height: 500px;
+    min-height: 500px;
+    max-height: 500px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Content view styles - content-area is the scroll container (header sticks inside this panel only) */
+.content-area.has-content {
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 30px;
+    min-height: 0; /* allow grid item to shrink so it becomes the scroll container */
+    height: 100%;
+    max-height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content viewer - just a flex wrapper; scrolling happens in content-area above */
+.content-viewer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: min-content; /* natural height so content-area scrolls */
+}
+
+.back-to-list-btn {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s;
+    font-family: inherit;
+    /* Elevated look now that it floats over content rather than sitting in a
+       full-width bar - reads clearly as "a floating control", not a mistake. */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.back-to-list-btn:hover {
+    background-color: #555;
+    transform: translateX(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* Just the button floats (as a small pill with its own shadow) rather than a
+   full-width bar - lighter, and title/date/source stay in normal flow below
+   it instead of competing for permanent sticky space. */
+.back-to-list-sticky {
+    position: sticky;
+    top: 20px;
+    z-index: 10;
+    width: fit-content;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+    /* Forces its own compositing layer - without this, fast/abrupt scrolling
+       could leave stale content briefly painted behind the sticky element. */
+    will-change: transform;
+}
+
+.item-content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.item-content {
+    width: 100%;
+    padding: 12px 30px 30px 0;
+    background-color: #fff;
+    border-radius: 0 0 8px 8px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Style HTML content from files */
+.item-full-content h1 {
+    display: none; /* Hide h1 in content since we show title in sticky header */
+}
+
+.item-full-content h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.item-full-content h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.item-full-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.item-full-content ul,
+.item-full-content ol {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+    padding-left: 30px;
+}
+
+.item-full-content li {
+    margin-bottom: 10px;
+}
+
+.item-full-content a {
+    color: #333;
+    text-decoration: underline;
+}
+
+.item-full-content a:hover {
+    color: #000;
+}
+
+.item-full-content blockquote {
+    border-left: 4px solid #333;
+    padding-left: 20px;
+    margin: 30px 0;
+    font-style: italic;
+    color: #555;
+}
+
+.item-full-content figure {
+    margin: 30px 0;
+}
+
+.item-full-content cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 16px;
+    color: #666;
+    font-style: normal;
+}
+
+.item-full-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.item-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.item-full-date {
+    font-weight: 500;
+}
+
+.item-full-source {
+    font-style: italic;
+}
+
+.item-full-content {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.item-full-content p {
+    margin-bottom: 20px;
+}
+
+.item-full-content h1,
+.item-full-content h2,
+.item-full-content h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.item-full-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.item-link {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.external-link {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.external-link:hover {
+    color: #666;
+    text-decoration: underline;
+}
+
+.profile-image-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Home page profile image - fixed size */
+.content-area:not(.has-content) .profile-image-container {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.profile-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+/* Home page profile image - fixed dimensions with consistent padding */
+.content-area:not(.has-content) .profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Category Header */
+.category-header {
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Content Items */
+.content-items {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+}
+
+.content-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.content-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #333;
+}
+
+.item-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+}
+
+.item-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.item-date {
+    font-size: 14px;
+    color: #666;
+    text-align: right;
+}
+
+.item-source {
+    font-size: 14px;
+    color: #666;
+    text-align: right;
+    font-style: italic;
+}
+
+.item-description {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Mobile content section layout helpers */
+.mobile-section-hero {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.mobile-section-image {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+
+.mobile-section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    display: block;
+    width: 100%;
+}
+
+/* Small confirmation message (e.g. "Email copied") */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translate(-50%, 20px);
+    background-color: #333;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 2000;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+}
+
+.toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Footer - home page only (content view fills the screen with its own panel) */
+.site-footer {
+    text-align: center;
+    padding: 20px 16px 30px;
+    font-size: 14px;
+    font-size: 13px;
+    color: #888;
+    display: flex;
+    flex-wrap: wrap; /* very narrow phones: wraps neatly instead of overflowing */
+    justify-content: center;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+.site-footer a {
+    color: #888;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+.main-content.content-view + .site-footer {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .header-content {
+        padding: 0 10px;
+    }
+    
+    .home-btn {
+        left: 20px;
+    }
+    
+    /* Flexible columns: fixed 250/350/250px tracks plus gaps needed 930px,
+       so on narrower windows the right sidebar was clipped off-screen. */
+    .main-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 350px) minmax(0, 1fr);
+        width: 100%;
+        gap: 20px;
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    /* The home photo box was a fixed 400px - wider than its 350px column. */
+    .content-area:not(.has-content) {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+        max-height: none;
+    }
+    
+    .main-content.content-view {
+        grid-template-columns: 250px 1fr;
+        max-width: 100%;
+    }
+
+    .sidebar-btn {
+        padding: 20px 25px;
+        font-size: 16px;
+    }
+    
+    .content-area {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 10px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    
+    .header-content {
+        padding: 0;
+        gap: 15px;
+        justify-content: center;
+    }
+    
+    .home-btn {
+        left: 0;
+        position: static;
+        transform: none;
+        margin-right: auto;
+    }
+    
+    .social-links {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .social-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .social-icon svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .social-link {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+    
+    .main-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        transform: none;
+        width: 100%;
+        padding: 15px 10px;
+        gap: 15px;
+        max-width: 100vw;
+    }
+    
+    /* Home page layout: photo on top, then all buttons below */
+    .sidebar-left {
+        order: 2;
+    }
+
+    .content-area {
+        order: 1;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* :not(.has-content) has higher specificity than the plain .content-area rule
+       above, so the 400x500 fixed home-page box must be overridden explicitly here
+       or it wins on mobile and overflows the viewport. */
+    .content-area:not(.has-content) {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+        max-height: none;
+        margin: 0 auto;
+    }
+
+    .sidebar-right {
+        order: 3;
+    }
+
+    .main-content.content-view {
+        grid-template-columns: 1fr;
+        /* Sidebars are hidden on mobile, so .content-area is the only grid item
+           and must occupy the height-capped row (matching desktop) - "auto 1fr"
+           let it auto-place into the unconstrained first row instead, which
+           silently broke it as a scroll container (nothing to make position:
+           sticky stick to, and the whole page scrolled instead of this panel). */
+        grid-template-rows: 1fr;
+    }
+
+    .sidebar {
+        flex-direction: column;
+        overflow-x: visible;
+        overflow-y: visible;
+        padding-bottom: 0;
+        gap: 15px;
+    }
+
+    .sidebar-btn {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 15px;
+    }
+
+    .sidebar-left .profile-image-container {
+        display: none;
+    }
+    
+    .category-header-sidebar {
+        display: none;
+    }
+
+    .content-area {
+        min-height: 300px;
+        padding: 15px;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .content-area.has-content {
+        padding: 15px;
+        display: block; /* Stack vertically on mobile content pages */
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    /* On mobile content pages, hide both sidebars so only image + section + articles remain */
+    .main-content.content-view .sidebar-left,
+    .main-content.content-view .sidebar-right {
+        display: none;
+    }
+
+    /* Mobile content page: ensure image, title, and articles stack vertically */
+    .main-content.content-view .content-area {
+        display: block;
+    }
+
+    /* Pic + heading stay in view while scrolling through the list, same idea
+       as the sticky "Back to List" bar - plain position:sticky, no scroll
+       listeners, so the motion is native-smooth rather than JS-driven. */
+    .main-content.content-view .mobile-sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background-color: #fff;
+        padding-bottom: 15px;
+        /* Forces its own compositing layer - without this, fast/abrupt
+           scrolling could leave stale content briefly painted behind it. */
+        will-change: transform;
+    }
+
+    /* Soft fade instead of a hard edge where the floating header ends and the
+       scrollable list begins - reads as "floating over", not "cut off". */
+    .main-content.content-view .mobile-sticky-header::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 20px;
+        background: linear-gradient(to bottom, #fff, transparent);
+        pointer-events: none;
+    }
+
+    .main-content.content-view .mobile-section-hero {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .main-content.content-view .mobile-section-image {
+        width: 100%;
+        max-height: 240px;
+        object-fit: cover;
+        display: block;
+        border-radius: 12px;
+    }
+
+    .main-content.content-view .mobile-section-title {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .main-content.content-view .content-items {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Hide right-side buttons on home view mobile */
+    .main-content:not(.content-view) .sidebar-left .sidebar-btn-right {
+        display: none;
+    }
+    
+    .main-content.content-view .sidebar-right {
+        display: none;
+    }
+    
+    .main-content:not(.content-view) .sidebar-left .sidebar-btn-right {
+        display: none;
+    }
+    
+    .content-item {
+        padding: 20px;
+    }
+    
+    .item-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .item-date,
+    .item-source {
+        text-align: left;
+    }
+    
+    .item-title {
+        font-size: 18px;
+    }
+    
+    .item-description {
+        font-size: 15px;
+    }
+    
+    .item-full-title {
+        font-size: 24px;
+    }
+    
+    .item-full-content,
+    .item-full-description {
+        font-size: 16px;
+    }
+    
+    .back-to-list-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 12px 8px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    
+    .header-content {
+        flex-direction: row;
+        gap: 10px;
+        padding: 0 5px;
+    }
+    
+    .home-btn {
+        width: 32px;
+        height: 32px;
+        padding: 6px;
+        position: static;
+        transform: none;
+        left: auto;
+    }
+    
+    .home-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .social-links {
+        gap: 4px;
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    /* 7 icons + Resume must fit a 375px phone on one row */
+    .social-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .social-icon svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .social-link {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    .intro {
+        padding: 24px 16px 4px;
+    }
+
+    .intro-title {
+        font-size: 24px;
+    }
+
+    .intro-text {
+        font-size: 15px;
+    }
+
+    .main-content {
+        padding: 10px 8px;
+        gap: 12px;
+        transform: none;
+        width: 100%;
+        max-width: 100vw;
+    }
+
+    /* Keep same order on small phones: photo first, then buttons */
+    .sidebar-left {
+        order: 2;
+    }
+
+    .content-area {
+        order: 1;
+        padding: 12px;
+        min-height: 250px;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .content-area.has-content {
+        padding: 12px;
+        display: block; /* Stack vertically on mobile content pages */
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    
+    /* Mobile content page: ensure image, title, and articles stack vertically */
+    .main-content.content-view .content-area {
+        display: block;
+    }
+    
+    .main-content.content-view .mobile-section-hero {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .main-content.content-view .mobile-section-image {
+        width: 100%;
+        max-height: 200px;
+        object-fit: cover;
+        display: block;
+        border-radius: 12px;
+    }
+    
+    .main-content.content-view .mobile-section-title {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+    
+    .main-content.content-view .content-items {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-btn {
+        padding: 12px 16px;
+        font-size: 14px;
+        min-width: 140px;
+    }
+    
+    .content-item {
+        padding: 15px;
+    }
+    
+    .item-title {
+        font-size: 16px;
+    }
+    
+    .item-description {
+        font-size: 14px;
+    }
+    
+    .item-full-title {
+        font-size: 20px;
+    }
+    
+    .item-full-content,
+    .item-full-description {
+        font-size: 15px;
+    }
+    
+    .item-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .item-content {
+        padding: 15px;
+    }
+    
+    .back-to-list-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
