@@ -223,14 +223,16 @@ function scheduleIdleGlance(delay = 3500 + Math.random() * 3000) {
     }, delay);
 }
 
-// "tap me" hint: hidden after the first tap, and remembered for next visit
+// "tap me" hint: hidden after the first tap for the rest of this visit
+// (sessionStorage - survives going into sections and back, but a new visit
+// in a new tab shows it again)
 function faceHintDismissed() {
-    try { return localStorage.getItem('faceHintDismissed') === '1'; } catch (e) { return false; }
+    try { return sessionStorage.getItem('faceHintDismissed') === '1'; } catch (e) { return false; }
 }
 
 function dismissFaceHint() {
     document.querySelector('.face-hint')?.classList.add('hidden');
-    try { localStorage.setItem('faceHintDismissed', '1'); } catch (e) { /* private mode etc. */ }
+    try { sessionStorage.setItem('faceHintDismissed', '1'); } catch (e) { /* storage blocked */ }
 }
 
 // Tap on the photo -> look toward that spot for 1.5s. (Buttons below still
