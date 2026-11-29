@@ -811,7 +811,9 @@ img {
     /* Flexible columns: fixed 250/350/250px tracks plus gaps needed 930px,
        so on narrower windows the right sidebar was clipped off-screen. */
     .main-content {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 350px) minmax(0, 1fr);
+        /* 300px photo column leaves the side columns room for
+           "I do standup comedy" on one line down to ~769px */
+        grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr);
         width: 100%;
         gap: 20px;
         padding: 20px;
@@ -833,7 +835,7 @@ img {
     }
 
     .sidebar-btn {
-        padding: 20px 25px;
+        padding: 20px 16px;
         font-size: 16px;
     }
     
@@ -1071,6 +1073,12 @@ img {
     .item-full-title {
         font-size: 24px;
     }
+
+    /* Article body lines up with its title (desktop's 30px right gutter
+       isn't needed inside the narrow phone panel) */
+    .item-content {
+        padding: 12px 0 20px;
+    }
     
     .item-full-content,
     .item-full-description {
@@ -1238,7 +1246,7 @@ img {
     }
     
     .item-content {
-        padding: 15px;
+        padding: 12px 0 15px;
     }
     
     .back-to-list-btn {

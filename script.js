@@ -9,6 +9,8 @@ const profileImageContainer = document.querySelector('.profile-image-container')
 // `focus` = which part of the photo stays in view when it's cropped to the
 // square sidebar box (CSS object-position: "horizontal% vertical%").
 // "50% 0%" keeps the top, "50% 100%" the bottom, "20% 50%" the left side, etc.
+// `mobileFocus` (optional) = same, for the wide banner on phones - a wide crop
+// keeps much less of a tall photo, so it sometimes needs a different spot.
 const categoryData = {
     write: {
         name: "I write",
@@ -23,7 +25,8 @@ const categoryData = {
     paint: {
         name: "I paint",
         image: "images/paint.jpg",
-        focus: "50% 40%"   // face + the painting
+        focus: "50% 40%",  // face + the painting
+        mobileFocus: "50% 12%" // wide phone banner: keep your face in
     },
     travel: {
         name: "I travel",
@@ -308,6 +311,7 @@ function renderContent(category, afterRender) {
     const categoryName = categoryInfo.name;
     const categoryImage = categoryInfo.image || defaultImage;
     const categoryFocus = categoryInfo.focus || '50% 50%';
+    const mobileFocus = categoryInfo.mobileFocus || categoryFocus;
 
     const isMobile = isMobileDevice();
 
@@ -323,7 +327,7 @@ function renderContent(category, afterRender) {
             contentArea.innerHTML = `
                 <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
                 </div>
@@ -335,7 +339,7 @@ function renderContent(category, afterRender) {
             let contentHTML = `
                 <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
                 </div>
