@@ -5,39 +5,50 @@ const mainContent = document.querySelector('.main-content');
 const profileImage = document.getElementById('profileImage');
 const profileImageContainer = document.querySelector('.profile-image-container');
 
-// Category display names and images
+// Category display names and images.
+// `focus` = which part of the photo stays in view when it's cropped to the
+// square sidebar box (CSS object-position: "horizontal% vertical%").
+// "50% 0%" keeps the top, "50% 100%" the bottom, "20% 50%" the left side, etc.
 const categoryData = {
     write: {
         name: "I write",
-        image: "images/write.jpg"
+        image: "images/write.jpg",
+        focus: "60% 50%"
     },
     build: {
         name: "I build stuff",
-        image: "images/build.jpg"
+        image: "images/build.jpg",
+        focus: "72% 50%"   // you're on the right of the wide shot
     },
     paint: {
         name: "I paint",
-        image: "images/paint.jpg"
+        image: "images/paint.jpg",
+        focus: "50% 40%"   // face + the painting
     },
     travel: {
         name: "I travel",
-        image: "images/travel.jpg"
+        image: "images/travel.jpg",
+        focus: "50% 65%"
     },
     comedy: {
         name: "I do standup comedy",
-        image: "images/comedy.jpg"
+        image: "images/comedy.jpg",
+        focus: "15% 50%"   // you're on stage at the far left
     },
     dance: {
         name: "I dance",
-        image: "images/dance.jpg"
+        image: "images/dance.jpg",
+        focus: "50% 0%"    // keep your head in
     },
     readwatch: {
         name: "I read/watch",
-        image: "images/readwatch.jpg"
+        image: "images/readwatch.jpg",
+        focus: "50% 25%"
     },
     brag: {
         name: "I brag",
-        image: "images/brag.jpg"
+        image: "images/brag.jpg",
+        focus: "50% 20%"
     }
 };
 
@@ -296,6 +307,7 @@ function renderContent(category, afterRender) {
     const categoryInfo = categoryData[category] || { name: category, image: defaultImage };
     const categoryName = categoryInfo.name;
     const categoryImage = categoryInfo.image || defaultImage;
+    const categoryFocus = categoryInfo.focus || '50% 50%';
 
     const isMobile = isMobileDevice();
 
@@ -311,7 +323,7 @@ function renderContent(category, afterRender) {
             contentArea.innerHTML = `
                 <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
                 </div>
@@ -323,7 +335,7 @@ function renderContent(category, afterRender) {
             let contentHTML = `
                 <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
                 </div>
@@ -391,13 +403,14 @@ function renderContent(category, afterRender) {
         const img = existingImgContainer.querySelector('img');
         if (img) {
             img.src = categoryImage;
+            img.style.objectPosition = categoryFocus;
             img.alt = categoryName;
         }
         stickyHeader.insertBefore(existingImgContainer, stickyHeader.firstChild);
     } else {
         const imgContainer = document.createElement('div');
         imgContainer.className = 'profile-image-container';
-        imgContainer.innerHTML = `<img src="${categoryImage}" alt="${categoryName}" class="profile-image sidebar-profile-image" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">`;
+        imgContainer.innerHTML = `<img src="${categoryImage}" alt="${categoryName}" class="profile-image sidebar-profile-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">`;
         stickyHeader.insertBefore(imgContainer, stickyHeader.firstChild);
     }
 
