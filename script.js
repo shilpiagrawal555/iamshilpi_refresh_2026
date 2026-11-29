@@ -226,8 +226,7 @@ function scheduleIdleGlance(delay = 3500 + Math.random() * 3000) {
 // "tap me" hint: a little game. Each tap the pill fades out and hops to
 // the corner opposite the tap (so the next tap turns the face a new way),
 // with new text. After the last message it fades away for the rest of this
-// visit. Progress lives in sessionStorage: survives going into sections and
-// back, but a new visit (new tab) starts again.
+// visit.
 const FACE_HINTS = [
     "psst… tap me, I'll look 👀",
     'now try over here!',
@@ -237,14 +236,12 @@ const FACE_HINTS = [
 const HINT_CORNERS = ['pos-tl', 'pos-tr', 'pos-bl', 'pos-br'];
 let hintSwapTimer = null;
 
-function readSession(key, fallback) {
-    try { return sessionStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
-}
-function writeSession(key, value) {
-    try { sessionStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
-}
-function faceHintStep() { return parseInt(readSession('faceHintStep', '0'), 10) || 0; }
-function faceHintPos() { return readSession('faceHintPos', 'pos-bottom'); }
+// Progress is kept in memory only: survives going into sections and back,
+// but any reload / revisit starts the little game again.
+let hintStep = 0;
+let hintPos = 'pos-bottom';
+function faceHintStep() { return hintStep; }
+function faceHintPos() { return hintPos; }
 
 // Corner opposite the tap; a tap near the middle just picks another corner
 function oppositeCorner(x, y, rect, current) {
@@ -265,14 +262,14 @@ function advanceFaceHint(x, y, rect) {
     const hint = document.querySelector('.face-hint');
     const step = faceHintStep() + 1;
     if (!hint || step > FACE_HINTS.length) return;
-    writeSession('faceHintStep', String(step));
+    hintStep = step;
     clearTimeout(hintSwapTimer);
     hint.classList.add('hidden');
     if (step >= FACE_HINTS.length) return; // last message done - bye
     const last = step === FACE_HINTS.length - 1;
     // final message is the longest - give it the full width at the bottom
     const pos = last ? 'pos-bottom' : oppositeCorner(x, y, rect, faceHintPos());
-    writeSession('faceHintPos', pos);
+    hintPos = pos;
     hintSwapTimer = setTimeout(() => {
         hint.textContent = FACE_HINTS[step];
         hint.className = `face-hint ${pos}`;
@@ -280,7 +277,7 @@ function advanceFaceHint(x, y, rect) {
             // nobody needs to tap the last one: it fades on its own
             hintSwapTimer = setTimeout(() => {
                 hint.classList.add('hidden');
-                writeSession('faceHintStep', String(FACE_HINTS.length));
+                hintStep = FACE_HINTS.length;
             }, 5000);
         }
     }, 450); // after the fade-out (0.4s), so it never slides across the face
