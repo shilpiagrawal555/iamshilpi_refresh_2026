@@ -81,15 +81,19 @@ const touchMode = window.matchMedia('(hover: none)').matches ||
 document.documentElement.classList.toggle('touch-mode', touchMode);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Small round photo from each section on its home-page button
-// (thumbnails are tiny pre-cropped copies in images/thumbs/)
+// Emoji on each button (home page only - hidden in section views)
+const buttonEmoji = {
+    write: '✍️', build: '🛠️', paint: '🎨', travel: '✈️',
+    comedy: '🎤', dance: '💃', readwatch: '📚', brag: '🏆'
+};
 sidebarButtons.forEach(btn => {
-    const thumb = document.createElement('img');
-    thumb.className = 'btn-thumb';
-    thumb.src = `images/thumbs/${btn.dataset.category}.jpg`;
-    thumb.alt = '';
-    thumb.setAttribute('aria-hidden', 'true');
-    btn.prepend(thumb);
+    const emoji = buttonEmoji[btn.dataset.category];
+    if (!emoji) return;
+    const icon = document.createElement('span');
+    icon.className = 'btn-emoji';
+    icon.textContent = emoji;
+    icon.setAttribute('aria-hidden', 'true');
+    btn.prepend(icon);
 });
 
 // Preload the cursor-tracking face images so the first switch doesn't flicker

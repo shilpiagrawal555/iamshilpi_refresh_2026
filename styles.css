@@ -434,21 +434,19 @@ body {
     color: #fff;
 }
 
-/* Home page: small round section photo inside each button. The negative
-   margin keeps every button exactly as tall as before at all widths. */
+/* Home page: an emoji in front of each button label */
 .sidebar-btn {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
-.btn-thumb {
-    width: 36px;
-    height: 36px;
+.btn-emoji {
     flex: none;
-    margin: -8px 0;
-    border-radius: 50%;
-    object-fit: cover;
+    width: 1.5em;
+    text-align: center;
+    font-size: 1.2em;
+    line-height: 1;
 }
 
 /* Tablet: the side columns are narrow, so "I do standup comedy" wraps to
@@ -460,15 +458,10 @@ body {
         gap: 10px;
         line-height: 1.2;
     }
-    .btn-thumb {
-        width: 32px;
-        height: 32px;
-        margin: 0;
-    }
 }
 
 /* Section pages already show the big photo - keep the list compact */
-.main-content.content-view .btn-thumb {
+.main-content.content-view .btn-emoji {
     display: none;
 }
 
