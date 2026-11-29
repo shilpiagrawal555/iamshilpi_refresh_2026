@@ -82,8 +82,11 @@ document.documentElement.classList.toggle('touch-mode', touchMode);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Preload the cursor-tracking face images so the first switch doesn't flicker
-faceDirections.forEach(face => {
-    new Image().src = face.src;
+const preloadedFaces = [profileImageFront, ...faceDirections.map(f => f.src)].map(src => {
+    const img = new Image();
+    img.src = src;
+    img.decode?.().catch(() => {});
+    return img; // kept referenced so the browser keeps them decoded/cached
 });
 
 // Helper function to get category name
@@ -132,6 +135,7 @@ let profileImageMouseLeaveHandler = null;
 // Face currently shown on the home page, and the pending crossfade timer
 let currentFace = defaultImage;
 let faceFadeTimer = null;
+let faceToken = 0; // bumps on every face change so stale fades are ignored
 const FACE_FADE_MS = 150; // keep in sync with .face-fade transition in styles.css
 
 // Switch the home-page face with a quick crossfade: the new image fades in on
@@ -151,14 +155,31 @@ function setFace(src, alt) {
         return;
     }
 
+    // Only swap an image once it's fully decoded. Otherwise the browser can
+    // paint the old (straight-ahead) photo for a frame while the new one
+    // decodes - that's the "flash". A newer call cancels an older one.
     clearTimeout(faceFadeTimer);
-    fade.src = src;
-    fade.classList.add('show');
-    faceFadeTimer = setTimeout(() => {
-        base.src = src;
-        base.alt = alt;
-        fade.classList.remove('show');
-    }, FACE_FADE_MS);
+    const token = ++faceToken;
+    const ready = img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
+    // decode off-screen first, so the visible layers never show a half-loaded image
+    const loader = new Image();
+    loader.src = src;
+    ready(loader).then(() => {
+        if (token !== faceToken) return;
+        fade.src = src;
+        return ready(fade);
+    }).then(() => {
+        if (token !== faceToken) return;
+        fade.classList.add('show');
+        faceFadeTimer = setTimeout(() => {
+            base.src = src;
+            base.alt = alt;
+            ready(base).then(() => {
+                if (token !== faceToken) return;
+                fade.classList.remove('show');
+            });
+        }, FACE_FADE_MS);
+    });
 }
 
 // Which face looks toward a screen point (cursor or tap), measured from the
@@ -546,6 +567,7 @@ function renderContent(category, afterRender) {
     if (existingImgContainer) {
         // The home-page crossfade layer isn't needed in the sidebar
         clearTimeout(faceFadeTimer);
+        faceToken++; // cancel any face swap still waiting to finish
         existingImgContainer.querySelector('.face-fade')?.remove();
         // Update the image source to the category-specific image
         const img = existingImgContainer.querySelector('img');
