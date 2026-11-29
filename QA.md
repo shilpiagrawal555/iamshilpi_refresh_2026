@@ -10,7 +10,8 @@ Widths to test: **Desktop** (1440px), **Tablet** (~850px), **Large phone** (~600
 - [ ] Desktop: buttons on both sides, photo centered, nothing cut off
 - [ ] Tablet: all 8 buttons fully visible, photo fits its column, no sideways scroll
 - [ ] Phones: photo on top, then all 8 buttons below — same order at 600px and 375px
-- [ ] Desktop: move cursor left / right / top / bottom / center → face looks that way, no flicker
+- [ ] Desktop: circle the cursor around the photo → face turns toward it in all 8 directions (incl. diagonals), smooth fade, no flicker
+- [ ] Cursor over the photo → face looks straight ahead
 - [ ] Move cursor out of the window or switch tabs → face resets to front
 - [ ] Phones: face stays on the default photo
 - [ ] Footer "Looking for my old site? →" shows on home only, not in sections/articles
