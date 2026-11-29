@@ -75,6 +75,21 @@ const faceDirections = [
 
 let currentCategory = null;
 
+// Emoji on each button (home page only - hidden in section views)
+const buttonEmoji = {
+    write: '✍️', build: '🛠️', paint: '🎨', travel: '✈️',
+    comedy: '🎤', dance: '💃', readwatch: '📚', brag: '🏆'
+};
+sidebarButtons.forEach(btn => {
+    const emoji = buttonEmoji[btn.dataset.category];
+    if (!emoji) return;
+    const icon = document.createElement('span');
+    icon.className = 'btn-emoji';
+    icon.textContent = emoji;
+    icon.setAttribute('aria-hidden', 'true');
+    btn.prepend(icon);
+});
+
 // Preload the cursor-tracking face images so the first switch doesn't flicker
 faceDirections.forEach(face => {
     new Image().src = face.src;

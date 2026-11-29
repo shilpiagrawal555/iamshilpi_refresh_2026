@@ -343,6 +343,37 @@ body {
     color: #fff;
 }
 
+/* Home page: an emoji in front of each button label */
+.sidebar-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-emoji {
+    flex: none;
+    width: 1.5em;
+    text-align: center;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* Tablet: the side columns are narrow, so "I do standup comedy" wraps to
+   two lines - a fixed height keeps all 8 buttons the same size */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-content:not(.content-view) .sidebar-btn {
+        height: 66px;
+        padding: 0 14px;
+        gap: 10px;
+        line-height: 1.2;
+    }
+}
+
+/* Section pages already show the big photo - keep the list compact */
+.main-content.content-view .btn-emoji {
+    display: none;
+}
+
 /* Content Area */
 .content-area {
     background-color: #fff;
