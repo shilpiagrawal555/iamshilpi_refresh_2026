@@ -24,7 +24,7 @@ const categoryData = {
     paint: {
         name: "I paint",
         image: "images/paint.jpg",
-        focus: "50% 12%"   // keep your face in
+        focus: "50% 20%"   // your face + the top of the painting
     },
     travel: {
         name: "I travel",
