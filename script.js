@@ -43,16 +43,27 @@ const categoryData = {
 
 // Default profile image
 const defaultImage = "profile.jpg";
-const profileImageLeft = "profile-left.jpg"; // Face looking left
-const profileImageRight = "profile-right.jpg"; // Face looking right
 const profileImageFront = "profile.jpg"; // Face looking front (same photo as default)
-const profileImageUp = "profile-up.jpg"; // Face looking up
-const profileImageDown = "profile-down.jpg"; // Face looking down
+
+// 8 directions, going clockwise from "cursor to the right of the photo".
+// Index = Math.round(angle / 45deg), angle measured from the photo's centre
+// (0deg = right, 90deg = below, since screen y grows downwards).
+const faceDirections = [
+    { src: "profile-right.jpg",      alt: "Looking right" },
+    { src: "profile-down-right.jpg", alt: "Looking down and right" },
+    { src: "profile-down.jpg",       alt: "Looking down" },
+    { src: "profile-down-left.jpg",  alt: "Looking down and left" },
+    { src: "profile-left.jpg",       alt: "Looking left" },
+    { src: "profile-up-left.jpg",    alt: "Looking up and left" },
+    { src: "profile-up.jpg",         alt: "Looking up" },
+    { src: "profile-up-right.jpg",   alt: "Looking up and right" }
+];
+
 let currentCategory = null;
 
 // Preload the cursor-tracking face images so the first switch doesn't flicker
-[profileImageLeft, profileImageRight, profileImageUp, profileImageDown].forEach(src => {
-    new Image().src = src;
+faceDirections.forEach(face => {
+    new Image().src = face.src;
 });
 
 // Helper function to get category name
@@ -76,8 +87,10 @@ function showProfile() {
     contentArea.innerHTML = `
         <div class="profile-image-container">
             <img src="${defaultImage}" alt="Profile Picture" class="profile-image" id="profileImage" onerror="this.style.display='none'">
+            <img src="${defaultImage}" alt="" aria-hidden="true" class="profile-image face-fade" id="faceFade">
         </div>
     `;
+    currentFace = defaultImage;
     contentArea.classList.remove('has-content');
     mainContent.classList.remove('content-view');
     
@@ -90,6 +103,38 @@ function showProfile() {
 // Global mouse move handler for interactive profile image
 let profileImageMouseHandler = null;
 let profileImageMouseLeaveHandler = null;
+
+// Face currently shown on the home page, and the pending crossfade timer
+let currentFace = defaultImage;
+let faceFadeTimer = null;
+const FACE_FADE_MS = 150; // keep in sync with .face-fade transition in styles.css
+
+// Switch the home-page face with a quick crossfade: the new image fades in on
+// a layer above (#faceFade), then the base image swaps underneath it and the
+// layer hides again - so the change never "pops", even if the AI-made images
+// differ slightly.
+function setFace(src, alt) {
+    if (src === currentFace) return;
+    currentFace = src;
+
+    const base = document.getElementById('profileImage');
+    const fade = document.getElementById('faceFade');
+    if (!base) return;
+    if (!fade) {
+        base.src = src;
+        base.alt = alt;
+        return;
+    }
+
+    clearTimeout(faceFadeTimer);
+    fade.src = src;
+    fade.classList.add('show');
+    faceFadeTimer = setTimeout(() => {
+        base.src = src;
+        base.alt = alt;
+        fade.classList.remove('show');
+    }, FACE_FADE_MS);
+}
 
 // Function to check if device is mobile
 function isMobileDevice() {
@@ -153,55 +198,25 @@ function setupProfileImageInteraction() {
         
         const profileImage = document.getElementById('profileImage');
         if (!profileImage) return;
-        
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
-        const centerX = viewportWidth / 2;
-        const centerY = viewportHeight / 2;
-        const mouseX = e.clientX;
-        const mouseY = e.clientY;
-        
-        // Get current image filename
-        const currentSrc = profileImage.src;
-        
-        // Define zone boundaries (using 30% threshold from center for each direction)
-        const leftThreshold = viewportWidth * 0.3;
-        const rightThreshold = viewportWidth * 0.7;
-        const topThreshold = viewportHeight * 0.3;
-        const bottomThreshold = viewportHeight * 0.7;
-        
-        let newImage = defaultImage;
-        let newAlt = "Profile Picture";
-        
-        // Determine which zone the cursor is in
-        // Horizontal zones (left/right) take priority over vertical zones (up/down)
-        if (mouseX < leftThreshold) {
-            // Left zone - face looking left (priority)
-            newImage = profileImageLeft;
-            newAlt = "Profile Picture - Looking Left";
-        } else if (mouseX > rightThreshold) {
-            // Right zone - face looking right (priority)
-            newImage = profileImageRight;
-            newAlt = "Profile Picture - Looking Right";
-        } else if (mouseY < topThreshold) {
-            // Top zone - face looking up (less priority)
-            newImage = profileImageUp;
-            newAlt = "Profile Picture - Looking Up";
-        } else if (mouseY > bottomThreshold) {
-            // Bottom zone - face looking down (less priority)
-            newImage = profileImageDown;
-            newAlt = "Profile Picture - Looking Down";
-        } else {
-            // Center zone - face looking front
-            newImage = profileImageFront;
-            newAlt = "Profile Picture - Looking Front";
+
+        // Direction is measured from the centre of the photo itself (not the
+        // window), so the face actually looks towards the cursor.
+        const rect = profileImage.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+
+        // Cursor over (or close to) the face -> look straight ahead
+        const frontRadius = Math.min(rect.width, rect.height) * 0.35;
+        if (Math.hypot(dx, dy) < frontRadius) {
+            setFace(profileImageFront, "Profile Picture - Looking Front");
+            return;
         }
-        
-        // Update image if different
-        if (!currentSrc.includes(newImage)) {
-            profileImage.src = newImage;
-            profileImage.alt = newAlt;
-        }
+
+        // Snap the angle to the nearest of 8 directions (45deg slices)
+        const angle = Math.atan2(dy, dx); // radians, -PI..PI
+        const index = (Math.round(angle / (Math.PI / 4)) + 8) % 8;
+        const face = faceDirections[index];
+        setFace(face.src, `Profile Picture - ${face.alt}`);
     };
     
     // Handler to reset to default image when mouse leaves the document/viewport
@@ -217,11 +232,7 @@ function setupProfileImageInteraction() {
         }
         
         // Reset to default image when mouse leaves the document
-        const profileImage = document.getElementById('profileImage');
-        if (profileImage && !profileImage.src.includes(defaultImage)) {
-            profileImage.src = defaultImage;
-            profileImage.alt = "Profile Picture";
-        }
+        setFace(defaultImage, "Profile Picture");
     };
     
     // Handler for when window loses focus (user switches tabs, clicks outside, etc.)
@@ -232,11 +243,7 @@ function setupProfileImageInteraction() {
         if (mainContent.classList.contains('content-view')) {
             return;
         }
-        const profileImage = document.getElementById('profileImage');
-        if (profileImage && !profileImage.src.includes(defaultImage)) {
-            profileImage.src = defaultImage;
-            profileImage.alt = "Profile Picture";
-        }
+        setFace(defaultImage, "Profile Picture");
     };
     
     document.addEventListener('mousemove', profileImageMouseHandler);
@@ -377,6 +384,9 @@ function renderContent(category, afterRender) {
 
     // Move image from content area to sidebar, or create new one with category-specific image
     if (existingImgContainer) {
+        // The home-page crossfade layer isn't needed in the sidebar
+        clearTimeout(faceFadeTimer);
+        existingImgContainer.querySelector('.face-fade')?.remove();
         // Update the image source to the category-specific image
         const img = existingImgContainer.querySelector('img');
         if (img) {

@@ -616,6 +616,24 @@ body {
     object-fit: contain;
 }
 
+/* Crossfade layer for the cursor-tracking face (home page only) - sits
+   exactly on top of #profileImage; see setFace() in script.js */
+.content-area:not(.has-content) .profile-image-container {
+    position: relative;
+}
+
+.content-area:not(.has-content) .profile-image.face-fade {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+}
+
+.content-area:not(.has-content) .profile-image.face-fade.show {
+    opacity: 1;
+}
+
 /* Home page profile image - fixed dimensions with consistent padding */
 .content-area:not(.has-content) .profile-image {
     width: 100%;
