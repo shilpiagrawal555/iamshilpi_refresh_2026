@@ -369,11 +369,6 @@ body {
     }
 }
 
-/* Section pages already show the big photo - keep the list compact */
-.main-content.content-view .btn-emoji {
-    display: none;
-}
-
 /* Content Area */
 .content-area {
     background-color: #fff;

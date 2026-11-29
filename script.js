@@ -75,7 +75,7 @@ const faceDirections = [
 
 let currentCategory = null;
 
-// Emoji on each button (home page only - hidden in section views)
+// Emoji in front of each button label (home page and section pages)
 const buttonEmoji = {
     write: '✍️', build: '🛠️', paint: '🎨', travel: '✈️',
     comedy: '🎤', dance: '💃', readwatch: '📚', brag: '🏆'
