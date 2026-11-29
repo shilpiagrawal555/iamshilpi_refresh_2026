@@ -312,6 +312,75 @@ body {
     border-bottom: 2px solid #e0e0e0;
 }
 
+/* ---- Section/article view: one calm scroll per column ----
+   The page itself doesn't scroll here (.main-content is exactly the viewport
+   height below the header). The left column is its own compact scroll area -
+   photo, title and buttons move together, so nothing slides under a pinned
+   block and gets clipped - and the right panel scrolls on its own.
+   overscroll-behavior stops a scroll that hits the end of one column from
+   "chaining" into the page or the other column. */
+.main-content.content-view .sidebar-left {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    gap: 10px;
+    /* Reserve room for the scrollbar so it never sits on top of the buttons'
+       right border; 2px on the other sides keeps the photo's shadow visible */
+    scrollbar-gutter: stable;
+    padding: 2px 6px 2px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+
+/* Fixed-height flex column: don't let the buttons squash to fit */
+.main-content.content-view .sidebar-left > * {
+    flex-shrink: 0;
+}
+
+.main-content.content-view .sidebar-left .sidebar-sticky-header {
+    position: static;
+    gap: 12px;
+    padding-bottom: 0;
+    will-change: auto;
+}
+
+.main-content.content-view .sidebar-left .sidebar-sticky-header::after {
+    display: none;
+}
+
+/* Smaller 4:3 photo instead of a full square */
+.main-content.content-view .sidebar .profile-image-container {
+    padding: 10px;
+}
+
+.main-content.content-view .sidebar .profile-image,
+.main-content.content-view .sidebar .sidebar-profile-image {
+    aspect-ratio: 4 / 3;
+}
+
+.main-content.content-view .category-header-sidebar {
+    padding: 2px 0 12px;
+    margin-bottom: 4px;
+}
+
+/* Compact buttons; no sideways nudge on hover (it would be clipped by the
+   scroll area's edge) */
+.main-content.content-view .sidebar-btn {
+    padding: 13px 20px;
+    font-size: 16px;
+}
+
+.main-content.content-view .sidebar-btn:hover {
+    transform: none;
+}
+
+.content-area.has-content {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+
 .sidebar-btn {
     padding: 25px 30px;
     background-color: #fff;
@@ -422,16 +491,31 @@ body {
 /* Just the button floats (as a small pill with its own shadow) rather than a
    full-width bar - lighter, and title/date/source stay in normal flow below
    it instead of competing for permanent sticky space. */
+/* Pinned as a clean white bar (not a pill floating over the text) with a soft
+   fade underneath, so the article scrolls *under* it smoothly. top = minus the
+   panel's padding, so it pins flush to the panel's top edge. */
 .back-to-list-sticky {
     position: sticky;
-    top: 20px;
+    top: -30px;
     z-index: 10;
-    width: fit-content;
-    margin-bottom: 20px;
+    margin: -10px 0 10px;
+    padding: 10px 0;
+    background-color: #fff;
     flex-shrink: 0;
     /* Forces its own compositing layer - without this, fast/abrupt scrolling
        could leave stale content briefly painted behind the sticky element. */
     will-change: transform;
+}
+
+.back-to-list-sticky::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 20px;
+    background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0));
+    pointer-events: none;
 }
 
 .item-content-header {
@@ -842,6 +926,22 @@ img {
     .content-area {
         max-width: 100%;
     }
+
+    /* Article cards: title gets the full width, date + source underneath
+       (three columns squeezed the title into a narrow stack) */
+    .item-header {
+        grid-template-columns: auto auto 1fr;
+        gap: 6px 16px;
+    }
+
+    .item-title {
+        grid-column: 1 / -1;
+    }
+
+    .item-date,
+    .item-source {
+        text-align: left;
+    }
 }
 
 @media (max-width: 768px) {
@@ -983,30 +1083,26 @@ img {
         display: block;
     }
 
-    /* Pic + heading stay in view while scrolling through the list, same idea
-       as the sticky "Back to List" bar - plain position:sticky, no scroll
-       listeners, so the motion is native-smooth rather than JS-driven. */
-    .main-content.content-view .mobile-sticky-header {
+    /* The section photo scrolls away naturally with the list; only the
+       section title stays pinned (a pinned photo + title took ~half the
+       phone screen). Plain position:sticky, so the motion is native-smooth. */
+    .main-content.content-view .mobile-section-title {
         position: sticky;
-        top: 0;
+        top: -15px; /* = .content-area padding, so it pins flush to the panel top */
         z-index: 5;
         background-color: #fff;
-        padding-bottom: 15px;
-        /* Forces its own compositing layer - without this, fast/abrupt
-           scrolling could leave stale content briefly painted behind it. */
-        will-change: transform;
+        padding: 10px 0;
     }
 
-    /* Soft fade instead of a hard edge where the floating header ends and the
-       scrollable list begins - reads as "floating over", not "cut off". */
-    .main-content.content-view .mobile-sticky-header::after {
+    /* Soft fade under the pinned title instead of a hard edge */
+    .main-content.content-view .mobile-section-title::after {
         content: '';
         position: absolute;
         left: 0;
         right: 0;
-        bottom: 0;
-        height: 20px;
-        background: linear-gradient(to bottom, #fff, transparent);
+        top: 100%;
+        height: 16px;
+        background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0));
         pointer-events: none;
     }
 
@@ -1088,6 +1184,10 @@ img {
     .back-to-list-btn {
         padding: 8px 16px;
         font-size: 14px;
+    }
+
+    .back-to-list-sticky {
+        top: -15px;
     }
 }
 
@@ -1205,8 +1305,9 @@ img {
         width: 100%;
         display: block;
         margin-bottom: 20px;
+        top: -12px; /* = .content-area padding at this size */
     }
-    
+
     .main-content.content-view .content-items {
         width: 100%;
         display: flex;
@@ -1252,6 +1353,10 @@ img {
     .back-to-list-btn {
         padding: 8px 14px;
         font-size: 13px;
+    }
+
+    .back-to-list-sticky {
+        top: -12px;
     }
 }
 

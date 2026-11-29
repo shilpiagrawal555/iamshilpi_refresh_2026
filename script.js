@@ -325,24 +325,20 @@ function renderContent(category, afterRender) {
     if (isMobile) {
         if (items.length === 0) {
             contentArea.innerHTML = `
-                <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
-                </div>
                 <div class="welcome-message">
                     <p>No content available yet. Check back soon!</p>
                 </div>
             `;
         } else {
             let contentHTML = `
-                <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
-                </div>
                 <div class="content-items">
             `;
 
