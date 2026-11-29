@@ -108,7 +108,7 @@ function showProfile() {
         <div class="profile-image-container">
             <img src="${defaultImage}" alt="Profile Picture" class="profile-image" id="profileImage" onerror="this.style.display='none'">
             <img src="${defaultImage}" alt="" aria-hidden="true" class="profile-image face-fade" id="faceFade">
-            ${touchMode && !faceHintDismissed() ? `<span class="face-hint" aria-hidden="true">psst… tap me, I'll look 👀</span>` : ''}
+            ${touchMode && faceHintStep() < FACE_HINTS.length ? `<span class="face-hint ${faceHintPos()}" aria-hidden="true">${FACE_HINTS[faceHintStep()]}</span>` : ''}
         </div>
     `;
     currentFace = defaultImage;
@@ -223,16 +223,67 @@ function scheduleIdleGlance(delay = 3500 + Math.random() * 3000) {
     }, delay);
 }
 
-// "tap me" hint: hidden after the first tap for the rest of this visit
-// (sessionStorage - survives going into sections and back, but a new visit
-// in a new tab shows it again)
-function faceHintDismissed() {
-    try { return sessionStorage.getItem('faceHintDismissed') === '1'; } catch (e) { return false; }
+// "tap me" hint: a little game. Each tap the pill fades out and hops to
+// the corner opposite the tap (so the next tap turns the face a new way),
+// with new text. After the last message it fades away for the rest of this
+// visit. Progress lives in sessionStorage: survives going into sections and
+// back, but a new visit (new tab) starts again.
+const FACE_HINTS = [
+    "psst… tap me, I'll look 👀",
+    'now try over here!',
+    'one more 😄',
+    "ok you've got it. try it on a laptop, I follow the cursor ✨"
+];
+const HINT_CORNERS = ['pos-tl', 'pos-tr', 'pos-bl', 'pos-br'];
+let hintSwapTimer = null;
+
+function readSession(key, fallback) {
+    try { return sessionStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+}
+function writeSession(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+}
+function faceHintStep() { return parseInt(readSession('faceHintStep', '0'), 10) || 0; }
+function faceHintPos() { return readSession('faceHintPos', 'pos-bottom'); }
+
+// Corner opposite the tap; a tap near the middle just picks another corner
+function oppositeCorner(x, y, rect, current) {
+    const dx = (x - rect.left) / rect.width - 0.5;
+    const dy = (y - rect.top) / rect.height - 0.5;
+    let pos;
+    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        const others = HINT_CORNERS.filter(c => c !== current);
+        pos = others[Math.floor(Math.random() * others.length)];
+    } else {
+        pos = 'pos-' + (dy < 0 ? 'b' : 't') + (dx < 0 ? 'r' : 'l');
+    }
+    if (pos === current) pos = HINT_CORNERS.find(c => c !== current);
+    return pos;
 }
 
-function dismissFaceHint() {
-    document.querySelector('.face-hint')?.classList.add('hidden');
-    try { sessionStorage.setItem('faceHintDismissed', '1'); } catch (e) { /* storage blocked */ }
+function advanceFaceHint(x, y, rect) {
+    const hint = document.querySelector('.face-hint');
+    const step = faceHintStep() + 1;
+    if (!hint || step > FACE_HINTS.length) return;
+    writeSession('faceHintStep', String(step));
+    clearTimeout(hintSwapTimer);
+    hint.classList.add('hidden');
+    if (step >= FACE_HINTS.length) return; // last message done - bye
+    const last = step === FACE_HINTS.length - 1;
+    // final message is the longest - give it the full width at the bottom
+    const pos = last ? 'pos-bottom' : oppositeCorner(x, y, rect, faceHintPos());
+    writeSession('faceHintPos', pos);
+    hintSwapTimer = setTimeout(() => {
+        hint.textContent = FACE_HINTS[step];
+        hint.className = `face-hint ${pos}`;
+        if (last) {
+            // nobody needs to tap the last one: it fades on its own
+            hintSwapTimer = setTimeout(() => {
+                hint.classList.add('hidden');
+                writeSession('faceHintStep', String(FACE_HINTS.length));
+            }, 5000);
+        }
+    }, 450); // after the fade-out (0.4s), so it never slides across the face
 }
 
 // Tap on the photo -> look toward that spot for 1.5s. (Buttons below still
@@ -243,8 +294,10 @@ contentArea.addEventListener('click', e => {
     const photo = document.getElementById('profileImage');
     if (!photo || !e.target.closest('.profile-image-container')) return;
     // smaller "front" zone than desktop, so most taps visibly turn the face
-    lookBriefly(faceForPoint(e.clientX, e.clientY, photo.getBoundingClientRect(), 0.12), 1500);
-    dismissFaceHint();
+    const rect = photo.getBoundingClientRect();
+    lookBriefly(faceForPoint(e.clientX, e.clientY, rect, 0.12), 1500);
+    // the pill ignores pointer events, so tapping it counts as tapping the photo there
+    advanceFaceHint(e.clientX, e.clientY, rect);
     scheduleIdleGlance(8000); // give them a moment before glancing on its own again
 });
 
