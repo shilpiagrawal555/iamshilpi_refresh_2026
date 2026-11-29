@@ -81,6 +81,17 @@ const touchMode = window.matchMedia('(hover: none)').matches ||
 document.documentElement.classList.toggle('touch-mode', touchMode);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Small round photo from each section on its home-page button
+// (thumbnails are tiny pre-cropped copies in images/thumbs/)
+sidebarButtons.forEach(btn => {
+    const thumb = document.createElement('img');
+    thumb.className = 'btn-thumb';
+    thumb.src = `images/thumbs/${btn.dataset.category}.jpg`;
+    thumb.alt = '';
+    thumb.setAttribute('aria-hidden', 'true');
+    btn.prepend(thumb);
+});
+
 // Preload the cursor-tracking face images so the first switch doesn't flicker
 const preloadedFaces = [profileImageFront, ...faceDirections.map(f => f.src)].map(src => {
     const img = new Image();
