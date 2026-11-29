@@ -7,10 +7,9 @@ const profileImageContainer = document.querySelector('.profile-image-container')
 
 // Category display names and images.
 // `focus` = which part of the photo stays in view when it's cropped to the
-// square sidebar box (CSS object-position: "horizontal% vertical%").
-// "50% 0%" keeps the top, "50% 100%" the bottom, "20% 50%" the left side, etc.
-// `mobileFocus` (optional) = same, for the wide banner on phones - a wide crop
-// keeps much less of a tall photo, so it sometimes needs a different spot.
+// wide section banner (sidebar on desktop/tablet, top banner on phones).
+// CSS object-position: "horizontal% vertical%" - "50% 0%" keeps the top,
+// "50% 100%" the bottom, "20% 50%" the left side, etc.
 const categoryData = {
     write: {
         name: "I write",
@@ -25,8 +24,7 @@ const categoryData = {
     paint: {
         name: "I paint",
         image: "images/paint.jpg",
-        focus: "50% 40%",  // face + the painting
-        mobileFocus: "50% 12%" // wide phone banner: keep your face in
+        focus: "50% 12%"   // keep your face in
     },
     travel: {
         name: "I travel",
@@ -107,6 +105,7 @@ function showProfile() {
     currentFace = defaultImage;
     contentArea.classList.remove('has-content');
     mainContent.classList.remove('content-view');
+    updateSidebarFade();
     
     // Setup mouse tracking for interactive profile image only on desktop
     if (!isMobileDevice()) {
@@ -270,6 +269,18 @@ function setupProfileImageInteraction() {
     window._profileImageBlurHandler = windowBlurHandler;
 }
 
+// Left column in section view: its scrollbar is hidden, so fade the top /
+// bottom edge only while there's more to scroll to in that direction.
+const leftSidebarEl = document.querySelector('.sidebar-left');
+function updateSidebarFade() {
+    const el = leftSidebarEl;
+    const scrollable = mainContent.classList.contains('content-view') && el.scrollHeight > el.clientHeight + 2;
+    el.classList.toggle('fade-top', scrollable && el.scrollTop > 2);
+    el.classList.toggle('fade-bottom', scrollable && el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+}
+leftSidebarEl.addEventListener('scroll', updateSidebarFade, { passive: true });
+window.addEventListener('resize', updateSidebarFade);
+
 // Keep behavior correct when resizing between desktop and mobile
 window.addEventListener('resize', () => {
     if (isMobileDevice()) {
@@ -311,7 +322,6 @@ function renderContent(category, afterRender) {
     const categoryName = categoryInfo.name;
     const categoryImage = categoryInfo.image || defaultImage;
     const categoryFocus = categoryInfo.focus || '50% 50%';
-    const mobileFocus = categoryInfo.mobileFocus || categoryFocus;
 
     const isMobile = isMobileDevice();
 
@@ -326,7 +336,7 @@ function renderContent(category, afterRender) {
         if (items.length === 0) {
             contentArea.innerHTML = `
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
                 <div class="welcome-message">
@@ -336,7 +346,7 @@ function renderContent(category, afterRender) {
         } else {
             let contentHTML = `
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryName}</div>
                 <div class="content-items">
@@ -478,6 +488,7 @@ function renderContent(category, afterRender) {
         // Scroll entire page to top after layout has updated (so it sticks)
         requestAnimationFrame(() => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateSidebarFade();
         });
         if (afterRender) afterRender();
     };

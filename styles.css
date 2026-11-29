@@ -324,13 +324,33 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    gap: 10px;
-    /* Reserve room for the scrollbar so it never sits on top of the buttons'
-       right border; 2px on the other sides keeps the photo's shadow visible */
-    scrollbar-gutter: stable;
-    padding: 2px 6px 2px 2px;
-    scrollbar-width: thin;
-    scrollbar-color: #ccc transparent;
+    gap: 8px;
+    padding: 2px; /* keeps the photo frame's shadow from being clipped */
+    /* No visible scrollbar (it sat on top of the buttons and looked clunky);
+       still scrolls with trackpad/wheel. A soft edge fade (below) hints when
+       there's more to scroll to. */
+    scrollbar-width: none;
+}
+
+.main-content.content-view .sidebar-left::-webkit-scrollbar {
+    display: none;
+}
+
+/* Edge fades, toggled by updateSidebarFade() in script.js only while there's
+   actually more content above/below */
+.main-content.content-view .sidebar-left.fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+}
+
+.main-content.content-view .sidebar-left.fade-top {
+    -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to top, #000 calc(100% - 40px), transparent);
+}
+
+.main-content.content-view .sidebar-left.fade-top.fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent);
 }
 
 /* Fixed-height flex column: don't let the buttons squash to fit */
@@ -349,14 +369,16 @@ body {
     display: none;
 }
 
-/* Smaller 4:3 photo instead of a full square */
+/* Wide, short 16:9 photo so photo + title + all 8 buttons usually fit
+   without scrolling (same shape as the phone banner, so one `focus` per
+   photo in script.js works for both) */
 .main-content.content-view .sidebar .profile-image-container {
-    padding: 10px;
+    padding: 8px;
 }
 
 .main-content.content-view .sidebar .profile-image,
 .main-content.content-view .sidebar .sidebar-profile-image {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
 }
 
 .main-content.content-view .category-header-sidebar {
@@ -367,7 +389,7 @@ body {
 /* Compact buttons; no sideways nudge on hover (it would be clipped by the
    scroll area's edge) */
 .main-content.content-view .sidebar-btn {
-    padding: 13px 20px;
+    padding: 10px 20px;
     font-size: 16px;
 }
 
