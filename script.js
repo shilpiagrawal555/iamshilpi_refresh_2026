@@ -73,6 +73,14 @@ const faceDirections = [
 
 let currentCategory = null;
 
+// Touch devices (phones, most tablets) have no cursor to follow, so they get
+// tap-the-photo + idle glances instead of mouse tracking.
+// Add ?touch=1 to the URL to force touch mode on a laptop for testing.
+const touchMode = window.matchMedia('(hover: none)').matches ||
+    new URLSearchParams(location.search).has('touch');
+document.documentElement.classList.toggle('touch-mode', touchMode);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Preload the cursor-tracking face images so the first switch doesn't flicker
 faceDirections.forEach(face => {
     new Image().src = face.src;
@@ -100,6 +108,7 @@ function showProfile() {
         <div class="profile-image-container">
             <img src="${defaultImage}" alt="Profile Picture" class="profile-image" id="profileImage" onerror="this.style.display='none'">
             <img src="${defaultImage}" alt="" aria-hidden="true" class="profile-image face-fade" id="faceFade">
+            ${touchMode && !faceHintDismissed() ? `<span class="face-hint" aria-hidden="true">psst… tap me, I'll look 👀</span>` : ''}
         </div>
     `;
     currentFace = defaultImage;
@@ -107,8 +116,11 @@ function showProfile() {
     mainContent.classList.remove('content-view');
     updateSidebarFade();
     
-    // Setup mouse tracking for interactive profile image only on desktop
-    if (!isMobileDevice()) {
+    if (touchMode) {
+        // Phones/tablets: tap the photo, plus the occasional idle glance
+        scheduleIdleGlance();
+    } else if (!isMobileDevice()) {
+        // Desktop: face follows the cursor
         setupProfileImageInteraction();
     }
 }
@@ -148,6 +160,97 @@ function setFace(src, alt) {
         fade.classList.remove('show');
     }, FACE_FADE_MS);
 }
+
+// Which face looks toward a screen point (cursor or tap), measured from the
+// centre of the photo itself so the face really looks at it.
+// frontRatio: how close to the centre still counts as "looking straight ahead".
+function faceForPoint(x, y, rect, frontRatio = 0.35) {
+    const dx = x - (rect.left + rect.width / 2);
+    const dy = y - (rect.top + rect.height / 2);
+    if (Math.hypot(dx, dy) < Math.min(rect.width, rect.height) * frontRatio) {
+        return { src: profileImageFront, alt: "Looking front" };
+    }
+    // Snap the angle to the nearest of 8 directions (45deg slices)
+    const angle = Math.atan2(dy, dx); // radians, -PI..PI
+    return faceDirections[(Math.round(angle / (Math.PI / 4)) + 8) % 8];
+}
+
+// ---- Touch devices: tap the photo, idle glances, look down at the buttons ----
+let touchLookTimer = null; // returns the face to its resting pose after a look
+let idleTimer = null;
+const SCROLL_LOOK_DOWN_PX = 80;
+
+function onHomePage() {
+    return !mainContent.classList.contains('content-view');
+}
+
+// Resting pose: straight ahead, or looking down at the buttons once you've
+// scrolled down to them.
+function restingFace() {
+    return window.scrollY > SCROLL_LOOK_DOWN_PX
+        ? faceDirections[2] // down
+        : { src: profileImageFront, alt: "Looking front" };
+}
+
+function settleFace() {
+    if (!onHomePage()) return; // photo has moved into a section view
+    const face = restingFace();
+    setFace(face.src, `Profile Picture - ${face.alt}`);
+}
+
+// Look somewhere for a moment, then go back to resting
+function lookBriefly(face, ms) {
+    clearTimeout(touchLookTimer);
+    setFace(face.src, `Profile Picture - ${face.alt}`);
+    touchLookTimer = setTimeout(() => {
+        touchLookTimer = null;
+        settleFace();
+    }, ms);
+}
+
+// Every few seconds, glance in a random direction - shows the photo is
+// "alive" and invites a tap. Skipped for people who prefer reduced motion.
+function scheduleIdleGlance(delay = 3500 + Math.random() * 3000) {
+    clearTimeout(idleTimer);
+    if (!touchMode || prefersReducedMotion) return;
+    idleTimer = setTimeout(() => {
+        if (onHomePage() && !touchLookTimer && !document.hidden &&
+            window.scrollY <= SCROLL_LOOK_DOWN_PX) {
+            const face = faceDirections[Math.floor(Math.random() * faceDirections.length)];
+            lookBriefly(face, 900);
+        }
+        scheduleIdleGlance();
+    }, delay);
+}
+
+// "tap me" hint: hidden after the first tap, and remembered for next visit
+function faceHintDismissed() {
+    try { return localStorage.getItem('faceHintDismissed') === '1'; } catch (e) { return false; }
+}
+
+function dismissFaceHint() {
+    document.querySelector('.face-hint')?.classList.add('hidden');
+    try { localStorage.setItem('faceHintDismissed', '1'); } catch (e) { /* private mode etc. */ }
+}
+
+// Tap on the photo -> look toward that spot for 1.5s. (Buttons below still
+// open their sections as normal; a swipe that starts on the photo still
+// scrolls the page - only a tap fires "click".)
+contentArea.addEventListener('click', e => {
+    if (!touchMode || !onHomePage()) return;
+    const photo = document.getElementById('profileImage');
+    if (!photo || !e.target.closest('.profile-image-container')) return;
+    // smaller "front" zone than desktop, so most taps visibly turn the face
+    lookBriefly(faceForPoint(e.clientX, e.clientY, photo.getBoundingClientRect(), 0.12), 1500);
+    dismissFaceHint();
+    scheduleIdleGlance(8000); // give them a moment before glancing on its own again
+});
+
+// Scrolled down to the buttons -> look down at them; back up -> look ahead
+window.addEventListener('scroll', () => {
+    if (!touchMode || !onHomePage() || touchLookTimer) return;
+    settleFace();
+}, { passive: true });
 
 // Function to check if device is mobile
 function isMobileDevice() {
@@ -212,23 +315,7 @@ function setupProfileImageInteraction() {
         const profileImage = document.getElementById('profileImage');
         if (!profileImage) return;
 
-        // Direction is measured from the centre of the photo itself (not the
-        // window), so the face actually looks towards the cursor.
-        const rect = profileImage.getBoundingClientRect();
-        const dx = e.clientX - (rect.left + rect.width / 2);
-        const dy = e.clientY - (rect.top + rect.height / 2);
-
-        // Cursor over (or close to) the face -> look straight ahead
-        const frontRadius = Math.min(rect.width, rect.height) * 0.35;
-        if (Math.hypot(dx, dy) < frontRadius) {
-            setFace(profileImageFront, "Profile Picture - Looking Front");
-            return;
-        }
-
-        // Snap the angle to the nearest of 8 directions (45deg slices)
-        const angle = Math.atan2(dy, dx); // radians, -PI..PI
-        const index = (Math.round(angle / (Math.PI / 4)) + 8) % 8;
-        const face = faceDirections[index];
+        const face = faceForPoint(e.clientX, e.clientY, profileImage.getBoundingClientRect());
         setFace(face.src, `Profile Picture - ${face.alt}`);
     };
     
@@ -283,6 +370,9 @@ window.addEventListener('resize', updateSidebarFade);
 
 // Keep behavior correct when resizing between desktop and mobile
 window.addEventListener('resize', () => {
+    // Phones fire resize when the address bar shows/hides while scrolling -
+    // nothing to do for touch mode (there are no mouse handlers)
+    if (touchMode) return;
     if (isMobileDevice()) {
         // On mobile: remove handlers and force default image
         if (profileImageMouseHandler) {
@@ -297,11 +387,7 @@ window.addEventListener('resize', () => {
             window.removeEventListener('blur', window._profileImageBlurHandler);
             window._profileImageBlurHandler = null;
         }
-        const img = document.getElementById('profileImage');
-        if (img) {
-            img.src = defaultImage;
-            img.alt = "Profile Picture";
-        }
+        setFace(defaultImage, "Profile Picture");
     } else {
         // On desktop: if we're on the home view, ensure interaction is active
         if (!mainContent.classList.contains('content-view')) {
