@@ -25,8 +25,8 @@ const categoryData = {
     paint: {
         name: "I paint",
         image: "images/paint.jpg",
-        focus: "50% 40%",  // face + the painting
-        mobileFocus: "50% 12%" // wide phone banner: keep your face in
+        focus: "50% 20%",  // your face + the top of the painting
+        mobileFocus: "50% 20%"
     },
     travel: {
         name: "I travel",
