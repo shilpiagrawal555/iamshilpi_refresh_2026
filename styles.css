@@ -1651,3 +1651,16 @@ img {
 .content-item:focus-visible {
     border-color: var(--accent);
 }
+
+/* 6. Headings in a warm serif (Fraunces) - body text stays as is */
+.intro-title,
+.item-full-title,
+.mobile-section-title,
+.category-header-sidebar,
+.testimonials-title,
+.item-full-content h2,
+.item-full-content h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
