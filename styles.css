@@ -856,6 +856,73 @@ img {
     width: 100%;
 }
 
+/* "What people say" (top of I brag) */
+.testimonials {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.testimonials-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.testimonial {
+    margin: 0;
+    padding: 20px 24px;
+    border-left: 3px solid #333;
+    border-radius: 0 8px 8px 0;
+    background-color: #fafafa;
+}
+
+.testimonial blockquote {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    font-style: italic;
+}
+
+.testimonial blockquote::before { content: "“"; }
+.testimonial blockquote::after { content: "”"; }
+
+.testimonial figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.testimonial-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.testimonial-name a {
+    color: inherit;
+}
+
+.testimonial-role {
+    color: #777;
+}
+
+/* End of an article: "💬 Discuss this on LinkedIn or X →" */
+.item-discuss {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 15px;
+    color: #555;
+}
+
+.item-discuss a {
+    color: #333;
+    font-weight: 600;
+}
+
 .content-item {
     border: 1px solid #e0e0e0;
     border-radius: 8px;

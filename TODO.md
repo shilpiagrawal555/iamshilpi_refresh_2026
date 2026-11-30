@@ -16,6 +16,8 @@ Most entries in `data.js` are still placeholders.
 - [ ] **Dance** — replace "Dance Performance"
 - [ ] **Read/Watch** — replace "Book or Movie Title"
 - [ ] **Brag** — replace "Achievement Title"
+- [ ] **Testimonials** — replace the 2 placeholders at the bottom of `data.js` (shown at the top of I brag)
+- [ ] **Discuss links** — add `discuss: { linkedin, x }` to articles that were shared there
 - [ ] Any section with nothing real yet: remove the placeholder (it will show "No content available yet")
 - [ ] Clean up `content/write/confirmation-bias.html`:
   - [x] Remove stray `</div></div></div>` and the unclosed `Post-module--post__footer` block at the end (leftover from the old site)

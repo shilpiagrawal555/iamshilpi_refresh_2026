@@ -75,3 +75,22 @@ const contentData = {
     ]
 };
 
+
+// "What people say" - shown at the top of the I brag section.
+// quote: their words (no quote marks needed - they're added automatically)
+// role:  their role + how you know them, e.g. "PM at Acme, worked with me on X"
+// link:  optional - their LinkedIn, makes the name clickable
+// Ask people before using their words. Delete these two placeholders.
+const testimonials = [
+    {
+        quote: "Placeholder: paste a recommendation here.",
+        name: "Person Name",
+        role: "Their role, how you worked together",
+        link: ""
+    },
+    {
+        quote: "Placeholder: a second quote.",
+        name: "Another Person",
+        role: "Their role"
+    }
+];

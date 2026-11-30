@@ -30,6 +30,9 @@ write: [
         // content: "<p>Short text…</p>",        // a short inline body
 
         // slug: "my-article"  // optional: the link becomes iamshilpi.com/#write/my-article
+
+        // discuss: { linkedin: "https://...", x: "https://..." }
+        //   optional: adds "💬 Discuss this on LinkedIn or X →" at the end of the article
     },
 ],
 ```
@@ -41,6 +44,11 @@ write: [
   Resize them first: about 1200px on the long side keeps pages fast.
 - **Any field you leave out** is simply not shown.
 - **A section with no items** shows "No content available yet".
+
+### Testimonials
+These go in the `testimonials` list at the bottom of `data.js`, and show at the top of **I brag** under "What people say".
+Each one has a `quote`, a `name`, a `role` (their role and how you know them) and an optional `link` (their LinkedIn, which makes the name clickable).
+Quote marks are added automatically. Ask people before using their words.
 
 ## Changing other things
 

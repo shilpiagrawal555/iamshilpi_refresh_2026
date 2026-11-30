@@ -500,6 +500,40 @@ function itemCardHTML(item, index) {
     `;
 }
 
+// "What people say" - testimonials from data.js, shown at the top of I brag
+function testimonialsHTML(category) {
+    if (category !== 'brag' || typeof testimonials === 'undefined' || !testimonials.length) return '';
+    const cards = testimonials.map(t => {
+        const name = t.link
+            ? `<a href="${t.link}" target="_blank" rel="noopener">${t.name}</a>`
+            : t.name;
+        return `
+            <figure class="testimonial">
+                <blockquote>${t.quote}</blockquote>
+                <figcaption>
+                    <span class="testimonial-name">${name}</span>
+                    ${t.role ? `<span class="testimonial-role">${t.role}</span>` : ''}
+                </figcaption>
+            </figure>
+        `;
+    }).join('');
+    return `
+        <section class="testimonials" aria-label="What people say">
+            <h2 class="testimonials-title">What people say</h2>
+            ${cards}
+        </section>
+    `;
+}
+
+// Empty section: testimonials if there are any, otherwise "coming soon"
+function emptySectionHTML(category) {
+    return testimonialsHTML(category) || `
+        <div class="welcome-message">
+            <p>No content available yet. Check back soon!</p>
+        </div>
+    `;
+}
+
 // Function to render content for a category
 // afterRender (optional) runs once the list is in place - used by the router
 // to open an article straight from a shared link.
@@ -528,9 +562,7 @@ function renderContent(category, afterRender) {
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryTitle}</div>
-                <div class="welcome-message">
-                    <p>No content available yet. Check back soon!</p>
-                </div>
+                ${emptySectionHTML(category)}
             `;
         } else {
             let contentHTML = `
@@ -539,6 +571,7 @@ function renderContent(category, afterRender) {
                     </div>
                     <div class="mobile-section-title">${categoryTitle}</div>
                 <div class="content-items">
+                    ${testimonialsHTML(category)}
             `;
 
             items.forEach((item, index) => {
@@ -625,14 +658,11 @@ function renderContent(category, afterRender) {
     // content is replaced, instead of instantly snapping.
     const finishRender = () => {
         if (items.length === 0) {
-            contentArea.innerHTML = `
-                <div class="welcome-message">
-                    <p>No content available yet. Check back soon!</p>
-                </div>
-            `;
+            contentArea.innerHTML = emptySectionHTML(category);
         } else {
             let contentHTML = `
                 <div class="content-items">
+                    ${testimonialsHTML(category)}
             `;
 
             items.forEach((item, index) => {
@@ -721,6 +751,18 @@ async function showItemContent(item, category) {
     else {
         bodyHTML = `
             <div class="item-full-description">${item.description || ''}</div>
+        `;
+    }
+
+    // "Discuss this on LinkedIn / X" - optional `discuss` links in data.js
+    const discussLinks = [
+        ['LinkedIn', item.discuss?.linkedin],
+        ['X', item.discuss?.x]
+    ].filter(([, url]) => url)
+     .map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+    if (discussLinks.length) {
+        bodyHTML += `
+            <div class="item-discuss">💬 Discuss this on ${discussLinks.join(' or ')} →</div>
         `;
     }
 
