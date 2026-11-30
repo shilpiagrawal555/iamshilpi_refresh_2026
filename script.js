@@ -2,15 +2,12 @@
 const sidebarButtons = document.querySelectorAll('.sidebar-btn');
 const contentArea = document.getElementById('contentArea');
 const mainContent = document.querySelector('.main-content');
-const profileImage = document.getElementById('profileImage');
-const profileImageContainer = document.querySelector('.profile-image-container');
 
 // Category display names and images.
 // `focus` = which part of the photo stays in view when it's cropped to the
-// square sidebar box (CSS object-position: "horizontal% vertical%").
-// "50% 0%" keeps the top, "50% 100%" the bottom, "20% 50%" the left side, etc.
-// `mobileFocus` (optional) = same, for the wide banner on phones - a wide crop
-// keeps much less of a tall photo, so it sometimes needs a different spot.
+// wide section banner (sidebar on desktop/tablet, top banner on phones).
+// CSS object-position: "horizontal% vertical%" - "50% 0%" keeps the top,
+// "50% 100%" the bottom, "20% 50%" the left side, etc.
 const categoryData = {
     write: {
         name: "I write",
@@ -25,8 +22,7 @@ const categoryData = {
     paint: {
         name: "I paint",
         image: "images/paint.jpg",
-        focus: "50% 20%",  // your face + the top of the painting
-        mobileFocus: "50% 20%"
+        focus: "50% 20%"   // your face + the top of the painting
     },
     travel: {
         name: "I travel",
@@ -75,6 +71,14 @@ const faceDirections = [
 
 let currentCategory = null;
 
+// Touch devices (phones, most tablets) have no cursor to follow, so they get
+// tap-the-photo + idle glances instead of mouse tracking.
+// Add ?touch=1 to the URL to force touch mode on a laptop for testing.
+const touchMode = window.matchMedia('(hover: none)').matches ||
+    new URLSearchParams(location.search).has('touch');
+document.documentElement.classList.toggle('touch-mode', touchMode);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Emoji in front of each button label (home page and section pages)
 const buttonEmoji = {
     write: '✍️', build: '🛠️', paint: '🎨', travel: '✈️',
@@ -91,8 +95,11 @@ sidebarButtons.forEach(btn => {
 });
 
 // Preload the cursor-tracking face images so the first switch doesn't flicker
-faceDirections.forEach(face => {
-    new Image().src = face.src;
+const preloadedFaces = [profileImageFront, ...faceDirections.map(f => f.src)].map(src => {
+    const img = new Image();
+    img.src = src;
+    img.decode?.().catch(() => {});
+    return img; // kept referenced so the browser keeps them decoded/cached
 });
 
 // Helper function to get category name
@@ -115,16 +122,21 @@ function showProfile() {
     
     contentArea.innerHTML = `
         <div class="profile-image-container">
-            <img src="${defaultImage}" alt="Profile Picture" class="profile-image" id="profileImage" onerror="this.style.display='none'">
+            <img src="${defaultImage}" alt="Shilpi Agrawal" class="profile-image" id="profileImage" onerror="this.style.display='none'">
             <img src="${defaultImage}" alt="" aria-hidden="true" class="profile-image face-fade" id="faceFade">
+            ${touchMode && faceHintStep() < FACE_HINTS.length ? `<span class="face-hint ${faceHintPos()}" aria-hidden="true">${FACE_HINTS[faceHintStep()]}</span>` : ''}
         </div>
     `;
     currentFace = defaultImage;
     contentArea.classList.remove('has-content');
     mainContent.classList.remove('content-view');
+    updateSidebarFade();
     
-    // Setup mouse tracking for interactive profile image only on desktop
-    if (!isMobileDevice()) {
+    if (touchMode) {
+        // Phones/tablets: tap the photo, plus the occasional idle glance
+        scheduleIdleGlance();
+    } else if (!isMobileDevice()) {
+        // Desktop: face follows the cursor
         setupProfileImageInteraction();
     }
 }
@@ -136,6 +148,7 @@ let profileImageMouseLeaveHandler = null;
 // Face currently shown on the home page, and the pending crossfade timer
 let currentFace = defaultImage;
 let faceFadeTimer = null;
+let faceToken = 0; // bumps on every face change so stale fades are ignored
 const FACE_FADE_MS = 150; // keep in sync with .face-fade transition in styles.css
 
 // Switch the home-page face with a quick crossfade: the new image fades in on
@@ -155,15 +168,175 @@ function setFace(src, alt) {
         return;
     }
 
+    // Only swap an image once it's fully decoded. Otherwise the browser can
+    // paint the old (straight-ahead) photo for a frame while the new one
+    // decodes - that's the "flash". A newer call cancels an older one.
     clearTimeout(faceFadeTimer);
-    fade.src = src;
-    fade.classList.add('show');
-    faceFadeTimer = setTimeout(() => {
-        base.src = src;
-        base.alt = alt;
-        fade.classList.remove('show');
-    }, FACE_FADE_MS);
+    const token = ++faceToken;
+    const ready = img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
+    // decode off-screen first, so the visible layers never show a half-loaded image
+    const loader = new Image();
+    loader.src = src;
+    ready(loader).then(() => {
+        if (token !== faceToken) return;
+        fade.src = src;
+        return ready(fade);
+    }).then(() => {
+        if (token !== faceToken) return;
+        fade.classList.add('show');
+        faceFadeTimer = setTimeout(() => {
+            base.src = src;
+            base.alt = alt;
+            ready(base).then(() => {
+                if (token !== faceToken) return;
+                fade.classList.remove('show');
+            });
+        }, FACE_FADE_MS);
+    });
 }
+
+// Which face looks toward a screen point (cursor or tap), measured from the
+// centre of the photo itself so the face really looks at it.
+// frontRatio: how close to the centre still counts as "looking straight ahead".
+function faceForPoint(x, y, rect, frontRatio = 0.35) {
+    const dx = x - (rect.left + rect.width / 2);
+    const dy = y - (rect.top + rect.height / 2);
+    if (Math.hypot(dx, dy) < Math.min(rect.width, rect.height) * frontRatio) {
+        return { src: profileImageFront, alt: "Looking front" };
+    }
+    // Snap the angle to the nearest of 8 directions (45deg slices)
+    const angle = Math.atan2(dy, dx); // radians, -PI..PI
+    return faceDirections[(Math.round(angle / (Math.PI / 4)) + 8) % 8];
+}
+
+// ---- Touch devices: tap the photo, idle glances, look down at the buttons ----
+let touchLookTimer = null; // returns the face to its resting pose after a look
+let idleTimer = null;
+const SCROLL_LOOK_DOWN_PX = 80;
+
+function onHomePage() {
+    return !mainContent.classList.contains('content-view');
+}
+
+// Resting pose: straight ahead, or looking down at the buttons once you've
+// scrolled down to them.
+function restingFace() {
+    return window.scrollY > SCROLL_LOOK_DOWN_PX
+        ? faceDirections[2] // down
+        : { src: profileImageFront, alt: "Looking front" };
+}
+
+function settleFace() {
+    if (!onHomePage()) return; // photo has moved into a section view
+    const face = restingFace();
+    setFace(face.src, `Profile Picture - ${face.alt}`);
+}
+
+// Look somewhere for a moment, then go back to resting
+function lookBriefly(face, ms) {
+    clearTimeout(touchLookTimer);
+    setFace(face.src, `Profile Picture - ${face.alt}`);
+    touchLookTimer = setTimeout(() => {
+        touchLookTimer = null;
+        settleFace();
+    }, ms);
+}
+
+// Every few seconds, glance in a random direction - shows the photo is
+// "alive" and invites a tap. Skipped for people who prefer reduced motion.
+function scheduleIdleGlance(delay = 3500 + Math.random() * 3000) {
+    clearTimeout(idleTimer);
+    if (!touchMode || prefersReducedMotion) return;
+    idleTimer = setTimeout(() => {
+        if (onHomePage() && !touchLookTimer && !document.hidden &&
+            window.scrollY <= SCROLL_LOOK_DOWN_PX) {
+            const face = faceDirections[Math.floor(Math.random() * faceDirections.length)];
+            lookBriefly(face, 900);
+        }
+        scheduleIdleGlance();
+    }, delay);
+}
+
+// "tap me" hint: a little game. Each tap the pill fades out and hops to
+// the corner opposite the tap (so the next tap turns the face a new way),
+// with new text. After the last message it fades away for the rest of this
+// visit.
+const FACE_HINTS = [
+    "psst… tap me, I'll look 👀",
+    'now try over here!',
+    'one more 😄',
+    "ok you've got it. try it on a laptop, I follow the cursor ✨"
+];
+const HINT_CORNERS = ['pos-tl', 'pos-tr', 'pos-bl', 'pos-br'];
+let hintSwapTimer = null;
+
+// Progress is kept in memory only: survives going into sections and back,
+// but any reload / revisit starts the little game again.
+let hintStep = 0;
+let hintPos = 'pos-bottom';
+function faceHintStep() { return hintStep; }
+function faceHintPos() { return hintPos; }
+
+// Corner opposite the tap; a tap near the middle just picks another corner
+function oppositeCorner(x, y, rect, current) {
+    const dx = (x - rect.left) / rect.width - 0.5;
+    const dy = (y - rect.top) / rect.height - 0.5;
+    let pos;
+    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        const others = HINT_CORNERS.filter(c => c !== current);
+        pos = others[Math.floor(Math.random() * others.length)];
+    } else {
+        pos = 'pos-' + (dy < 0 ? 'b' : 't') + (dx < 0 ? 'r' : 'l');
+    }
+    if (pos === current) pos = HINT_CORNERS.find(c => c !== current);
+    return pos;
+}
+
+function advanceFaceHint(x, y, rect) {
+    const hint = document.querySelector('.face-hint');
+    const step = faceHintStep() + 1;
+    if (!hint || step > FACE_HINTS.length) return;
+    hintStep = step;
+    clearTimeout(hintSwapTimer);
+    hint.classList.add('hidden');
+    if (step >= FACE_HINTS.length) return; // last message done - bye
+    const last = step === FACE_HINTS.length - 1;
+    // final message is the longest - give it the full width at the bottom
+    const pos = last ? 'pos-bottom' : oppositeCorner(x, y, rect, faceHintPos());
+    hintPos = pos;
+    hintSwapTimer = setTimeout(() => {
+        hint.textContent = FACE_HINTS[step];
+        hint.className = `face-hint ${pos}`;
+        if (last) {
+            // nobody needs to tap the last one: it fades on its own
+            hintSwapTimer = setTimeout(() => {
+                hint.classList.add('hidden');
+                hintStep = FACE_HINTS.length;
+            }, 5000);
+        }
+    }, 450); // after the fade-out (0.4s), so it never slides across the face
+}
+
+// Tap on the photo -> look toward that spot for 1.5s. (Buttons below still
+// open their sections as normal; a swipe that starts on the photo still
+// scrolls the page - only a tap fires "click".)
+contentArea.addEventListener('click', e => {
+    if (!touchMode || !onHomePage()) return;
+    const photo = document.getElementById('profileImage');
+    if (!photo || !e.target.closest('.profile-image-container')) return;
+    // smaller "front" zone than desktop, so most taps visibly turn the face
+    const rect = photo.getBoundingClientRect();
+    lookBriefly(faceForPoint(e.clientX, e.clientY, rect, 0.12), 1500);
+    // the pill ignores pointer events, so tapping it counts as tapping the photo there
+    advanceFaceHint(e.clientX, e.clientY, rect);
+    scheduleIdleGlance(8000); // give them a moment before glancing on its own again
+});
+
+// Scrolled down to the buttons -> look down at them; back up -> look ahead
+window.addEventListener('scroll', () => {
+    if (!touchMode || !onHomePage() || touchLookTimer) return;
+    settleFace();
+}, { passive: true });
 
 // Function to check if device is mobile
 function isMobileDevice() {
@@ -228,23 +401,7 @@ function setupProfileImageInteraction() {
         const profileImage = document.getElementById('profileImage');
         if (!profileImage) return;
 
-        // Direction is measured from the centre of the photo itself (not the
-        // window), so the face actually looks towards the cursor.
-        const rect = profileImage.getBoundingClientRect();
-        const dx = e.clientX - (rect.left + rect.width / 2);
-        const dy = e.clientY - (rect.top + rect.height / 2);
-
-        // Cursor over (or close to) the face -> look straight ahead
-        const frontRadius = Math.min(rect.width, rect.height) * 0.35;
-        if (Math.hypot(dx, dy) < frontRadius) {
-            setFace(profileImageFront, "Profile Picture - Looking Front");
-            return;
-        }
-
-        // Snap the angle to the nearest of 8 directions (45deg slices)
-        const angle = Math.atan2(dy, dx); // radians, -PI..PI
-        const index = (Math.round(angle / (Math.PI / 4)) + 8) % 8;
-        const face = faceDirections[index];
+        const face = faceForPoint(e.clientX, e.clientY, profileImage.getBoundingClientRect());
         setFace(face.src, `Profile Picture - ${face.alt}`);
     };
     
@@ -285,8 +442,23 @@ function setupProfileImageInteraction() {
     window._profileImageBlurHandler = windowBlurHandler;
 }
 
+// Left column in section view: its scrollbar is hidden, so fade the top /
+// bottom edge only while there's more to scroll to in that direction.
+const leftSidebarEl = document.querySelector('.sidebar-left');
+function updateSidebarFade() {
+    const el = leftSidebarEl;
+    const scrollable = mainContent.classList.contains('content-view') && el.scrollHeight > el.clientHeight + 2;
+    el.classList.toggle('fade-top', scrollable && el.scrollTop > 2);
+    el.classList.toggle('fade-bottom', scrollable && el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+}
+leftSidebarEl.addEventListener('scroll', updateSidebarFade, { passive: true });
+window.addEventListener('resize', updateSidebarFade);
+
 // Keep behavior correct when resizing between desktop and mobile
 window.addEventListener('resize', () => {
+    // Phones fire resize when the address bar shows/hides while scrolling -
+    // nothing to do for touch mode (there are no mouse handlers)
+    if (touchMode) return;
     if (isMobileDevice()) {
         // On mobile: remove handlers and force default image
         if (profileImageMouseHandler) {
@@ -301,11 +473,7 @@ window.addEventListener('resize', () => {
             window.removeEventListener('blur', window._profileImageBlurHandler);
             window._profileImageBlurHandler = null;
         }
-        const img = document.getElementById('profileImage');
-        if (img) {
-            img.src = defaultImage;
-            img.alt = "Profile Picture";
-        }
+        setFace(defaultImage, "Profile Picture");
     } else {
         // On desktop: if we're on the home view, ensure interaction is active
         if (!mainContent.classList.contains('content-view')) {
@@ -316,6 +484,21 @@ window.addEventListener('resize', () => {
 
 // Make showProfile globally accessible for onclick
 window.showProfile = showProfile;
+
+// One tile in a section list. Any field left out of data.js is just skipped
+// (instead of showing the word "undefined").
+function itemCardHTML(item, index) {
+    return `
+        <div class="content-item" data-index="${index}">
+            <div class="item-header">
+                <div class="item-title">${item.title || ''}</div>
+                ${item.date ? `<div class="item-date">${item.date}</div>` : ''}
+                ${item.source ? `<div class="item-source">${item.source}</div>` : ''}
+            </div>
+            ${item.description ? `<div class="item-description">${item.description}</div>` : ''}
+        </div>
+    `;
+}
 
 // Function to render content for a category
 // afterRender (optional) runs once the list is in place - used by the router
@@ -328,7 +511,6 @@ function renderContent(category, afterRender) {
     const categoryTitle = `${buttonEmoji[category] ? buttonEmoji[category] + ' ' : ''}${categoryName}`;
     const categoryImage = categoryInfo.image || defaultImage;
     const categoryFocus = categoryInfo.focus || '50% 50%';
-    const mobileFocus = categoryInfo.mobileFocus || categoryFocus;
 
     const isMobile = isMobileDevice();
 
@@ -342,39 +524,25 @@ function renderContent(category, afterRender) {
     if (isMobile) {
         if (items.length === 0) {
             contentArea.innerHTML = `
-                <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryTitle}</div>
-                </div>
                 <div class="welcome-message">
                     <p>No content available yet. Check back soon!</p>
                 </div>
             `;
         } else {
             let contentHTML = `
-                <div class="mobile-sticky-header">
                     <div class="mobile-section-hero">
-                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${mobileFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
+                        <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
                     <div class="mobile-section-title">${categoryTitle}</div>
-                </div>
                 <div class="content-items">
             `;
 
             items.forEach((item, index) => {
-                const itemUrl = item.url || item.link || '#';
-                contentHTML += `
-                    <div class="content-item" data-url="${itemUrl}" data-index="${index}">
-                        <div class="item-header">
-                            <div class="item-title">${item.title}</div>
-                            <div class="item-date">${item.date}</div>
-                            <div class="item-source">${item.source}</div>
-                        </div>
-                        <div class="item-description">${item.description}</div>
-                    </div>
-                `;
+                contentHTML += itemCardHTML(item, index);
             });
 
             contentHTML += `</div>`;
@@ -419,6 +587,7 @@ function renderContent(category, afterRender) {
     if (existingImgContainer) {
         // The home-page crossfade layer isn't needed in the sidebar
         clearTimeout(faceFadeTimer);
+        faceToken++; // cancel any face swap still waiting to finish
         existingImgContainer.querySelector('.face-fade')?.remove();
         // Update the image source to the category-specific image
         const img = existingImgContainer.querySelector('img');
@@ -467,17 +636,7 @@ function renderContent(category, afterRender) {
             `;
 
             items.forEach((item, index) => {
-                const itemUrl = item.url || item.link || '#';
-                contentHTML += `
-                    <div class="content-item" data-url="${itemUrl}" data-index="${index}">
-                        <div class="item-header">
-                            <div class="item-title">${item.title}</div>
-                            <div class="item-date">${item.date}</div>
-                            <div class="item-source">${item.source}</div>
-                        </div>
-                        <div class="item-description">${item.description}</div>
-                    </div>
-                `;
+                contentHTML += itemCardHTML(item, index);
             });
 
             contentHTML += `</div>`;
@@ -499,6 +658,7 @@ function renderContent(category, afterRender) {
         // Scroll entire page to top after layout has updated (so it sticks)
         requestAnimationFrame(() => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateSidebarFade();
         });
         if (afterRender) afterRender();
     };
@@ -514,6 +674,9 @@ function renderContent(category, afterRender) {
 // Function to show individual item content
 async function showItemContent(item, category) {
     let bodyHTML = "";
+    // If the visitor navigates away while an article file is still loading,
+    // don't swap the (now stale) article in afterwards.
+    const viewAtStart = location.hash;
 
     // 1) Prefer inline content field if present
     if (item.content) {
@@ -525,6 +688,7 @@ async function showItemContent(item, category) {
     else if (item.file) {
         try {
             const response = await fetch(item.file);
+            if (!response.ok) throw new Error(`${response.status} for ${item.file}`);
             let fileHTML = await response.text();
             // Strip first <h1>...</h1> so we don't show duplicate title (title is in sticky header)
             fileHTML = fileHTML.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '').trim();
@@ -542,20 +706,21 @@ async function showItemContent(item, category) {
                 </div>
             `;
         }
+        if (location.hash !== viewAtStart) return;
     } 
     // 3) Otherwise, fall back to external URL + description if available
     else if (item.url && item.url !== "#") {
         bodyHTML = `
-            <div class="item-full-description">${item.description}</div>
+            <div class="item-full-description">${item.description || ''}</div>
             <div class="item-link">
-                <a href="${item.url}" target="_blank" class="external-link">Read full article →</a>
+                <a href="${item.url}" target="_blank" rel="noopener" class="external-link">Read full article →</a>
             </div>
         `;
     } 
     // 4) Final fallback to description only
     else {
         bodyHTML = `
-            <div class="item-full-description">${item.description}</div>
+            <div class="item-full-description">${item.description || ''}</div>
         `;
     }
 
@@ -567,10 +732,10 @@ async function showItemContent(item, category) {
                 <button class="back-to-list-btn" onclick="goTo('${category}')">← Back to List</button>
             </div>
             <div class="item-content-header">
-                <div class="item-full-title">${item.title}</div>
+                <div class="item-full-title">${item.title || ''}</div>
                 <div class="item-meta">
-                    <span class="item-full-date">${item.date}</span>
-                    <span class="item-full-source">${item.source}</span>
+                    ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}
+                    ${item.source ? `<span class="item-full-source">${item.source}</span>` : ''}
                 </div>
             </div>
             <div class="item-content">
@@ -621,16 +786,21 @@ function goTo(path) {
 }
 window.goTo = goTo;
 
+const SITE_TITLE = document.title;
+
 function route() {
     const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
 
     if (!category || !categoryData[category]) {
+        document.title = SITE_TITLE;
         showProfile();
         return;
     }
 
     const items = contentData[category] || [];
     const index = slug ? items.findIndex((item, i) => getItemSlug(item, i) === slug) : -1;
+    // Browser tab / history entry names the page you're on
+    document.title = `${index >= 0 ? items[index].title : getCategoryName(category)} · ${SITE_TITLE}`;
     const openItem = index >= 0 ? () => showItemContent(items[index], category) : null;
 
     if (currentCategory !== category) {
@@ -649,6 +819,19 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
+
+// Phone and desktop section layouts are built differently, so crossing the
+// 768px line (e.g. rotating a phone to landscape) redraws the current view.
+let wasMobileLayout = isMobileDevice();
+window.addEventListener('resize', () => {
+    const mobileNow = isMobileDevice();
+    if (mobileNow === wasMobileLayout) return;
+    wasMobileLayout = mobileNow;
+    if (onHomePage()) return; // home page adapts with CSS alone
+    document.querySelector('.sidebar-sticky-header')?.remove();
+    currentCategory = null; // force a full re-render
+    route();
+});
 
 // Add click event listeners to all sidebar buttons
 sidebarButtons.forEach(button => {

@@ -13,7 +13,10 @@ Widths to test: **Desktop** (1440px), **Tablet** (~850px), **Large phone** (~600
 - [ ] Desktop: circle the cursor around the photo → face turns toward it in all 8 directions (incl. diagonals), smooth fade, no flicker
 - [ ] Cursor over the photo → face looks straight ahead
 - [ ] Move cursor out of the window or switch tabs → face resets to front
-- [ ] Phones: face stays on the default photo
+- [ ] Phones (or laptop with `?touch=1`): tap around the photo → face looks toward the tap, then back to front
+- [ ] Phones: "psst… tap me" pill hops to a new corner on each tap, new text each time, gone after the 4th message; reload → starts again
+- [ ] Phones: face glances around on its own every few seconds; scroll down to the buttons → it looks down at them
+- [ ] Every button has its emoji, on home and in section pages; section title shows the same emoji
 - [ ] Footer "Looking for my old site? →" shows on home only, not in sections/articles
 
 ## Sections
@@ -37,10 +40,12 @@ Widths to test: **Desktop** (1440px), **Tablet** (~850px), **Large phone** (~600
 - [ ] Browser Back / Forward step through home → section → article correctly
 - [ ] Paste an article link into a new tab → opens straight to that article
 - [ ] Bad link (e.g. `#nope`, `#write/nope`) → falls back to home / the section list
+- [ ] Browser tab title changes: "I write · IAMSHILPI", then the article's title
+- [ ] Phone: rotate to landscape and back inside a section/article → layout redraws, nothing broken
 - [ ] Tab shows the favicon (your photo)
 
 ## General
-- [ ] All 8 section images + 5 face images look right (no black areas, not blurry)
+- [ ] All 8 section images + 9 face images look right (no black areas, not blurry)
 - [ ] After deploying: paste the site URL into LinkedIn/WhatsApp → preview card shows title, description, photo
 - [ ] No errors in the browser console (Cmd+Opt+J) on any page
 - [ ] Resize desktop ↔ phone width on home page → layout adapts, nothing breaks

@@ -1,82 +1,60 @@
-# Personal Website
+# IAMSHILPI
 
-A simple, responsive personal website with an easy-to-modify structure.
+My personal website: plain HTML, CSS and JavaScript, with no build step.
 
-## Features
+## Preview locally
 
-- **Header**: Social media links (Twitter, Instagram, LinkedIn, Resume)
-- **Sidebars**: Large category buttons on left and right
-- **Center**: Profile picture that changes based on selected category
-- **Responsive**: Works on all screen sizes
+```
+python3 -m http.server 8934 --bind 127.0.0.1
+```
+Then open http://localhost:8934. Opening `index.html` directly won't load articles.
+To try the phone "tap the photo" features on a laptop, add `?touch=1` to the address: http://localhost:8934/?touch=1
 
-## How to Customize
+## Adding content
 
-### Update Social Media Links
+Everything listed in a section lives in **`data.js`**, one block per section
+(`write`, `build`, `paint`, `travel`, `comedy`, `dance`, `readwatch`, `brag`).
+Items show in the order you list them, so put the newest first.
 
-Edit the links in `index.html` in the header section:
-```html
-<a href="https://twitter.com/yourhandle" target="_blank" class="social-link" title="Twitter">Twitter</a>
-<a href="https://instagram.com/yourhandle" target="_blank" class="social-link" title="Instagram">Instagram</a>
-<a href="https://linkedin.com/in/yourhandle" target="_blank" class="social-link" title="LinkedIn">LinkedIn</a>
-<a href="/resume.pdf" target="_blank" class="social-link" title="Resume">Resume</a>
+```js
+write: [
+    {
+        title: "My article title",           // required
+        date: "30 Dec 2024",                 // optional
+        source: "Originally on LinkedIn",    // optional
+        description: "One or two lines shown on the tile.",
+
+        // Then ONE of these, for what opens when the tile is clicked:
+        file: "content/write/my-article.html",   // a full article page on this site
+        // url: "https://...",                   // a link elsewhere: shows description + "Read full article →"
+        // content: "<p>Short text…</p>",        // a short inline body
+
+        // slug: "my-article"  // optional: the link becomes iamshilpi.com/#write/my-article
+    },
+],
 ```
 
-### Add Your Profile Picture
+- **Full articles** are HTML files in `content/<section>/`. Plain `<p>`, `<h2>`, `<ul>`, `<img>`, `<a>` and similar tags are enough, and the site styles them.
+  A first `<h1>` is removed automatically, because the title already shows above the article.
+  Each article's shareable link is `#<section>/<file name without .html>`, e.g. `#write/confirmation-bias`.
+- **Images inside articles** go in `content/<section>/` next to the article (or in `images/`).
+  Resize them first: about 1200px on the long side keeps pages fast.
+- **Any field you leave out** is simply not shown.
+- **A section with no items** shows "No content available yet".
 
-1. Add your default profile picture as `profile.jpg` in the root directory
-2. The image will display in the center section
+## Changing other things
 
-### Add Category Images
+| What | Where |
+|---|---|
+| Section names, banner photos, photo crop (`focus`) | `categoryData` at the top of `script.js` |
+| Button emojis | `buttonEmoji` in `script.js` |
+| Social links, intro text, footer | `index.html` |
+| Face photos that follow the cursor | `profile*.jpg` (all 900×1200) |
+| Phone "tap me" pill messages | `FACE_HINTS` in `script.js` |
+| Link-preview image | `og-image.jpg` |
 
-1. Create an `images` folder in the root directory
-2. Add images for each category (e.g., `write.jpg`, `build.jpg`, `paint.jpg`, etc.)
-3. Update the image paths in `script.js` in the `categoryData` object if needed
+Full-size original photos are kept in `originals/`, which is not uploaded.
 
-### Adding New Categories
-
-1. Add a new button in `index.html` in either the left or right sidebar:
-```html
-<button class="sidebar-btn" data-category="newcategory">I do something new</button>
-```
-
-2. Add the category data in `script.js` in the `categoryData` object:
-```javascript
-const categoryData = {
-    // ... existing categories
-    newcategory: {
-        name: "I do something new",
-        image: "images/newcategory.jpg"
-    }
-};
-```
-
-3. Add the corresponding image file in the `images` folder
-
-## File Structure
-
-- `index.html` - Main HTML structure
-- `styles.css` - All styling (responsive design included)
-- `script.js` - JavaScript for interactivity and image switching
-- `profile.jpg` - Default profile picture (add your own)
-- `images/` - Folder for category-specific images (create this folder)
-  - `write.jpg`
-  - `build.jpg`
-  - `paint.jpg`
-  - etc.
-
-## Responsive Design
-
-The website is fully responsive and adapts to:
-- Desktop (1024px+)
-- Tablet (768px - 1024px)
-- Mobile (480px - 768px)
-- Small Mobile (< 480px)
-
-On mobile devices, the sidebars become horizontal scrollable bars.
-
-## Customization
-
-- Colors: Edit the color values in `styles.css`
-- Fonts: Change the `font-family` in `styles.css`
-- Layout: Modify the grid layout in `.main-content` in `styles.css`
-
+## Other docs
+- `TODO.md`: what's left before launch, and the launch steps
+- `QA.md`: the checklist to test the site
