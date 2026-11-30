@@ -494,6 +494,8 @@ function renderContent(category, afterRender) {
     const items = contentData[category] || [];
     const categoryInfo = categoryData[category] || { name: category, image: defaultImage };
     const categoryName = categoryInfo.name;
+    // Section title gets the same emoji as its button
+    const categoryTitle = `${buttonEmoji[category] ? buttonEmoji[category] + ' ' : ''}${categoryName}`;
     const categoryImage = categoryInfo.image || defaultImage;
     const categoryFocus = categoryInfo.focus || '50% 50%';
 
@@ -512,7 +514,7 @@ function renderContent(category, afterRender) {
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
-                    <div class="mobile-section-title">${categoryName}</div>
+                    <div class="mobile-section-title">${categoryTitle}</div>
                 <div class="welcome-message">
                     <p>No content available yet. Check back soon!</p>
                 </div>
@@ -522,7 +524,7 @@ function renderContent(category, afterRender) {
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
-                    <div class="mobile-section-title">${categoryName}</div>
+                    <div class="mobile-section-title">${categoryTitle}</div>
                 <div class="content-items">
             `;
 
@@ -606,7 +608,7 @@ function renderContent(category, afterRender) {
         categoryHeader.className = 'category-header-sidebar';
         stickyHeader.appendChild(categoryHeader);
     }
-    categoryHeader.textContent = categoryName;
+    categoryHeader.textContent = categoryTitle;
     
     // Scroll to top smoothly
     window.scrollTo({
