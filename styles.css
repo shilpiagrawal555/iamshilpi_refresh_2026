@@ -1607,3 +1607,20 @@ img {
     color: #fff;
     border-color: #333;
 }
+
+/* 4. Phones: the 8 section buttons in two columns, so they show up right
+      under the photo instead of a long single list */
+@media (max-width: 768px) {
+    .main-content:not(.content-view) .sidebar-left {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .main-content:not(.content-view) .sidebar-btn {
+        min-height: 52px;
+        padding: 10px 12px;
+        gap: 8px;
+        line-height: 1.25;
+    }
+}
