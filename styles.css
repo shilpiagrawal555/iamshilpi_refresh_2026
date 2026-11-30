@@ -1567,3 +1567,13 @@ img {
     }
 }
 
+
+/* ==== Design tweaks (preview branch) ==== */
+
+/* 1. Comfortable reading width for articles (~70 characters a line) */
+.item-content-header,
+.item-content {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
