@@ -976,6 +976,7 @@ img {
 }
 
 .content-item {
+    display: block;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     padding: 25px;
@@ -984,46 +985,59 @@ img {
     width: 100%;
     box-sizing: border-box;
     cursor: pointer;
+    color: inherit;
+    text-decoration: none;
 }
 
-.content-item:hover {
+.content-item:hover,
+.content-item:focus-visible {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transform: translateY(-2px);
     border-color: #333;
 }
 
-.item-header {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 20px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #e0e0e0;
-    margin-bottom: 15px;
+.content-item:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
+
+/* Optional small label above the title (Article / Poem / Thread ...) */
+.item-tag {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #888;
 }
 
 .item-title {
+    display: block;
     font-size: 20px;
     font-weight: 600;
     color: #333;
 }
 
-.item-date {
+/* "30 Dec 2024 · iamshilpi.com" */
+.item-meta-line {
+    display: block;
+    margin-top: 6px;
     font-size: 14px;
     color: #666;
-    text-align: right;
 }
 
-.item-source {
-    font-size: 14px;
-    color: #666;
-    text-align: right;
-    font-style: italic;
-}
-
+/* One-line summary, clamped to 2 lines */
 .item-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-top: 12px;
     font-size: 16px;
     color: #555;
-    line-height: 1.8;
+    line-height: 1.6;
 }
 
 /* Mobile content section layout helpers */
@@ -1145,21 +1159,6 @@ img {
         max-width: 100%;
     }
 
-    /* Article cards: title gets the full width, date + source underneath
-       (three columns squeezed the title into a narrow stack) */
-    .item-header {
-        grid-template-columns: auto auto 1fr;
-        gap: 6px 16px;
-    }
-
-    .item-title {
-        grid-column: 1 / -1;
-    }
-
-    .item-date,
-    .item-source {
-        text-align: left;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1364,16 +1363,6 @@ img {
     
     .content-item {
         padding: 20px;
-    }
-    
-    .item-header {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-    
-    .item-date,
-    .item-source {
-        text-align: left;
     }
     
     .item-title {

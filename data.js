@@ -2,60 +2,68 @@
 const contentData = {
     write: [
         {
+            tag: "Talk notes",
             title: "Data \"versus\" Gut",
             date: "1 Mar 2026",
             source: "Originally on LinkedIn",
-            description: "Your intuition is your past experience talking. Sometimes your past has never seen what's coming. It's not data VERSUS gut. It's data AND gut.",
+            description: "It's not data versus gut, it's data and gut. When to trust which, from my eChai Ventures talk.",
             file: "content/write/data-versus-gut.html",
             discuss: { linkedin: "https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/" }
         },
         {
+            tag: "Article",
             title: "Confirmation Bias (Stories We Tell Ourselves Matter)",
             date: "30 Dec 2024",
             source: "Originally on iamshilpi.com",
-            description: "“The only thing standing between you and your goal is the bullshit story you keep telling yourself as to why you can't achieve it.” ― Jordan Belfort. Confirmation bias is like a swamp you don't realise you're in. Confirmation bias is everywhere, we're just too blind to see it. Once we see it, we're too stuck in the swamp to be able to pull ourselves out.",
+            description: "The stories we tell ourselves about what we can't do, and how they quietly come true.",
             file: "content/write/confirmation-bias.html"
         },
         {
+            tag: "Article",
             title: "My Ways To Deal With Imposter Syndrome",
             date: "15 Jun 2021",
             source: "Originally on iamshilpi.com",
-            description: "Do you sometimes doubt your skills or competence? Do you feel like an imposter or fraud when you achieve something, like someday they would find out that you're not good enough?",
+            description: "What I do when I feel I don't deserve what I got: accept the lemon, then decide what's next.",
             file: "content/write/imposter-syndrome.html"
         },
         {
+            tag: "Article",
             title: "COVID-19 Basics 101",
             date: "5 Feb 2021",
             source: "Originally on iamshilpi.com",
-            description: "Basic information on covid hopefully you won't need. What is the disease? How do I measure? What is the cure? What can I do? Aim is to share and increase awareness and help if possible.",
+            description: "A plain-language guide: what the disease is, how to measure it, how it's treated, what you can do.",
             file: "content/write/covid.html"
         },
         {
+            tag: "Article",
             title: "Why I Avoid LinkedIn",
             date: "5 Oct 2020",
             source: "Originally on iamshilpi.com",
-            description: "Whenever somebody has to connect professionally, they provide their LinkedIn details. I, on the contrary, tend to recommend people to avoid LinkedIn to get in touch with me. I often get asked the reason for this.",
+            description: "Why I nudge people to reach me anywhere but LinkedIn.",
             file: "content/write/why-i-avoid-linkedin.html"
         },
         {
+            tag: "Article",
             title: "Auf Wiedersehen, Gurgaon!",
             date: "17 Mar 2019",
             source: "Originally on Instagram",
-            description: "This is a short personal note I wrote when I moved to Bangalore from Gurgaon. Gurgaon, of course, has always topped the pollution charts but this note summarizes what it meant for me.",
+            description: "A goodbye note to Gurgaon, and the people who made it home, as I moved to Bangalore.",
             file: "content/write/auf-wiedersehen-gurgaon.html"
         },
         {
+            tag: "Poem",
             title: "Who Am I?",
             date: "18 Feb 2018",
-            source: "Poem · originally on iamshilpi.com",
-            description: "A long poem written by Shaista and I depicting the haphazard, clogged, jumbled up internal existential crisis. It's an attempt to ask the moral, philosophical and ethical questions.",
+            source: "Originally on iamshilpi.com",
+            description: "A long poem, written with Shaista, about the jumbled existential questions we usually ignore.",
             file: "content/write/who-am-i.html"
         },
         {
+            tag: "Poem",
             title: "Nirbhaya",
             date: "20 Feb 2012",
-            source: "Poem · originally on iamshilpi.com",
-            description: "A poem written by me telling the story of a young girl. 'Nearly four out of five women in India have faced public harassment', said a survey by ActionAid UK in 2016.",
+            source: "Originally on iamshilpi.com",
+            description: "A poem telling one young girl's story of the harassment so many women in India face.",
             file: "content/write/nirbhaya.html"
         }
     ],

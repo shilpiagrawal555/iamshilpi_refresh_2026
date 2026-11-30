@@ -485,18 +485,27 @@ window.addEventListener('resize', () => {
 // Make showProfile globally accessible for onclick
 window.showProfile = showProfile;
 
-// One tile in a section list. Any field left out of data.js is just skipped
-// (instead of showing the word "undefined").
-function itemCardHTML(item, index) {
+// One card in a section list. The whole card is a link:
+//   - internal items (file / content) open the article view via the URL hash
+//   - external items (only a `url`, e.g. LinkedIn / X) open in a new tab, marked ↗
+// Any field left out of data.js is just skipped.
+function isExternalItem(item) {
+    return !item.file && !item.content && !!item.url && item.url !== '#';
+}
+
+function itemCardHTML(item, index, category) {
+    const external = isExternalItem(item);
+    const href = external ? item.url : `#${category}/${encodeURIComponent(getItemSlug(item, index))}`;
+    // Cards show a short source ("iamshilpi.com"); the article page keeps the full text
+    const source = (item.source || '').replace(/^originally\s+(?:published\s+)?on\s+/i, '');
+    const meta = [item.date, source && `${source}${external ? ' ↗' : ''}`].filter(Boolean).join(' · ');
     return `
-        <div class="content-item" data-index="${index}">
-            <div class="item-header">
-                <div class="item-title">${item.title || ''}</div>
-                ${item.date ? `<div class="item-date">${item.date}</div>` : ''}
-                ${item.source ? `<div class="item-source">${item.source}</div>` : ''}
-            </div>
-            ${item.description ? `<div class="item-description">${item.description}</div>` : ''}
-        </div>
+        <a class="content-item" href="${href}"${external ? ' target="_blank" rel="noopener"' : ''}>
+            ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ''}
+            <span class="item-title">${item.title || ''}</span>
+            ${meta ? `<span class="item-meta-line">${meta}</span>` : ''}
+            ${item.description ? `<span class="item-description">${item.description}</span>` : ''}
+        </a>
     `;
 }
 
@@ -575,19 +584,11 @@ function renderContent(category, afterRender) {
             `;
 
             items.forEach((item, index) => {
-                contentHTML += itemCardHTML(item, index);
+                contentHTML += itemCardHTML(item, index, category);
             });
 
             contentHTML += `</div>`;
             contentArea.innerHTML = contentHTML;
-
-            // Add click handlers to content items
-            const contentItems = contentArea.querySelectorAll('.content-item');
-            contentItems.forEach((item, index) => {
-                item.addEventListener('click', function() {
-                    goTo(`${category}/${getItemSlug(items[index], index)}`);
-                });
-            });
         }
 
         // Expand layout for content viewing
@@ -666,19 +667,11 @@ function renderContent(category, afterRender) {
             `;
 
             items.forEach((item, index) => {
-                contentHTML += itemCardHTML(item, index);
+                contentHTML += itemCardHTML(item, index, category);
             });
 
             contentHTML += `</div>`;
             contentArea.innerHTML = contentHTML;
-
-            // Add click handlers to content items
-            const contentItems = contentArea.querySelectorAll('.content-item');
-            contentItems.forEach((item, index) => {
-                item.addEventListener('click', function() {
-                    goTo(`${category}/${getItemSlug(items[index], index)}`);
-                });
-            });
         }
 
         // Expand layout for content viewing

@@ -19,14 +19,15 @@ Items show in the order you list them, so put the newest first.
 ```js
 write: [
     {
+        tag: "Article",                      // optional small label above the title (Article / Poem / Thread …)
         title: "My article title",           // required
         date: "30 Dec 2024",                 // optional
-        source: "Originally on LinkedIn",    // optional
-        description: "One or two lines shown on the tile.",
+        source: "Originally on LinkedIn",    // optional; cards show it short ("LinkedIn"), the article page in full
+        description: "One line for the card.", // a summary, not the first paragraph; cut off after 2 lines
 
         // Then ONE of these, for what opens when the tile is clicked:
         file: "content/write/my-article.html",   // a full article page on this site
-        // url: "https://...",                   // a link elsewhere: shows description + "Read full article →"
+        // url: "https://...",                   // a link elsewhere: the card opens it in a new tab, marked ↗
         // content: "<p>Short text…</p>",        // a short inline body
 
         // slug: "my-article"  // optional: the link becomes iamshilpi.com/#write/my-article
