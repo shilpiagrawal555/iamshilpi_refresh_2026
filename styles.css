@@ -1625,3 +1625,29 @@ img {
         line-height: 1.25;
     }
 }
+
+/* 5. One warm accent colour (from the sunset in the home photo) for links,
+      tags and highlights; everything else stays greyscale */
+:root {
+    --accent: #b5543a;
+}
+
+.item-full-content a,
+.item-discuss a,
+.external-link,
+.testimonial-name a {
+    color: var(--accent);
+}
+
+.item-tag {
+    color: var(--accent);
+}
+
+.testimonial {
+    border-left-color: var(--accent);
+}
+
+.content-item:hover,
+.content-item:focus-visible {
+    border-color: var(--accent);
+}
