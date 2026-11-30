@@ -2,6 +2,14 @@
 const contentData = {
     write: [
         {
+            title: "Data \"versus\" Gut",
+            date: "1 Mar 2026",
+            source: "Originally on LinkedIn",
+            description: "Your intuition is your past experience talking. Sometimes your past has never seen what's coming. It's not data VERSUS gut. It's data AND gut.",
+            file: "content/write/data-versus-gut.html",
+            discuss: { linkedin: "https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/" }
+        },
+        {
             title: "Confirmation Bias (Stories We Tell Ourselves Matter)",
             date: "30 Dec 2024",
             source: "Originally on iamshilpi.com",
