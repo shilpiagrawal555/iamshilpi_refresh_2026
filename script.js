@@ -2,8 +2,6 @@
 const sidebarButtons = document.querySelectorAll('.sidebar-btn');
 const contentArea = document.getElementById('contentArea');
 const mainContent = document.querySelector('.main-content');
-const profileImage = document.getElementById('profileImage');
-const profileImageContainer = document.querySelector('.profile-image-container');
 
 // Category display names and images.
 // `focus` = which part of the photo stays in view when it's cropped to the
@@ -124,7 +122,7 @@ function showProfile() {
     
     contentArea.innerHTML = `
         <div class="profile-image-container">
-            <img src="${defaultImage}" alt="Profile Picture" class="profile-image" id="profileImage" onerror="this.style.display='none'">
+            <img src="${defaultImage}" alt="Shilpi Agrawal" class="profile-image" id="profileImage" onerror="this.style.display='none'">
             <img src="${defaultImage}" alt="" aria-hidden="true" class="profile-image face-fade" id="faceFade">
             ${touchMode && faceHintStep() < FACE_HINTS.length ? `<span class="face-hint ${faceHintPos()}" aria-hidden="true">${FACE_HINTS[faceHintStep()]}</span>` : ''}
         </div>
@@ -487,6 +485,21 @@ window.addEventListener('resize', () => {
 // Make showProfile globally accessible for onclick
 window.showProfile = showProfile;
 
+// One tile in a section list. Any field left out of data.js is just skipped
+// (instead of showing the word "undefined").
+function itemCardHTML(item, index) {
+    return `
+        <div class="content-item" data-index="${index}">
+            <div class="item-header">
+                <div class="item-title">${item.title || ''}</div>
+                ${item.date ? `<div class="item-date">${item.date}</div>` : ''}
+                ${item.source ? `<div class="item-source">${item.source}</div>` : ''}
+            </div>
+            ${item.description ? `<div class="item-description">${item.description}</div>` : ''}
+        </div>
+    `;
+}
+
 // Function to render content for a category
 // afterRender (optional) runs once the list is in place - used by the router
 // to open an article straight from a shared link.
@@ -529,17 +542,7 @@ function renderContent(category, afterRender) {
             `;
 
             items.forEach((item, index) => {
-                const itemUrl = item.url || item.link || '#';
-                contentHTML += `
-                    <div class="content-item" data-url="${itemUrl}" data-index="${index}">
-                        <div class="item-header">
-                            <div class="item-title">${item.title}</div>
-                            <div class="item-date">${item.date}</div>
-                            <div class="item-source">${item.source}</div>
-                        </div>
-                        <div class="item-description">${item.description}</div>
-                    </div>
-                `;
+                contentHTML += itemCardHTML(item, index);
             });
 
             contentHTML += `</div>`;
@@ -633,17 +636,7 @@ function renderContent(category, afterRender) {
             `;
 
             items.forEach((item, index) => {
-                const itemUrl = item.url || item.link || '#';
-                contentHTML += `
-                    <div class="content-item" data-url="${itemUrl}" data-index="${index}">
-                        <div class="item-header">
-                            <div class="item-title">${item.title}</div>
-                            <div class="item-date">${item.date}</div>
-                            <div class="item-source">${item.source}</div>
-                        </div>
-                        <div class="item-description">${item.description}</div>
-                    </div>
-                `;
+                contentHTML += itemCardHTML(item, index);
             });
 
             contentHTML += `</div>`;
@@ -681,6 +674,9 @@ function renderContent(category, afterRender) {
 // Function to show individual item content
 async function showItemContent(item, category) {
     let bodyHTML = "";
+    // If the visitor navigates away while an article file is still loading,
+    // don't swap the (now stale) article in afterwards.
+    const viewAtStart = location.hash;
 
     // 1) Prefer inline content field if present
     if (item.content) {
@@ -692,6 +688,7 @@ async function showItemContent(item, category) {
     else if (item.file) {
         try {
             const response = await fetch(item.file);
+            if (!response.ok) throw new Error(`${response.status} for ${item.file}`);
             let fileHTML = await response.text();
             // Strip first <h1>...</h1> so we don't show duplicate title (title is in sticky header)
             fileHTML = fileHTML.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '').trim();
@@ -709,20 +706,21 @@ async function showItemContent(item, category) {
                 </div>
             `;
         }
+        if (location.hash !== viewAtStart) return;
     } 
     // 3) Otherwise, fall back to external URL + description if available
     else if (item.url && item.url !== "#") {
         bodyHTML = `
-            <div class="item-full-description">${item.description}</div>
+            <div class="item-full-description">${item.description || ''}</div>
             <div class="item-link">
-                <a href="${item.url}" target="_blank" class="external-link">Read full article →</a>
+                <a href="${item.url}" target="_blank" rel="noopener" class="external-link">Read full article →</a>
             </div>
         `;
     } 
     // 4) Final fallback to description only
     else {
         bodyHTML = `
-            <div class="item-full-description">${item.description}</div>
+            <div class="item-full-description">${item.description || ''}</div>
         `;
     }
 
@@ -734,10 +732,10 @@ async function showItemContent(item, category) {
                 <button class="back-to-list-btn" onclick="goTo('${category}')">← Back to List</button>
             </div>
             <div class="item-content-header">
-                <div class="item-full-title">${item.title}</div>
+                <div class="item-full-title">${item.title || ''}</div>
                 <div class="item-meta">
-                    <span class="item-full-date">${item.date}</span>
-                    <span class="item-full-source">${item.source}</span>
+                    ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}
+                    ${item.source ? `<span class="item-full-source">${item.source}</span>` : ''}
                 </div>
             </div>
             <div class="item-content">
@@ -788,16 +786,21 @@ function goTo(path) {
 }
 window.goTo = goTo;
 
+const SITE_TITLE = document.title;
+
 function route() {
     const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
 
     if (!category || !categoryData[category]) {
+        document.title = SITE_TITLE;
         showProfile();
         return;
     }
 
     const items = contentData[category] || [];
     const index = slug ? items.findIndex((item, i) => getItemSlug(item, i) === slug) : -1;
+    // Browser tab / history entry names the page you're on
+    document.title = `${index >= 0 ? items[index].title : getCategoryName(category)} · ${SITE_TITLE}`;
     const openItem = index >= 0 ? () => showItemContent(items[index], category) : null;
 
     if (currentCategory !== category) {
@@ -816,6 +819,19 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
+
+// Phone and desktop section layouts are built differently, so crossing the
+// 768px line (e.g. rotating a phone to landscape) redraws the current view.
+let wasMobileLayout = isMobileDevice();
+window.addEventListener('resize', () => {
+    const mobileNow = isMobileDevice();
+    if (mobileNow === wasMobileLayout) return;
+    wasMobileLayout = mobileNow;
+    if (onHomePage()) return; // home page adapts with CSS alone
+    document.querySelector('.sidebar-sticky-header')?.remove();
+    currentCategory = null; // force a full re-render
+    route();
+});
 
 // Add click event listeners to all sidebar buttons
 sidebarButtons.forEach(button => {
