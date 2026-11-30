@@ -8,7 +8,7 @@ Things to do before the site goes live. Tick each one off as it's done.
 
 ## 2. Add content
 Most entries in `data.js` are still placeholders.
-- [ ] **Write** — replace "Another article title" (points to fake `linkedin.com/posts/example2`)
+- [x] **Write** — all 7 published posts brought over from the old site (draft "How I landed in Europe" left out)
 - [ ] **Build** — replace "Project Name"
 - [ ] **Paint** — expand the "restarted my painting journey" entry (add photos of paintings?)
 - [ ] **Travel** — replace "Travel Destination"
@@ -49,7 +49,7 @@ Current site: GitHub Pages, repo `shilpiagrawal555/shilpiagrawal555.github.io`, 
 - [ ] Move the current built site into `/old/` — rewrite its absolute links (`/posts/…` → `/old/posts/…`) and strip its Gatsby JS so it's plain static pages
 - [ ] Put the new site at the repo root (keep the `CNAME` file = `iamshilpi.com`)
 - [ ] Root `sw.js` that unregisters the old site's offline service worker + clears its caches — otherwise returning visitors keep seeing the old site
-- [ ] `404.html` that redirects old URLs (e.g. `/posts/covid/`) to `/old/posts/covid/`
+- [ ] `404.html` that redirects old post URLs to the same article on the new site (`/posts/covid/` → `/#write/covid` — slugs match), anything else to `/old/…`
 - [ ] Don't upload `originals/`, `TODO.md`, `QA.md`
 - [ ] Test the whole thing locally (new site, `/old`, redirects) before pushing
 - [ ] Push to GitHub (Shilpi approves) → check live site + link previews

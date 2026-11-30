@@ -7,14 +7,48 @@ const contentData = {
             source: "Originally on iamshilpi.com",
             description: "“The only thing standing between you and your goal is the bullshit story you keep telling yourself as to why you can't achieve it.” ― Jordan Belfort. Confirmation bias is like a swamp you don't realise you're in. Confirmation bias is everywhere, we're just too blind to see it. Once we see it, we're too stuck in the swamp to be able to pull ourselves out.",
             file: "content/write/confirmation-bias.html"
-
         },
         {
-            title: "Another article title",
-            date: "10 Dec 2025",
-            source: "Originally on Linkedin",
-            description: "Description Description Description Description Description Description Description Description Description Description",
-            url: "https://linkedin.com/posts/example2" // Add URL to make tile clickable
+            title: "My Ways To Deal With Imposter Syndrome",
+            date: "15 Jun 2021",
+            source: "Originally on iamshilpi.com",
+            description: "Do you sometimes doubt your skills or competence? Do you feel like an imposter or fraud when you achieve something, like someday they would find out that you're not good enough?",
+            file: "content/write/imposter-syndrome.html"
+        },
+        {
+            title: "COVID-19 Basics 101",
+            date: "5 Feb 2021",
+            source: "Originally on iamshilpi.com",
+            description: "Basic information on covid hopefully you won't need. What is the disease? How do I measure? What is the cure? What can I do? Aim is to share and increase awareness and help if possible.",
+            file: "content/write/covid.html"
+        },
+        {
+            title: "Why I Avoid LinkedIn",
+            date: "5 Oct 2020",
+            source: "Originally on iamshilpi.com",
+            description: "Whenever somebody has to connect professionally, they provide their LinkedIn details. I, on the contrary, tend to recommend people to avoid LinkedIn to get in touch with me. I often get asked the reason for this.",
+            file: "content/write/why-i-avoid-linkedin.html"
+        },
+        {
+            title: "Auf Wiedersehen, Gurgaon!",
+            date: "17 Mar 2019",
+            source: "Originally on Instagram",
+            description: "This is a short personal note I wrote when I moved to Bangalore from Gurgaon. Gurgaon, of course, has always topped the pollution charts but this note summarizes what it meant for me.",
+            file: "content/write/auf-wiedersehen-gurgaon.html"
+        },
+        {
+            title: "Who Am I?",
+            date: "18 Feb 2018",
+            source: "Poem · originally on iamshilpi.com",
+            description: "A long poem written by Shaista and I depicting the haphazard, clogged, jumbled up internal existential crisis. It's an attempt to ask the moral, philosophical and ethical questions.",
+            file: "content/write/who-am-i.html"
+        },
+        {
+            title: "Nirbhaya",
+            date: "20 Feb 2012",
+            source: "Poem · originally on iamshilpi.com",
+            description: "A poem written by me telling the story of a young girl. 'Nearly four out of five women in India have faced public harassment', said a survey by ActionAid UK in 2016.",
+            file: "content/write/nirbhaya.html"
         }
     ],
     build: [
