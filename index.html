@@ -62,13 +62,14 @@
 
         <!-- Main content area -->
         <main class="main-content">
-            <!-- Left column. Home: "🛠️ I build stuff" (featured projects).
+            <!-- Left column. Home: the "I build stuff" tile + featured projects.
                  Section pages: the buttons below become the left menu. -->
             <aside class="sidebar sidebar-left">
-                <section class="home-col home-work" aria-labelledby="homeWorkHeading">
-                    <h2 class="home-col-heading" id="homeWorkHeading">🛠️ I build stuff</h2>
+                <section class="home-col home-work" aria-label="I build stuff">
+                    <!-- Same tile as the right column; opens the I build stuff page -->
+                    <button class="sidebar-btn home-tile home-build-tile" data-category="build">I build stuff</button>
+                    <!-- Featured projects (script.js) -->
                     <div class="home-work-list" id="homeWorkList"></div>
-                    <a class="home-col-link" href="#build" aria-label="See all work">see all →</a>
                 </section>
                 <button class="sidebar-btn" data-category="build">I build stuff</button>
                 <button class="sidebar-btn" data-category="write">I write</button>
@@ -88,8 +89,7 @@
             </section>
 
             <!-- Right column (home only): every other section as a light tile -->
-            <aside class="sidebar sidebar-right" id="rightSidebar" aria-labelledby="homeElseHeading">
-                <h2 class="home-col-heading" id="homeElseHeading">Everything else</h2>
+            <aside class="sidebar sidebar-right" id="rightSidebar" aria-label="Sections">
                 <div class="home-tiles">
                     <button class="sidebar-btn home-tile" data-category="write">I write</button>
                     <button class="sidebar-btn home-tile" data-category="paint">I paint</button>

@@ -2627,77 +2627,45 @@ a.recognition-card:focus-visible .recognition-title,
     }
 }
 
-/* ==== Home top section: one grid, two shared rows (desktop + tablet) ====
-   Row 1: "What I build · see all →" | (empty) | "Everything else"
-   Row 2: project cards | photo frame | section tiles - same top and bottom.
-   The side columns are subgrids, so their two rows line up with the photo's.
-   Column gap = tile gap. Phones keep their stacked layout. */
+/* ==== Home top section: 7 shared rows, three columns (desktop + tablet) ====
+   Right: one section tile per row. Left: "I build stuff" in row 1, then each
+   featured project spans two rows (2-3, 4-5, 6-7). Centre: the photo frame
+   spans all seven. Rows are equal and grow to fit the longest text, so the
+   top and bottom edges of all three columns always line up, the "I build
+   stuff" tile is exactly as tall as a right-column tile, and every gap is the
+   tile gap. (Side columns are subgrids of the main grid's rows.) */
 @media (min-width: 769px) {
     .main-content:not(.content-view) {
-        grid-template-rows: auto auto;
+        grid-template-rows: repeat(7, 1fr);
         column-gap: var(--tile-gap);
-        row-gap: 0;
+        row-gap: var(--tile-gap);
         align-items: stretch;
     }
 
     .main-content:not(.content-view) .sidebar-left,
+    .main-content:not(.content-view) .sidebar-right,
+    .main-content:not(.content-view) .content-area {
+        grid-row: 1 / -1;
+    }
+
+    .main-content:not(.content-view) .sidebar-left,
     .main-content:not(.content-view) .sidebar-right {
-        grid-row: 1 / span 2;
         display: grid;
         grid-template-rows: subgrid;
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 8px;
-        row-gap: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--tile-gap);
+        min-height: 0;
     }
 
-    .main-content:not(.content-view) .content-area {
-        grid-row: 2;
-    }
-
-    /* the "What I build" wrapper steps aside so its heading, link and list
-       sit directly in the left column's two rows */
-    .main-content:not(.content-view) .home-work {
+    /* their wrappers step aside so the tiles sit directly in the shared rows */
+    .main-content:not(.content-view) .home-work,
+    .main-content:not(.content-view) .home-work-list,
+    .main-content:not(.content-view) .home-tiles {
         display: contents;
     }
 
-    .main-content:not(.content-view) .home-col-heading {
-        grid-row: 1;
-        grid-column: 1;
-        align-self: end;
-        margin: 0 0 var(--tile-gap);
-        line-height: 1.3;
-    }
-
-    .main-content:not(.content-view) .home-col-link {
-        grid-row: 1;
-        grid-column: 2;
-        align-self: end;
-        justify-self: start;
-        /* sit on the heading's baseline: same bottom edge minus the size difference */
-        margin: 0 0 calc(var(--tile-gap) + 2px);
-        line-height: 1.3;
-    }
-
-    /* Left: 3 project cards share the row height evenly */
-    .main-content:not(.content-view) .home-work-list {
-        grid-row: 2;
-        grid-column: 1 / -1;
-        display: grid;
-        grid-auto-rows: 1fr;
-        align-content: stretch;
-        gap: var(--tile-gap);
-        min-height: 0;
-    }
-
-    /* Right: 7 tiles share the row height evenly, last one ends with the photo frame */
-    .main-content:not(.content-view) .home-tiles {
-        grid-row: 2;
-        grid-column: 1 / -1;
-        display: grid;
-        grid-auto-rows: 1fr;
-        align-content: stretch;
-        gap: var(--tile-gap);
-        min-height: 0;
+    .main-content:not(.content-view) .home-work .tile {
+        grid-row: span 2;
     }
 
     .main-content:not(.content-view) .sidebar-btn.home-tile {
@@ -2705,33 +2673,43 @@ a.recognition-card:focus-visible .recognition-title,
     }
 }
 
-/* Phones: "see all →" also sits right after the "What I build" heading */
+/* Desktop: the photo frame grows with the row (at least 500px) instead of a
+   fixed 500px, so the bottoms line up even when the project text runs longer;
+   the photo is cropped to fill it */
+@media (min-width: 1025px) {
+    .main-content:not(.content-view) .content-area {
+        height: auto;
+        min-height: 500px;
+        max-height: none;
+    }
+}
+
+/* Featured projects sit indented under the "I build stuff" tile */
+.main-content:not(.content-view) .home-work .tile {
+    width: auto;                 /* full width minus the indent, never wider than the column */
+    margin-left: 16px;
+}
+
+/* "I build stuff" tile: a small → at the right edge */
+.main-content:not(.content-view) .home-build-tile::after {
+    content: "→";
+    margin-left: auto;
+    font-size: 14px;
+    color: #888;
+}
+
+@media (hover: hover) {
+    .main-content:not(.content-view) .home-build-tile:hover::after {
+        color: var(--accent);
+    }
+}
+
+/* Phones: photo, then "I build stuff" + projects, then the section tiles */
 @media (max-width: 768px) {
     .main-content:not(.content-view) .home-work {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: baseline;
-        column-gap: 8px;
-        row-gap: 12px;
-    }
-
-    .main-content:not(.content-view) .home-work .home-col-heading {
-        grid-row: 1;
-        grid-column: 1;
-        align-self: baseline;
-        margin: 0;
-    }
-
-    .main-content:not(.content-view) .home-work .home-col-link {
-        grid-row: 1;
-        grid-column: 2;
-        justify-self: start;
-        align-self: baseline;
-    }
-
-    .main-content:not(.content-view) .home-work .home-work-list {
-        grid-row: 2;
-        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--tile-gap);
     }
 }
 

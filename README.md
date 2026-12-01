@@ -57,7 +57,7 @@ write: [
 
 ### Featured items and the home page
 Every item has `featured: true` or `featured: false`. Featured items:
-- **projects** (`build`): the first 3 show in the home page's left column, "🛠️ I build stuff"
+- **projects** (`build`): the first 3 show in the home page's left column, under the "I build stuff" tile
 - **other brag items**: "Recognition", the first block below the fold (bold source, title, year, ↗ if it has a `url`)
 - **testimonials** (brag, `type: "testimonial"`): up to 3 under "What people say"
 - **photos** (paint, dance, standup, travel, `type: "photo"`): up to 4 under "Off the clock", captioned "[emoji] [section] · see all →"

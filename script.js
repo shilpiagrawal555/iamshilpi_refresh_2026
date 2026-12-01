@@ -948,7 +948,7 @@ renderCurrently();
 // (it never takes focus itself, so Tab order is untouched)
 document.addEventListener('focusin', e => {
     if (touchMode || isMobileDevice() || !onHomePage()) return;
-    const target = e.target.closest('.home-work .content-item, .home-col-link, .home-tile, .recognition-card');
+    const target = e.target.closest('.home-work .content-item, .home-tile, .recognition-card');
     const photo = document.getElementById('profileImage');
     if (!target || !photo) return;
     const r = target.getBoundingClientRect();
