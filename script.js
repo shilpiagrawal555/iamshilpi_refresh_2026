@@ -852,10 +852,14 @@ if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
 // ---- Home overview: built only from `featured: true` items in data.js ----
 // Blocks hide themselves when nothing in them is featured.
+// Add ?preview=1 to the address to see the home blocks with the placeholder
+// testimonials and photos switched on (doesn't change data.js).
+const previewPlaceholders = new URLSearchParams(location.search).has('preview');
+
 function featuredIn(category, type = '') {
     return (contentData[category] || [])
         .map((item, index) => ({ item, index }))
-        .filter(({ item }) => item.featured && (item.type || '') === type);
+        .filter(({ item }) => (item.featured || (previewPlaceholders && type)) && (item.type || '') === type);
 }
 
 // Below the fold on the home page: "What people say" (featured testimonials,

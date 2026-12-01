@@ -67,6 +67,7 @@ All cards are built in `card.js` (the shared Card component).
 - **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `caption` (also the alt text), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as a photo grid at the top of their section page.
 
 There are placeholder entries of both (with `featured: false`) in `data.js` to copy from.
+To preview the home page with the placeholders switched on, open http://localhost:8934/?preview=1 (it doesn't change `data.js`).
 
 ## Changing other things
 
