@@ -2460,3 +2460,161 @@ a.recognition-card:focus-visible {
     font-size: 13.5px;
     line-height: 1.4;
 }
+
+/* ==== Home: one tile style (matches the hero photo frame) ====
+   White, 8px radius, 20px padding, soft shadow, no border. Used by project
+   cards, "Everything else" tiles, Recognition, testimonials and the
+   Off the clock polaroids. Hover / keyboard focus: slight lift + accent label. */
+:root {
+    --tile-bg: #fff;
+    --tile-radius: 8px;
+    --tile-padding: 20px;
+    --tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);          /* same as the photo frame */
+    --tile-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.14);
+    --tile-gap: 16px;                                     /* between tiles in every list/grid */
+}
+
+@media (max-width: 768px) {
+    :root {
+        --tile-padding: 16px;
+        --tile-gap: 12px;
+    }
+}
+
+.home-work .project-card,
+.main-content:not(.content-view) .sidebar-btn.home-tile,
+.recognition-card,
+.home-below .quote-card,
+.photo-strip .photo-card {
+    background-color: var(--tile-bg);
+    border: none;
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.home-work .project-card,
+.recognition-card,
+.home-below .quote-card {
+    padding: var(--tile-padding);
+}
+
+/* One gap between tiles everywhere */
+.main-content:not(.content-view) .home-work-list,
+.main-content:not(.content-view) .home-tiles,
+.recognition-grid,
+.home-below .quote-grid,
+.photo-strip {
+    gap: var(--tile-gap);
+}
+
+/* "Everything else": 7 slim tiles, one per row, as tall as their label */
+.main-content:not(.content-view) .home-tiles {
+    border-top: none;
+}
+
+.main-content:not(.content-view) .sidebar-btn.home-tile {
+    min-height: 48px;
+    padding: 0 var(--tile-padding);
+    border-bottom: none;
+}
+
+@media (min-width: 769px) {
+    .main-content:not(.content-view) .home-tiles {
+        grid-auto-rows: auto;
+        align-content: start;
+    }
+
+    .main-content:not(.content-view) .sidebar-btn.home-tile {
+        min-height: 48px;
+    }
+}
+
+/* Recognition: 3 tiles in a row (stacked on phones), no dividers */
+.recognition-card,
+.recognition-card:first-child {
+    border-left: none;
+    padding: var(--tile-padding);
+}
+
+@media (max-width: 768px) {
+    .recognition-card,
+    .recognition-card:first-child {
+        padding: var(--tile-padding);
+        border-top: none;
+    }
+}
+
+/* Off the clock: polaroids - photo inside a white frame, caption inside below it */
+.photo-strip .photo-card {
+    padding: 12px 12px 14px;
+}
+
+.photo-strip .photo-card img {
+    border-radius: 3px;
+}
+
+.photo-strip .photo-card:hover img {
+    opacity: 1;
+}
+
+.photo-strip .photo-caption {
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .photo-strip .photo-card {
+        padding: 8px 8px 10px;
+    }
+
+    .photo-strip .photo-caption {
+        margin-top: 8px;
+    }
+}
+
+/* Hover (real mouse only) and keyboard focus: lift + accent title/label */
+.home-work .project-card:focus-visible,
+.main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible,
+a.recognition-card:focus-visible,
+.photo-strip .photo-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+    box-shadow: var(--tile-shadow-hover);
+    border-color: transparent;
+    background-color: var(--tile-bg);
+}
+
+.home-work .project-card:focus-visible .item-title,
+.main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible,
+a.recognition-card:focus-visible .recognition-title,
+.photo-strip .photo-card:focus-visible .photo-caption {
+    color: var(--accent);
+}
+
+@media (hover: hover) {
+    .home-work .project-card:hover,
+    .main-content:not(.content-view) .sidebar-btn.home-tile:hover,
+    a.recognition-card:hover,
+    .photo-strip .photo-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--tile-shadow-hover);
+        border-color: transparent;
+        background-color: var(--tile-bg);
+    }
+
+    .home-work .project-card:hover .item-title,
+    .main-content:not(.content-view) .sidebar-btn.home-tile:hover,
+    a.recognition-card:hover .recognition-title,
+    .photo-strip .photo-card:hover .photo-caption {
+        color: var(--accent);
+    }
+}
+
+/* Phones/tablets: a tapped tile keeps its white background */
+@media (hover: none) {
+    .main-content:not(.content-view) .sidebar-btn.home-tile:hover {
+        background-color: var(--tile-bg);
+        color: #333;
+    }
+}
