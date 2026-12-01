@@ -825,8 +825,8 @@ function showToast(message) {
     showToast._timer = setTimeout(() => toast.classList.remove('visible'), 2500);
 }
 
-const emailLink = document.getElementById('emailLink');
-if (emailLink) {
+// Email icons (header and footer) copy the address
+document.querySelectorAll('.email-copy').forEach(emailLink => {
     emailLink.addEventListener('click', () => {
         const email = emailLink.getAttribute('href').replace('mailto:', '');
         const copied = () => showToast(`Email copied: ${email}`);
@@ -844,7 +844,7 @@ if (emailLink) {
             ta.remove();
         }
     });
-}
+});
 
 // Keep the footer copyright year current
 const copyrightYear = document.getElementById('copyrightYear');
