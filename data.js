@@ -139,9 +139,9 @@ const contentData = {
     ],
     paint: [
         {
-            // Placeholder photo: swap in your own image + alt, then set featured: true
+            // Section photo for now: swap in another image + alt any time
             type: "photo",
-            featured: false,
+            featured: true,
             image: "images/paint.jpg",
             alt: "Shilpi with one of her paintings",
             description: ""   // optional one line under the photo
@@ -156,9 +156,9 @@ const contentData = {
     ],
     travel: [
         {
-            // Placeholder photo: swap in your own image + alt, then set featured: true
+            // Section photo for now: swap in another image + alt any time
             type: "photo",
-            featured: false,
+            featured: true,
             image: "images/travel.jpg",
             alt: "Shilpi travelling",
             description: ""   // optional one line under the photo
@@ -173,9 +173,9 @@ const contentData = {
     ],
     comedy: [
         {
-            // Placeholder photo: swap in your own image + alt, then set featured: true
+            // Section photo for now: swap in another image + alt any time
             type: "photo",
-            featured: false,
+            featured: true,
             image: "images/comedy.jpg",
             alt: "Shilpi on stage doing standup",
             description: "",  // optional one line under the photo
@@ -191,9 +191,9 @@ const contentData = {
     ],
     dance: [
         {
-            // Placeholder photo: swap in your own image + alt, then set featured: true
+            // Section photo for now: swap in another image + alt any time
             type: "photo",
-            featured: false,
+            featured: true,
             image: "images/dance.jpg",
             alt: "Shilpi dancing",
             description: ""   // optional one line under the photo
