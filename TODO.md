@@ -42,7 +42,7 @@ Most entries in `data.js` are still placeholders.
 - [x] **Working browser Back button + shareable links** (e.g. `#write/confirmation-bias`). Right now Back leaves the site and you can't link to one article.
 - [x] **Link previews + favicon:** add a meta description, Open Graph tags (so links look good on Twitter/LinkedIn) and a tab icon.
 
-- [x] **Footer link to old site** ("Looking for my old site? →" → `/old/`, home page only — works after launch)
+- [x] ~~Footer link to old site~~ — removed from the footer (Dec 2026); the old site will still live at `/old/` after launch
 
 ## 4. Launch (do last — after content is in)
 Current site: GitHub Pages, repo `shilpiagrawal555/shilpiagrawal555.github.io`, branch `master` (built Gatsby output; source on `myblog` branch).

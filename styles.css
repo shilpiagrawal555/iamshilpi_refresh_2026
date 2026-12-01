@@ -2684,24 +2684,10 @@ a.recognition-card:focus-visible .recognition-title,
     }
 }
 
-/* Featured projects sit indented under the "I build stuff" tile */
+/* Featured projects sit flush under the "I build stuff" tile */
 .main-content:not(.content-view) .home-work .tile {
-    width: auto;                 /* full width minus the indent, never wider than the column */
-    margin-left: 16px;
-}
-
-/* "I build stuff" tile: a small → at the right edge */
-.main-content:not(.content-view) .home-build-tile::after {
-    content: "→";
-    margin-left: auto;
-    font-size: 14px;
-    color: #888;
-}
-
-@media (hover: hover) {
-    .main-content:not(.content-view) .home-build-tile:hover::after {
-        color: var(--accent);
-    }
+    width: auto;
+    margin-left: 0;
 }
 
 /* Phones: photo, then "I build stuff" + projects, then the section tiles */
@@ -3061,4 +3047,97 @@ a.recognition-card:focus-visible .recognition-title,
     width: 100%;
     height: auto;
     border-radius: 6px;
+}
+
+/* ==== Home final pass ==== */
+
+/* Desktop: the top block spans the same 1140px as Recognition / Off the clock
+   (side columns share the space left by the 400px photo column) */
+@media (min-width: 1025px) {
+    .main-content:not(.content-view) {
+        width: 100%;
+        max-width: 1200px;
+        grid-template-columns: minmax(0, 1fr) 400px minmax(0, 1fr);
+    }
+
+    /* Scroll cue: the photo frame (and so the tiles beside it) is sized to the
+       window, so the "Recognition" heading peeks in just above the bottom edge.
+       100dvh - 310px = header + intro (~200px) + the section gap + the heading
+       + a little air. The tiles grow it back if their text needs more room. */
+    .main-content:not(.content-view) .content-area {
+        min-height: clamp(420px, calc(100vh - 310px), 600px);
+        min-height: clamp(420px, calc(100dvh - 310px), 600px);
+    }
+
+    /* the face photo fills whatever height the row ends up with, but its own
+       size (900x1200) doesn't push the row taller */
+    .main-content:not(.content-view) .content-area .profile-image-container {
+        contain: size;
+    }
+
+    /* a little tighter so the projects' text fits the shorter rows */
+    .home-work .tile {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+}
+
+/* Same gap before the footer as between the sections */
+.home-below {
+    padding-bottom: 0;
+}
+
+.site-footer {
+    --footer-gap: var(--home-rhythm, 48px);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
+    /* the divider spans the same width as the sections above */
+    width: min(1140px, 100% - 60px);
+    box-sizing: border-box;
+    align-self: center;
+    margin: 48px auto 0;
+    padding: 24px 16px 48px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-icons {
+    flex-basis: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0;
+}
+
+.site-footer .copyright {
+    font-size: 12px;
+    color: #999;
+}
+
+@media (max-width: 1024px) {
+    .site-footer {
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        width: calc(100% - 20px);
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer {
+        width: calc(100% - 16px);
+    }
+}
+
+/* Short desktop windows (e.g. 1280x800): 2-line project descriptions on the
+   home page so the top block fits and "Recognition" still peeks in; the full
+   text is on the I build stuff page */
+@media (min-width: 1025px) and (max-height: 820px) {
+    .home-work .tile .item-description {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
 }
