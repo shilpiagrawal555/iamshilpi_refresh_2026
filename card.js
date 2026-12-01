@@ -6,7 +6,7 @@
 //                             tag line, title, "DATE · SOURCE/PLACE" (projects: "COMPANY · YEARS"),
 //                             description (projects: outcome) up to 3 lines, and on the right a
 //                             4:3 thumbnail = the item's `thumbnail`, else its first image
-//                             (compact: true - the home-page size)
+//                             (compact: true - the home-page size, never with a thumbnail)
 //     variant 'photo'       - home page "Off the clock" photo (label: "🎨 I paint")
 //     variant 'quote'       - home page testimonial: quote, name, role
 //     variant 'recognition' - home page Recognition: small source label, title, year, ↗
@@ -163,12 +163,13 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
     const description = isProject ? (item.outcome || '')
         : isQuote ? (item.quote ? `“${item.quote}”` : '')
         : (item.description || '');
-    const thumbSrc = thumbnailOf(item);
+    // home-page tiles (compact) never show a thumbnail; section pages do
+    const thumbSrc = compact ? '' : thumbnailOf(item);
     const classes = ['content-item', 'tile',
         compact ? 'tile--compact project-card project-card--compact' : '',
         thumbSrc ? 'tile--has-thumb' : ''].filter(Boolean).join(' ');
     // article in a file, no thumbnail of its own: its first image is added after rendering
-    const fileAttr = !thumbSrc && item.file ? ` data-thumb-file="${escapeAttr(item.file)}"` : '';
+    const fileAttr = !compact && !thumbSrc && item.file ? ` data-thumb-file="${escapeAttr(item.file)}"` : '';
     return `
         <a class="${classes}" href="${itemHref(item, index, category)}"${linkAttrs(item)}${fileAttr}>
             <span class="tile-body${compact ? ' project-card-body' : ''}">

@@ -129,17 +129,17 @@ const contentData = {
             title: "ShareChat & Moj Notifications",
             company: "ShareChat & Moj",
             years: "Mar 2019 – Oct 2021",
-            outcome: "More than a billion pushes a day to 340M users across the two apps. Grew notifications from 15% to 25% of daily users for ShareChat, and from scratch to 17% for Moj.",
+            outcome: "A billion pushes a day to 340M users. Grew notifications to 25% of ShareChat's and 17% of Moj's daily users.",
             slug: "sharechat",
-            file: "content/build/sharechat.html"
-            // thumbnail: optional - without it the card shows the page's first image
+            file: "content/build/sharechat.html",
+            thumbnail: "content/build/media/sharechat-trending-news-notification.png"   // card picture on the I build stuff page
         },
         {
             featured: true,
             title: "EPIC clinic chain",
             company: "EPIC World",
             years: "2024–2025",
-            outcome: "Used Google reviews to estimate where clinics were needed. The chain chose 4 of our 5 recommended locations.",
+            outcome: "Used Google reviews to spot where clinics were needed. The chain picked 4 of our 5 locations.",
             thumbnail: "",   // TODO image
             description: "TODO: a short write-up of the clinic chain work."
         },

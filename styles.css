@@ -3180,17 +3180,3 @@ a.recognition-card:focus-visible .recognition-title,
     border: 1px solid #eee;
 }
 
-/* Home "I build stuff" tiles: a smaller thumbnail and a one-line meta, so a
-   picture doesn't make the tile (and the whole top block) taller */
-.tile--compact .tile-thumb {
-    width: 56px;
-    height: 42px;
-}
-
-@media (min-width: 1025px) {
-    .tile--compact .item-meta-line {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-}
