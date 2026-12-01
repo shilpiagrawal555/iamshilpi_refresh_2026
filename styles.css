@@ -23,8 +23,7 @@ html {
 :root {
     --accent: #2F6B4F;
     --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    --font-heading: var(--font-body);             /* all other headings */
-    --font-hero: 'Fraunces', Georgia, serif;      /* only "Hi, I'm Shilpi" */
+    --font-heading: var(--font-body);             /* all headings */
 }
 
 body {
@@ -1671,21 +1670,31 @@ img {
     border-color: var(--accent);
 }
 
-/* 6. Heading fonts: --font-hero (Fraunces serif) for the intro title, --font-heading for the rest */
+/* 6. Heading font: --font-heading (the body sans) for every heading */
 .item-full-title,
 .mobile-section-title,
 .category-header-sidebar,
 .testimonials-title,
 .item-full-content h2,
-.item-full-content h3,
-.intro-title {
+.item-full-content h3 {
     font-family: var(--font-heading);
     font-weight: 600;
     letter-spacing: -0.01em;
 }
 
+/* Hero "Hi, I'm Shilpi": same sans, bold and bigger so it still leads the page */
 .intro-title {
-    font-family: var(--font-hero);
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+    .intro-title {
+        font-size: 30px;
+    }
 }
 
 
