@@ -17,7 +17,7 @@ Widths to test: **Desktop** (1440px), **Tablet** (~850px), **Large phone** (~600
 - [ ] Phones: "psst… tap me" pill hops to a new corner on each tap, new text each time, gone after the 4th message; reload → starts again
 - [ ] Phones: face glances around on its own every few seconds; scroll down to the buttons → it looks down at them
 - [ ] Every button has its emoji, on home and in section pages; section title shows the same emoji
-- [ ] Footer (social icons + ©) shows on home only, not in sections/articles
+- [ ] Footer (social icons, then © + "Looking for my old site? →") shows on home only, not in sections/articles
 
 ## Sections
 - [ ] Each of the 8 buttons opens its section with the right image + title

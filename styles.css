@@ -3108,9 +3108,25 @@ a.recognition-card:focus-visible .recognition-title,
     margin-top: 0;
 }
 
-.site-footer .copyright {
+/* "© 2026 Shilpi Agrawal · Looking for my old site? →" - one small, muted line */
+.footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 2px 8px;
     font-size: 12px;
     color: #999;
+}
+
+.site-footer .copyright,
+.site-footer .footer-old {
+    font-size: 12px;
+    color: #999;
+}
+
+.site-footer .footer-old:hover {
+    color: #555;
 }
 
 @media (max-width: 1024px) {
