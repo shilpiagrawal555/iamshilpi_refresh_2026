@@ -49,10 +49,12 @@ write: [
 ### Featured items and the home page
 Every item has `featured: true` or `featured: false`. Featured items:
 - **projects** (`build`): the first 3 show in the home page's left column, "What I build"
-- **brag**: show in the slim "Recognition" line under the home page
-- everywhere: get a "★ Featured" badge and sort to the top of their section page
+- **testimonials** (brag, `type: "testimonial"`): up to 3 under "What people say", below the fold
+- **photos** (paint, dance, standup, travel, `type: "photo"`): up to 6 under "Off the clock"
+- **other brag items**: the slim "Recognition" line
+- everywhere: sort to the top of their section page (normal items also get a "★ Featured" badge)
 
-To change what's on the home page, just flip the flags.
+A home block with nothing featured is hidden. To change what's on the home page, just flip the flags.
 
 ### Projects (I build stuff)
 Project items use a different card: `thumbnail` (image path), `title`, `company`, `years`, and a one-line `outcome`, shown as "COMPANY · YEARS".
@@ -60,10 +62,11 @@ They can also have `file` / `description` like articles, for the page that opens
 
 All cards are built in `card.js` (the shared Card component).
 
-### Testimonials
-These go in the `testimonials` list at the bottom of `data.js`, and show at the top of **I brag** under "What people say".
-Each one has a `quote`, a `name`, a `role` (their role and how you know them) and an optional `link` (their LinkedIn, which makes the name clickable).
-Quote marks are added automatically. Ask people before using their words.
+### Testimonials and photos
+- **Testimonial** (in `brag`): `type: "testimonial"`, `quote`, `name`, `role` ("Role, Company"), optional `link` (their LinkedIn). They show as quote cards at the top of I brag. Quote marks are added automatically. Ask people before using their words.
+- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `caption` (also the alt text), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as a photo grid at the top of their section page.
+
+There are placeholder entries of both (with `featured: false`) in `data.js` to copy from.
 
 ## Changing other things
 

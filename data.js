@@ -4,6 +4,13 @@
 //                    Recognition / Off the clock), gets a "★ Featured" badge and
 //                    sorts to the top of its section page. false -> normal.
 // To feature / unfeature something, just flip this flag.
+//
+// Two special item types (type: "..."):
+//   type: "testimonial"  (in brag)  - quote, name, role ("Role, Company"), link (optional LinkedIn URL)
+//                                     featured ones show under "What people say" on the home page
+//   type: "photo"        (in paint, dance, comedy, travel) - image, caption (also used as alt text),
+//                                     focus (optional, which part stays in the 4:5 crop, e.g. "15% 50%")
+//                                     featured ones show under "Off the clock" on the home page (max 6)
 const contentData = {
     write: [
         {
@@ -90,15 +97,15 @@ const contentData = {
         }
     ],
     // Projects. Card shows: thumbnail, title, "COMPANY · YEARS", one-line outcome.
-    // TODO (Shilpi): years, outcomes, thumbnails (e.g. images/projects/<name>.jpg),
-    // and a write-up (file: "content/build/<name>.html") for each.
+    // TODO (Shilpi): thumbnails (e.g. images/projects/<name>.jpg) and a write-up
+    // (file: "content/build/<name>.html") for each.
     build: [
         {
             featured: true,
             title: "ShareChat notifications",
-            company: "ShareChat · Moj",
-            years: "TODO years",
-            outcome: "Owned push notifications: over a billion a day to 340M users.",
+            company: "ShareChat & Moj",
+            years: "2019–2021",
+            outcome: "A billion pushes a day to 340M users. Grew notifications from 15% to 25% of daily users.",
             thumbnail: "",   // TODO image
             description: "TODO: a short write-up of the notifications work."
         },
@@ -106,22 +113,29 @@ const contentData = {
             featured: true,
             title: "EPIC clinic chain",
             company: "EPIC World",
-            years: "TODO years",
-            outcome: "TODO: one-line outcome.",
+            years: "2024–2025",
+            outcome: "Used Google reviews to estimate where clinics were needed. The chain chose 4 of our 5 recommended locations.",
             thumbnail: "",   // TODO image
             description: "TODO: a short write-up of the clinic chain work."
         },
         {
             featured: true,
             title: "ArguMend",
-            company: "TODO company",
-            years: "TODO years",
-            outcome: "TODO: one-line outcome.",
+            company: "Side project",
+            years: "2026",
+            outcome: "Helps couples work through fights with relationship research, not an AI that takes sides.",
             thumbnail: "",   // TODO image
             description: "TODO: a short write-up of ArguMend."
         }
     ],
     paint: [
+        {
+            // Placeholder photo: swap in your own image + caption, then set featured: true
+            type: "photo",
+            featured: false,
+            image: "images/paint.jpg",
+            caption: "TODO: caption for a painting"
+        },
         {
             featured: false,
             title: "How I restarted my painting journey",
@@ -132,6 +146,13 @@ const contentData = {
     ],
     travel: [
         {
+            // Placeholder photo: swap in your own image + caption, then set featured: true
+            type: "photo",
+            featured: false,
+            image: "images/travel.jpg",
+            caption: "TODO: caption for a travel photo"
+        },
+        {
             featured: false,
             title: "Travel Destination",
             date: "5 Dec 2025",
@@ -141,6 +162,14 @@ const contentData = {
     ],
     comedy: [
         {
+            // Placeholder photo: swap in your own image + caption, then set featured: true
+            type: "photo",
+            featured: false,
+            image: "images/comedy.jpg",
+            caption: "TODO: caption for a standup photo",
+            focus: "12% 50%"
+        },
+        {
             featured: false,
             title: "Comedy Show",
             date: "1 Dec 2025",
@@ -149,6 +178,13 @@ const contentData = {
         }
     ],
     dance: [
+        {
+            // Placeholder photo: swap in your own image + caption, then set featured: true
+            type: "photo",
+            featured: false,
+            image: "images/dance.jpg",
+            caption: "TODO: caption for a dance photo"
+        },
         {
             featured: false,
             title: "Dance Performance",
@@ -167,6 +203,23 @@ const contentData = {
         }
     ],
     brag: [
+        // Testimonials (type: "testimonial"). Ask people before using their words.
+        // Placeholders - replace with real quotes, then set featured: true.
+        {
+            type: "testimonial",
+            featured: false,
+            quote: "Placeholder: paste a recommendation here.",
+            name: "Person Name",
+            role: "Their role, Company",
+            link: "https://www.linkedin.com/in/their-profile"
+        },
+        {
+            type: "testimonial",
+            featured: false,
+            quote: "Placeholder: a second quote.",
+            name: "Another Person",
+            role: "Their role, Company"
+        },
         {
             featured: true,
             tag: "Award",
@@ -194,23 +247,3 @@ const contentData = {
         }
     ]
 };
-
-
-// "What people say" - shown at the top of the I brag section.
-// quote: their words (no quote marks needed - they're added automatically)
-// role:  their role + how you know them, e.g. "PM at Acme, worked with me on X"
-// link:  optional - their LinkedIn, makes the name clickable
-// Ask people before using their words. Delete these two placeholders.
-const testimonials = [
-    {
-        quote: "Placeholder: paste a recommendation here.",
-        name: "Person Name",
-        role: "Their role, how you worked together",
-        link: ""
-    },
-    {
-        quote: "Placeholder: a second quote.",
-        name: "Another Person",
-        role: "Their role"
-    }
-];

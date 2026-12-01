@@ -6,6 +6,8 @@
 //     variant 'project' - thumbnail, title, "COMPANY · YEARS", one-line outcome
 //                         (compact: true - smaller, thumbnail only if one exists)
 //     variant 'media'   - small thumbnail + title, links to its section
+//     variant 'quote'   - testimonial: quote, name (links to LinkedIn if given), role
+//     variant 'photo'   - borderless 4:5 photo + tiny caption, links to its section
 //
 // Any field left out of data.js is just skipped.
 
@@ -48,6 +50,30 @@ function shortSource(item) {
 
 function cardHTML(item, { category, index, variant = 'text', showBadge = true, compact = false } = {}) {
     const external = isExternalItem(item);
+
+    if (variant === 'quote') {
+        const name = item.link
+            ? `<a href="${item.link}" target="_blank" rel="noopener">${item.name || ''}</a>`
+            : (item.name || '');
+        return `
+            <figure class="quote-card">
+                <blockquote>${item.quote || ''}</blockquote>
+                <figcaption>
+                    <span class="quote-name">${name}</span>
+                    ${item.role ? `<span class="quote-role">${item.role}</span>` : ''}
+                </figcaption>
+            </figure>
+        `;
+    }
+
+    if (variant === 'photo') {
+        return `
+            <a class="photo-card" href="#${category}">
+                <img src="${item.image}" alt="${(item.caption || '').replace(/"/g, '&quot;')}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>
+                ${item.caption ? `<span class="photo-caption">${item.caption}</span>` : ''}
+            </a>
+        `;
+    }
 
     if (variant === 'media') {
         return `
@@ -101,13 +127,41 @@ function variantFor(category) {
     return category === 'build' ? 'project' : 'text';
 }
 
-// A section's list: featured items first, otherwise in data.js order.
-// Each item keeps its original index, so links (#section/slug) never change.
+// Featured first, otherwise in data.js order. Each item keeps its original
+// index, so links (#section/slug) never change.
+function featuredFirst(entries) {
+    return [...entries].sort((a, b) => (b.item.featured ? 1 : 0) - (a.item.featured ? 1 : 0));
+}
+
+// A section's page: testimonials (quote cards) and photos (photo grid) get
+// their own blocks; everything else is the normal card list.
 function sectionCardsHTML(category, items) {
-    const ordered = items
-        .map((item, index) => ({ item, index }))
-        .sort((a, b) => (b.item.featured ? 1 : 0) - (a.item.featured ? 1 : 0));
-    const variant = variantFor(category);
-    const cards = ordered.map(({ item, index }) => cardHTML(item, { category, index, variant })).join('');
-    return variant === 'project' ? `<div class="card-grid">${cards}</div>` : cards;
+    const entries = items.map((item, index) => ({ item, index }));
+    const ofType = type => featuredFirst(entries.filter(({ item }) => (item.type || '') === type));
+    const html = [];
+
+    const quotes = ofType('testimonial');
+    if (quotes.length) {
+        html.push(`
+            <section class="section-quotes" aria-labelledby="sectionQuotesHeading">
+                <h2 class="section-block-heading" id="sectionQuotesHeading">What people say</h2>
+                <div class="quote-grid">${quotes.map(({ item, index }) =>
+                    cardHTML(item, { category, index, variant: 'quote' })).join('')}</div>
+            </section>
+        `);
+    }
+
+    const photos = ofType('photo');
+    if (photos.length) {
+        html.push(`<div class="photo-grid">${photos.map(({ item, index }) =>
+            cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>`);
+    }
+
+    const rest = ofType('');
+    if (rest.length) {
+        const variant = variantFor(category);
+        const cards = rest.map(({ item, index }) => cardHTML(item, { category, index, variant })).join('');
+        html.push(variant === 'project' ? `<div class="card-grid">${cards}</div>` : cards);
+    }
+    return html.join('');
 }

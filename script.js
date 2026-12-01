@@ -485,34 +485,9 @@ window.addEventListener('resize', () => {
 // Make showProfile globally accessible for onclick
 window.showProfile = showProfile;
 
-// "What people say" - testimonials from data.js, shown at the top of I brag
-function testimonialsHTML(category) {
-    if (category !== 'brag' || typeof testimonials === 'undefined' || !testimonials.length) return '';
-    const cards = testimonials.map(t => {
-        const name = t.link
-            ? `<a href="${t.link}" target="_blank" rel="noopener">${t.name}</a>`
-            : t.name;
-        return `
-            <figure class="testimonial">
-                <blockquote>${t.quote}</blockquote>
-                <figcaption>
-                    <span class="testimonial-name">${name}</span>
-                    ${t.role ? `<span class="testimonial-role">${t.role}</span>` : ''}
-                </figcaption>
-            </figure>
-        `;
-    }).join('');
-    return `
-        <section class="testimonials" aria-label="What people say">
-            <h2 class="testimonials-title">What people say</h2>
-            ${cards}
-        </section>
-    `;
-}
-
-// Empty section: testimonials if there are any, otherwise "coming soon"
+// Empty section: "coming soon"
 function emptySectionHTML(category) {
-    return testimonialsHTML(category) || `
+    return `
         <div class="welcome-message">
             <p>No content available yet. Check back soon!</p>
         </div>
@@ -556,7 +531,6 @@ function renderContent(category, afterRender) {
                     </div>
                     <div class="mobile-section-title">${categoryTitle}</div>
                 <div class="content-items">
-                    ${testimonialsHTML(category)}
             `;
 
             contentHTML += sectionCardsHTML(category, items);
@@ -631,7 +605,6 @@ function renderContent(category, afterRender) {
         } else {
             let contentHTML = `
                 <div class="content-items">
-                    ${testimonialsHTML(category)}
             `;
 
             contentHTML += sectionCardsHTML(category, items);
@@ -879,10 +852,45 @@ if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
 // ---- Home overview: built only from `featured: true` items in data.js ----
 // Blocks hide themselves when nothing in them is featured.
-function featuredIn(category) {
+function featuredIn(category, type = '') {
     return (contentData[category] || [])
         .map((item, index) => ({ item, index }))
-        .filter(({ item }) => item.featured);
+        .filter(({ item }) => item.featured && (item.type || '') === type);
+}
+
+// Below the fold on the home page: "What people say" (featured testimonials,
+// up to 3) and "Off the clock" (featured photos, up to 6). Empty blocks hide.
+function renderHomeBelow() {
+    const el = document.getElementById('homeBelow');
+    if (!el) return;
+    const blocks = [];
+
+    const quotes = featuredIn('brag', 'testimonial').slice(0, 3);
+    if (quotes.length) {
+        blocks.push(`
+            <section class="home-block" aria-labelledby="homeQuotesHeading">
+                <h2 class="home-block-heading" id="homeQuotesHeading">What people say</h2>
+                <div class="quote-grid">${quotes.map(({ item, index }) =>
+                    cardHTML(item, { category: 'brag', index, variant: 'quote' })).join('')}</div>
+            </section>
+        `);
+    }
+
+    const photos = ['paint', 'dance', 'comedy', 'travel']
+        .flatMap(category => featuredIn(category, 'photo').map(f => ({ ...f, category })))
+        .slice(0, 6);
+    if (photos.length) {
+        blocks.push(`
+            <section class="home-block" aria-labelledby="homeOffClockHeading">
+                <h2 class="home-block-heading" id="homeOffClockHeading">Off the clock</h2>
+                <div class="photo-grid photo-strip">${photos.map(({ item, index, category }) =>
+                    cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>
+            </section>
+        `);
+    }
+
+    el.innerHTML = blocks.join('');
+    el.hidden = blocks.length === 0;
 }
 
 // Left column of the home page: up to 3 featured projects as compact cards
@@ -911,6 +919,7 @@ function renderRecognition() {
 }
 
 renderHomeWork();
+renderHomeBelow();
 renderRecognition();
 
 // Keyboard users: the face also looks toward whatever card or tile has focus
