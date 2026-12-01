@@ -4,6 +4,7 @@
 //   cardHTML(item, { category, index, variant, showBadge })
 //     variant 'text'    - title, "DATE · SOURCE", 2-line description (articles, brag…)
 //     variant 'project' - thumbnail, title, "COMPANY · YEARS", one-line outcome
+//                         (compact: true - smaller, thumbnail only if one exists)
 //     variant 'media'   - small thumbnail + title, links to its section
 //
 // Any field left out of data.js is just skipped.
@@ -45,7 +46,7 @@ function shortSource(item) {
     return (item.source || '').replace(/^originally\s+(?:published\s+)?on\s+/i, '');
 }
 
-function cardHTML(item, { category, index, variant = 'text', showBadge = true } = {}) {
+function cardHTML(item, { category, index, variant = 'text', showBadge = true, compact = false } = {}) {
     const external = isExternalItem(item);
 
     if (variant === 'media') {
@@ -59,9 +60,12 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true } 
 
     if (variant === 'project') {
         const meta = [item.company, item.years].filter(Boolean).join(' · ');
+        const thumb = compact
+            ? (item.thumbnail ? `<img class="project-card-thumb" src="${item.thumbnail}" alt="" loading="lazy">` : '')
+            : thumbHTML(item, 'project-card-thumb');
         return `
-            <a class="content-item project-card" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
-                ${thumbHTML(item, 'project-card-thumb')}
+            <a class="content-item project-card${compact ? ' project-card--compact' : ''}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
+                ${thumb}
                 <span class="project-card-body">
                     ${cardLabelsHTML(item, showBadge)}
                     <span class="item-title">${item.title || ''}</span>

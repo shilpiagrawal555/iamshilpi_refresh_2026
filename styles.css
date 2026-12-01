@@ -1117,9 +1117,9 @@ img {
     text-decoration: underline;
 }
 
-/* Footer and home overview show on the home page only */
+/* Footer and recognition line show on the home page only */
 .main-content.content-view ~ .site-footer,
-.main-content.content-view ~ .home-overview {
+.main-content.content-view ~ .home-recognition {
     display: none;
 }
 
@@ -1620,9 +1620,7 @@ img {
 /* 4. Phones: the 8 section buttons in two columns, so they show up right
       under the photo instead of a long single list */
 @media (max-width: 768px) {
-    .main-content:not(.content-view) .sidebar-left,
-    .main-content:not(.content-view) .sidebar-right {
-        display: grid;
+    .main-content:not(.content-view) .home-tiles {
         grid-template-columns: 1fr 1fr;
         gap: 10px;
     }
@@ -1689,115 +1687,11 @@ img {
     color: var(--accent);
 }
 
-/* "I build stuff" tile: ★ in the corner, "Start here" label under it */
-.sidebar-btn.start-here {
-    overflow: visible;
-}
-
-.start-here-star {
-    position: absolute;
-    top: 6px;
-    right: 9px;
-    font-size: 12px;
-    line-height: 1;
-    color: var(--accent);
-}
-
-.start-here-label {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
-    color: var(--accent);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}
-
-.sidebar-btn.start-here:hover .start-here-label,
-.sidebar-btn.start-here:focus-visible .start-here-label,
-.touch-mode .start-here-label {
-    opacity: 1;
-}
-
-/* the dark hover/active background would hide the green star */
-.sidebar-btn.start-here:hover .start-here-star,
-.sidebar-btn.start-here.active .start-here-star {
-    color: #fff;
-}
-
-/* only on the home tiles, not in the section-page menu */
-.main-content.content-view .start-here-star,
-.main-content.content-view .start-here-label {
-    display: none;
-}
-
-/* Touch: leave room for the permanent label under the tile */
-.touch-mode .main-content:not(.content-view) .sidebar-btn.start-here {
-    margin-bottom: 10px;
-}
-
-@media (max-width: 768px) {
-    .touch-mode .main-content:not(.content-view) .sidebar-btn.start-here {
-        margin-bottom: 18px;
-    }
-
-    /* the tile beside it keeps its normal height */
-    .main-content:not(.content-view) .sidebar-btn.start-here + .sidebar-btn {
-        align-self: start;
-    }
-}
-
-/* Tighter home spacing so the overview peeks above the fold */
+/* Home: the main area doesn't stretch, so the recognition line sits right under it */
 .main-content:not(.content-view) {
     flex: none;
     padding-bottom: 12px;
 }
-
-.home-overview {
-    width: 100%;
-    max-width: 1120px; /* lines up with the tiles above (1060px + padding) */
-    margin: 0 auto;
-    padding: 8px 30px 24px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-}
-
-.overview-block-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.overview-heading {
-    margin: 0;
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 22px;
-    font-weight: 600;
-    color: #333;
-}
-
-.overview-see-all {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.overview-see-all:hover,
-.overview-see-all:focus-visible {
-    text-decoration: underline;
-}
-
 /* Card grid: 3 columns desktop, 2 tablet, 1 phone */
 .card-grid {
     display: grid;
@@ -1825,10 +1719,6 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .home-overview {
-        padding: 8px 16px 24px;
-        gap: 28px;
-    }
 }
 
 /* Project card: thumbnail on top, text below */
@@ -1933,4 +1823,308 @@ img {
     display: block;
     margin-top: 6px;
     font-size: 14px;
+}
+
+/* ==== Home split: header, "What I build" | photo | "Everything else" ==== */
+
+/* Header: home + name on the left; Work, Resume and 3 small icons on the right */
+.header .header-content {
+    max-width: 1140px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header .home-btn {
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    gap: 8px;
+    padding: 6px 8px;
+    margin-left: -8px;
+}
+
+.header .home-btn:hover {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+.site-name {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-link {
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.header-link:hover {
+    color: var(--accent);
+}
+
+.header-icons,
+.footer-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header .social-icon,
+.site-footer .social-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.header .social-icon svg,
+.site-footer .social-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.footer-icons {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.site-footer .social-icon {
+    color: #666;
+}
+
+/* Visible keyboard focus everywhere on the new home elements */
+.home-btn:focus-visible,
+.header-link:focus-visible,
+.social-icon:focus-visible,
+.home-col-link:focus-visible,
+.home-tile:focus-visible,
+.home-recognition a:focus-visible,
+.site-footer a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Home: tighter hero so everything fits one 1440x900 screen */
+.intro {
+    padding: 24px 20px 4px;
+}
+
+@media (min-width: 1025px) {
+    .main-content:not(.content-view) {
+        grid-template-columns: 340px 400px 340px;
+        padding-top: 18px;
+    }
+}
+
+/* Which pieces show where:
+   home -> "What I build" + "Everything else"; section pages -> the button menu */
+.main-content:not(.content-view) .sidebar-left > .sidebar-btn {
+    display: none;
+}
+
+.main-content.content-view .home-work,
+.main-content.content-view .sidebar-right {
+    display: none;
+}
+
+.home-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-col-heading {
+    margin: 0 0 2px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.home-work-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-col-link {
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.home-col-link:hover {
+    text-decoration: underline;
+}
+
+/* Compact project card (left column) */
+.project-card--compact {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+.project-card--compact .project-card-thumb {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    aspect-ratio: 1;
+    border-radius: 6px;
+}
+
+.project-card--compact .project-card-body {
+    padding: 0;
+    min-width: 0;
+}
+
+.project-card--compact .item-title {
+    font-size: 16px;
+}
+
+.project-card--compact .item-meta-line {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.project-card--compact .item-description {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* Right column: lighter tiles, 2 per row */
+.sidebar-right {
+    gap: 12px;
+}
+
+.home-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.main-content:not(.content-view) .sidebar-btn.home-tile {
+    height: auto;
+    min-height: 58px;
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.25;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: none;
+    color: #333;
+}
+
+.main-content:not(.content-view) .sidebar-btn.home-tile:hover,
+.main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible {
+    transform: none;
+    background-color: #fff;
+    color: #333;
+    border-color: var(--accent);
+}
+
+/* Slim recognition line under the main area */
+.home-recognition {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px 12px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 6px 30px 0;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+
+.home-recognition[hidden] {
+    display: none;
+}
+
+.home-recognition-heading {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.home-recognition-items {
+    margin: 0;
+}
+
+.home-recognition a {
+    color: #333;
+    text-decoration: none;
+}
+
+.home-recognition a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.home-recognition .dot {
+    color: #bbb;
+}
+
+/* Tablet: narrower side columns -> one tile per row on the right */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-content:not(.content-view) .home-tiles {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phones: hero, photo, What I build, Everything else (2-col chips), recognition, footer */
+@media (max-width: 768px) {
+    .header .header-content {
+        gap: 10px;
+    }
+
+    .header-nav {
+        gap: 12px;
+    }
+
+    .header-icons {
+        gap: 6px;
+    }
+
+    .home-col-heading {
+        font-size: 18px;
+    }
+
+    .home-recognition {
+        padding: 6px 16px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    /* not enough room for the name next to Work / Resume / icons */
+    .site-name {
+        display: none;
+    }
+
+    .header .social-icon {
+        width: 30px;
+        height: 30px;
+    }
 }

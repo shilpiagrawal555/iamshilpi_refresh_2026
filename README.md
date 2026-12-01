@@ -48,15 +48,15 @@ write: [
 
 ### Featured items and the home page
 Every item has `featured: true` or `featured: false`. Featured items:
-- appear in the home-page overview below the tiles: **Selected work** (projects), **Selected writing**, **Recognition** (brag), **Off the clock** (paint, travel, standup, dance)
-- get a "★ Featured" badge and sort to the top of their section page
+- **projects** (`build`): the first 3 show in the home page's left column, "What I build"
+- **brag**: show in the slim "Recognition" line under the home page
+- everywhere: get a "★ Featured" badge and sort to the top of their section page
 
-A home block with nothing featured is hidden. To change what's on the home page, just flip the flags.
+To change what's on the home page, just flip the flags.
 
 ### Projects (I build stuff)
 Project items use a different card: `thumbnail` (image path), `title`, `company`, `years`, and a one-line `outcome`, shown as "COMPANY · YEARS".
 They can also have `file` / `description` like articles, for the page that opens when the card is clicked.
-For Off the clock items (paint, travel, standup, dance), add a `thumbnail` to show them on the home page.
 
 All cards are built in `card.js` (the shared Card component).
 
@@ -71,7 +71,7 @@ Quote marks are added automatically. Ask people before using their words.
 |---|---|
 | Section names, banner photos, photo crop (`focus`) | `categoryData` at the top of `script.js` |
 | Button emojis | `buttonEmoji` in `script.js` |
-| Social links, intro text, footer | `index.html` |
+| Header (Work, Resume, email/LinkedIn/X), intro text, footer (other social icons) | `index.html` |
 | Face photos that follow the cursor | `profile*.jpg` (all 900×1200) |
 | Phone "tap me" pill messages | `FACE_HINTS` in `script.js` |
 | Link-preview image | `og-image.jpg` |

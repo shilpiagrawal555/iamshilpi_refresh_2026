@@ -885,67 +885,45 @@ function featuredIn(category) {
         .filter(({ item }) => item.featured);
 }
 
-function overviewBlockHTML(title, seeAllLabel, seeAllCategory, bodyHTML) {
-    return `
-        <section class="overview-block">
-            <div class="overview-block-head">
-                <h2 class="overview-heading">${title}</h2>
-                <a class="overview-see-all" href="#${seeAllCategory}">${seeAllLabel} →</a>
-            </div>
-            ${bodyHTML}
-        </section>
+// Left column of the home page: up to 3 featured projects as compact cards
+function renderHomeWork() {
+    const list = document.getElementById('homeWorkList');
+    if (!list) return;
+    list.innerHTML = featuredIn('build').slice(0, 3).map(({ item, index }) =>
+        cardHTML(item, { category: 'build', index, variant: 'project', showBadge: false, compact: true })).join('');
+}
+
+// One slim line under the home page: featured brag items
+function renderRecognition() {
+    const el = document.getElementById('homeRecognition');
+    if (!el) return;
+    const items = featuredIn('brag');
+    el.hidden = items.length === 0;
+    if (!items.length) return;
+    const links = items.map(({ item, index }) => {
+        const year = (String(item.date || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
+        return `<a href="${itemHref(item, index, 'brag')}"${linkAttrs(item)}>${item.title}${year ? ` (${year})` : ''}${isExternalItem(item) ? ' ↗' : ''}</a>`;
+    });
+    el.innerHTML = `
+        <h2 class="home-recognition-heading" id="homeRecognitionHeading">Recognition</h2>
+        <p class="home-recognition-items">${links.join('<span class="dot" aria-hidden="true"> · </span>')}</p>
     `;
 }
 
-function renderOverview() {
-    const el = document.getElementById('homeOverview');
-    if (!el) return;
-    const blocks = [];
+renderHomeWork();
+renderRecognition();
 
-    const work = featuredIn('build');
-    if (work.length) {
-        blocks.push(overviewBlockHTML('Selected work', 'See all work', 'build', `
-            <div class="card-grid">${work.map(({ item, index }) =>
-                cardHTML(item, { category: 'build', index, variant: 'project', showBadge: false })).join('')}</div>
-        `));
-    }
-
-    const writing = featuredIn('write');
-    if (writing.length) {
-        blocks.push(overviewBlockHTML('Selected writing', 'See all writing', 'write', `
-            <div class="card-grid">${writing.map(({ item, index }) =>
-                cardHTML(item, { category: 'write', index, variant: 'text', showBadge: false })).join('')}</div>
-        `));
-    }
-
-    const recognition = featuredIn('brag');
-    if (recognition.length) {
-        blocks.push(overviewBlockHTML('Recognition', 'See all', 'brag', `
-            <ul class="recognition-list">${recognition.map(({ item, index }) => {
-                const meta = [shortSource(item), item.date].filter(Boolean).join(' · ');
-                return `
-                    <li><a href="${itemHref(item, index, 'brag')}"${linkAttrs(item)}>
-                        <span class="recognition-title">${item.title}</span>
-                        ${meta ? `<span class="recognition-meta">${meta}${isExternalItem(item) ? ' ↗' : ''}</span>` : ''}
-                    </a></li>`;
-            }).join('')}</ul>
-        `));
-    }
-
-    const offClock = ['paint', 'travel', 'comedy', 'dance']
-        .flatMap(category => featuredIn(category).map(f => ({ ...f, category })));
-    if (offClock.length) {
-        blocks.push(overviewBlockHTML('Off the clock', 'See all', offClock[0].category, `
-            <div class="media-grid">${offClock.map(({ item, index, category }) =>
-                cardHTML(item, { category, index, variant: 'media' })).join('')}</div>
-        `));
-    }
-
-    el.innerHTML = blocks.join('');
-    el.hidden = blocks.length === 0;
-}
-
-renderOverview();
+// Keyboard users: the face also looks toward whatever card or tile has focus
+// (it never takes focus itself, so Tab order is untouched)
+document.addEventListener('focusin', e => {
+    if (touchMode || isMobileDevice() || !onHomePage()) return;
+    const target = e.target.closest('.home-work .content-item, .home-col-link, .home-tile, .home-recognition a');
+    const photo = document.getElementById('profileImage');
+    if (!target || !photo) return;
+    const r = target.getBoundingClientRect();
+    const face = faceForPoint(r.left + r.width / 2, r.top + r.height / 2, photo.getBoundingClientRect());
+    setFace(face.src, `Profile Picture - ${face.alt}`);
+});
 
 // Initial view comes from the URL (home if there's no hash)
 route();
