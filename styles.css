@@ -1783,43 +1783,6 @@ img {
     background-color: #ececec;
 }
 
-/* Recognition: a short list */
-.recognition-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid #e0e0e0;
-}
-
-.recognition-list li {
-    border-bottom: 1px solid #e0e0e0;
-}
-
-.recognition-list a {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 2px 16px;
-    padding: 12px 4px;
-    color: #333;
-    text-decoration: none;
-}
-
-.recognition-list a:hover .recognition-title,
-.recognition-list a:focus-visible .recognition-title {
-    color: var(--accent);
-}
-
-.recognition-title {
-    font-weight: 600;
-}
-
-.recognition-meta {
-    font-size: 14px;
-    color: #666;
-}
-
 /* Off the clock: small media thumbnails */
 .media-grid {
     display: grid;
@@ -2090,9 +2053,6 @@ img {
         gap: 6px;
     }
 
-    .home-col-heading {
-        font-size: 18px;
-    }
 }
 
 @media (max-width: 480px) {
@@ -2127,10 +2087,12 @@ img {
         flex: 1;
     }
 
+    /* project cards are as tall as their content (no stretched empty space) */
     .main-content:not(.content-view) .home-work-list {
         flex: 1;
         display: grid;
-        grid-auto-rows: 1fr;
+        grid-auto-rows: auto;
+        align-content: start;
     }
 
     /* rows share the column's height so it ends level with the photo */
@@ -2185,10 +2147,10 @@ img {
 }
 
 /* Below the fold */
-/* Same 96px (phones: 64px) above every block: the top section's 12px
-   bottom padding + 84px here, then the 96px gap between blocks */
+/* Same 64px (phones: 48px) above every block: the top section's 12px
+   bottom padding + the rest here, then the same gap between blocks */
 .home-below {
-    --home-rhythm: 96px;
+    --home-rhythm: 64px;
     max-width: 1200px; /* same content width as the three columns above */
     margin: 0 auto;
     padding: calc(var(--home-rhythm) - 12px) 30px 4px;
@@ -2367,8 +2329,8 @@ figure.photo-card {
 .recognition-card {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 2px 28px;
+    gap: 3px;
+    padding: 0 20px;
     border-left: 1px solid #e0e0e0;
     color: #333;
     text-decoration: none;
@@ -2391,15 +2353,20 @@ a.recognition-card:focus-visible {
     }
 }
 
+/* Same type scale as the project cards: small muted label, body-size title, small muted year */
 .recognition-source {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #777;
 }
 
 .recognition-title {
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.4;
+    color: #333;
 }
 
 .recognition-year {
@@ -2440,7 +2407,7 @@ a.recognition-card:focus-visible {
 
     .recognition-card,
     .recognition-card:first-child {
-        padding: 14px 0;
+        padding: 10px 0;
         border-left: 0;
         border-top: 1px solid #e0e0e0;
     }
@@ -2452,7 +2419,7 @@ a.recognition-card:focus-visible {
 
     /* same side padding as the top section */
     .home-below {
-        --home-rhythm: 64px;
+        --home-rhythm: 48px;
         padding-left: 10px;
         padding-right: 10px;
     }
