@@ -638,14 +638,8 @@ function renderContent(category, afterRender) {
         stickyHeader.insertBefore(imgContainer, stickyHeader.firstChild);
     }
 
-    // Add (or update) the category name below the picture
-    let categoryHeader = stickyHeader.querySelector('.category-header-sidebar');
-    if (!categoryHeader) {
-        categoryHeader = document.createElement('div');
-        categoryHeader.className = 'category-header-sidebar';
-        stickyHeader.appendChild(categoryHeader);
-    }
-    categoryHeader.textContent = categoryTitle;
+    // (No section title under the picture: the highlighted button in the
+    // list below already says which section this is.)
     
     // Scroll to top smoothly
     window.scrollTo({
