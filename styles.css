@@ -1621,11 +1621,6 @@ img {
 /* 4. Phones: the 8 section buttons in two columns, so they show up right
       under the photo instead of a long single list */
 @media (max-width: 768px) {
-    .main-content:not(.content-view) .home-tiles {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
     .main-content:not(.content-view) .sidebar-btn {
         min-height: 52px;
         padding: 10px 12px;
@@ -2015,7 +2010,7 @@ img {
 
 .home-tiles {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 10px;
 }
 
@@ -2156,31 +2151,54 @@ img {
         grid-auto-rows: 1fr;
     }
 
-    /* Right column: a light single-column list, one section per row */
+    /* rows share the column's height so it ends level with the photo */
     .main-content:not(.content-view) .home-tiles {
         flex: 1;
-        display: grid;
-        grid-template-columns: 1fr;
         grid-auto-rows: 1fr;
-        gap: 0;
-        border-top: 1px solid #e6e6e6;
     }
 
     .main-content:not(.content-view) .sidebar-btn.home-tile {
         min-height: 0;
-        padding: 0 6px;
-        font-size: 15px;
-        border: none;
-        border-bottom: 1px solid #e6e6e6;
-        border-radius: 0;
-        background-color: transparent;
     }
+}
 
-    .main-content:not(.content-view) .sidebar-btn.home-tile:hover,
-    .main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible {
+/* Right column, all screen sizes: a light single-column list, one section per row */
+.main-content:not(.content-view) .home-tiles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid #e6e6e6;
+}
+
+.main-content:not(.content-view) .sidebar-btn.home-tile {
+    min-height: 52px;
+    padding: 0 6px;
+    font-size: 15px;
+    border: none;
+    border-bottom: 1px solid #e6e6e6;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible {
+    background-color: #fff;
+    color: var(--accent);
+    border-color: #e6e6e6;
+}
+
+/* hover highlight only with a real mouse (phones would leave the last tapped row lit) */
+@media (hover: hover) {
+    .main-content:not(.content-view) .sidebar-btn.home-tile:hover {
         background-color: #fff;
         color: var(--accent);
         border-color: #e6e6e6;
+    }
+}
+
+@media (hover: none) {
+    .main-content:not(.content-view) .sidebar-btn.home-tile:hover {
+        background-color: transparent;
+        color: #333;
     }
 }
 
