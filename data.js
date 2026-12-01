@@ -13,6 +13,13 @@
 //                                     focus (optional, which part stays in the 4:5 crop, e.g. "15% 50%")
 //                                     featured ones show under "Off the clock" on the home page (max 4),
 //                                     captioned "[emoji] [Section] · see all →" automatically
+// Small site-wide settings
+const siteSettings = {
+    // Short line under the home page intro, shown as "Currently: <this>".
+    // Leave empty ("") to hide it. e.g. "building ArguMend, painting on weekends"
+    currently: ""
+};
+
 const contentData = {
     write: [
         {

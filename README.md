@@ -76,6 +76,7 @@ To preview the home page with the placeholders switched on, open http://localhos
 | Section names, banner photos, photo crop (`focus`) | `categoryData` at the top of `script.js` |
 | Button emojis | `buttonEmoji` in `script.js` |
 | Header (Work, Resume, email/LinkedIn/X), intro text, footer (other social icons) | `index.html` |
+| "Currently: …" line under the intro (hidden while empty) | `siteSettings.currently` at the top of `data.js` |
 | Face photos that follow the cursor | `profile*.jpg` (all 900×1200) |
 | Phone "tap me" pill messages | `FACE_HINTS` in `script.js` |
 | Link-preview image | `og-image.jpg` |

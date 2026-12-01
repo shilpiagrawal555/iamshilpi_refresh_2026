@@ -77,7 +77,7 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
             ? `
             <a class="photo-card" href="#${category}">
                 ${img}
-                <span class="photo-caption">${label} · see all →</span>
+                <span class="photo-caption">${label} · <span class="photo-see-all">see all →</span></span>
                 ${description}
             </a>`
             : `

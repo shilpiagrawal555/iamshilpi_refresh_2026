@@ -886,7 +886,7 @@ function renderHomeBelow() {
         blocks.push(`
             <section class="home-block" aria-labelledby="homeQuotesHeading">
                 <h2 class="home-block-heading" id="homeQuotesHeading">What people say</h2>
-                <div class="quote-grid">${quotes.map(({ item, index }) =>
+                <div class="quote-grid quote-grid--${quotes.length}">${quotes.map(({ item, index }) =>
                     cardHTML(item, { category: 'brag', index, variant: 'quote' })).join('')}</div>
             </section>
         `);
@@ -918,8 +918,18 @@ function renderHomeWork() {
         cardHTML(item, { category: 'build', index, variant: 'project', showBadge: false, compact: true })).join('');
 }
 
+// "Currently: …" under the intro, only when it's set in data.js
+function renderCurrently() {
+    const el = document.getElementById('introCurrently');
+    const text = (typeof siteSettings !== 'undefined' && siteSettings.currently || '').trim();
+    if (!el) return;
+    el.textContent = text ? `Currently: ${text}` : '';
+    el.hidden = !text;
+}
+
 renderHomeWork();
 renderHomeBelow();
+renderCurrently();
 
 // Keyboard users: the face also looks toward whatever card or tile has focus
 // (it never takes focus itself, so Tab order is untouched)

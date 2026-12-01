@@ -9,6 +9,14 @@ html {
     width: 100%;
 }
 
+/* Home page cards (projects, testimonials) share one look */
+:root {
+    --card-bg: #fff;
+    --card-border: 1px solid #e6e6e6;
+    --card-radius: 8px;
+    --card-padding: 14px 16px;
+}
+
 /* Accent colour: links, card tags, card hover/focus borders, testimonial
    stripe. Change it here only. #2F6B4F on the site's light backgrounds is
    5.7-6.3:1 contrast (WCAG AA needs 4.5:1). */
@@ -187,6 +195,16 @@ body {
     font-size: 17px;
     color: #666;
     line-height: 1.6;
+}
+
+.intro-currently {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #888;
+}
+
+.intro-currently[hidden] {
+    display: none;
 }
 
 /* One sentence per line on desktop; each wraps evenly on its own on phones */
@@ -2169,14 +2187,17 @@ img {
 }
 
 /* Below the fold */
+/* Same 96px (phones: 64px) above every block: the top section's 12px
+   bottom padding + 84px here, then the 96px gap between blocks */
 .home-below {
+    --home-rhythm: 96px;
     max-width: 1200px; /* same content width as the three columns above */
     margin: 0 auto;
-    padding: 28px 30px 4px;
+    padding: calc(var(--home-rhythm) - 12px) 30px 4px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: var(--home-rhythm);
 }
 
 .home-below[hidden] {
@@ -2185,7 +2206,8 @@ img {
 
 .home-block-heading,
 .section-block-heading {
-    margin: 0 0 14px;
+    margin: 0 0 20px;
+    line-height: 1.3;
     font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 600;
@@ -2201,6 +2223,20 @@ img {
 
 .main-content.content-view .quote-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Home: as many columns as quotes (1 is centred, never an empty column) */
+.home-below .quote-grid--1 {
+    grid-template-columns: minmax(0, 640px);
+    justify-content: center;
+}
+
+.home-below .quote-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-below .quote-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .quote-card {
@@ -2296,13 +2332,18 @@ img {
     display: block;
     margin-top: 8px;
     font-size: 14px;
-    font-weight: 600;
     line-height: 1.35;
     color: #333;
 }
 
-.photo-card:hover .photo-caption {
+.photo-see-all {
     color: var(--accent);
+}
+
+@media (hover: hover) {
+    .photo-card:hover .photo-see-all {
+        text-decoration: underline;
+    }
 }
 
 .photo-description,
@@ -2318,34 +2359,37 @@ figure.photo-card {
     margin: 0;
 }
 
-/* Recognition: 3 across, stacked on phones */
+/* Recognition: 3 borderless columns with thin dividers; stacked with
+   horizontal dividers on phones */
 .recognition-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
 }
 
 .recognition-card {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 18px 20px;
-    background-color: #fff;
-    border: 1px solid #e6e6e6;
-    border-radius: 8px;
+    padding: 2px 28px;
+    border-left: 1px solid #e0e0e0;
     color: #333;
     text-decoration: none;
-    transition: border-color 0.2s ease;
+}
+
+.recognition-card:first-child {
+    padding-left: 0;
+    border-left: 0;
 }
 
 a.recognition-card:focus-visible {
-    outline: none;
-    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
 }
 
 @media (hover: hover) {
-    a.recognition-card:hover {
-        border-color: var(--accent);
+    a.recognition-card:hover .recognition-title {
+        color: var(--accent);
     }
 }
 
@@ -2361,8 +2405,6 @@ a.recognition-card:focus-visible {
 }
 
 .recognition-year {
-    margin-top: auto;
-    padding-top: 4px;
     font-size: 13px;
     color: #777;
 }
@@ -2384,7 +2426,9 @@ a.recognition-card:focus-visible {
 
 @media (max-width: 768px) {
     .quote-grid,
-    .main-content.content-view .quote-grid {
+    .main-content.content-view .quote-grid,
+    .home-below .quote-grid--2,
+    .home-below .quote-grid--3 {
         grid-template-columns: 1fr;
     }
 
@@ -2394,13 +2438,25 @@ a.recognition-card:focus-visible {
 
     .recognition-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
+    }
+
+    .recognition-card,
+    .recognition-card:first-child {
+        padding: 14px 0;
+        border-left: 0;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .recognition-card:first-child {
+        padding-top: 0;
+        border-top: 0;
     }
 
     /* same side padding as the top section */
     .home-below {
-        padding: 20px 10px 4px;
-        gap: 26px;
+        --home-rhythm: 64px;
+        padding-left: 10px;
+        padding-right: 10px;
     }
 }
 
@@ -2420,8 +2476,12 @@ a.recognition-card:focus-visible {
 
 /* Compact project cards: room for a 3-line outcome while the column still
    ends level with the photo */
-.project-card--compact {
-    padding: 12px 14px;
+.home-work .project-card,
+.home-below .quote-card {
+    padding: var(--card-padding);
+    background-color: var(--card-bg);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
 }
 
 .project-card--compact .item-title {
