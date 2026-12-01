@@ -73,8 +73,9 @@
         <main class="main-content">
             <!-- Left Sidebar -->
             <aside class="sidebar sidebar-left">
+                <!-- "Start here": first tile, with a ★ and a small label (hover / always on touch) -->
+                <button class="sidebar-btn start-here" data-category="build">I build stuff<span class="start-here-star" aria-hidden="true">★</span><span class="start-here-label">Start here</span></button>
                 <button class="sidebar-btn" data-category="write">I write</button>
-                <button class="sidebar-btn" data-category="build">I build stuff</button>
                 <button class="sidebar-btn" data-category="paint">I paint</button>
                 <button class="sidebar-btn" data-category="travel">I travel</button>
                 <!-- These buttons will be moved here in content view via JS -->
@@ -100,6 +101,9 @@
             </aside>
         </main>
 
+        <!-- Home overview: filled by script.js from featured items in data.js -->
+        <div class="home-overview" id="homeOverview" hidden></div>
+
         <footer class="site-footer">
             <span class="copyright">© <span id="copyrightYear">2026</span> Shilpi Agrawal</span>
             <span class="footer-sep" aria-hidden="true">·</span>
@@ -108,6 +112,7 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="card.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

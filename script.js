@@ -485,30 +485,6 @@ window.addEventListener('resize', () => {
 // Make showProfile globally accessible for onclick
 window.showProfile = showProfile;
 
-// One card in a section list. The whole card is a link:
-//   - internal items (file / content) open the article view via the URL hash
-//   - external items (only a `url`, e.g. LinkedIn / X) open in a new tab, marked ↗
-// Any field left out of data.js is just skipped.
-function isExternalItem(item) {
-    return !item.file && !item.content && !!item.url && item.url !== '#';
-}
-
-function itemCardHTML(item, index, category) {
-    const external = isExternalItem(item);
-    const href = external ? item.url : `#${category}/${encodeURIComponent(getItemSlug(item, index))}`;
-    // Cards show a short source ("iamshilpi.com"); the article page keeps the full text
-    const source = (item.source || '').replace(/^originally\s+(?:published\s+)?on\s+/i, '');
-    const meta = [item.date, source && `${source}${external ? ' ↗' : ''}`].filter(Boolean).join(' · ');
-    return `
-        <a class="content-item" href="${href}"${external ? ' target="_blank" rel="noopener"' : ''}>
-            ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ''}
-            <span class="item-title">${item.title || ''}</span>
-            ${meta ? `<span class="item-meta-line">${meta}</span>` : ''}
-            ${item.description ? `<span class="item-description">${item.description}</span>` : ''}
-        </a>
-    `;
-}
-
 // "What people say" - testimonials from data.js, shown at the top of I brag
 function testimonialsHTML(category) {
     if (category !== 'brag' || typeof testimonials === 'undefined' || !testimonials.length) return '';
@@ -583,9 +559,7 @@ function renderContent(category, afterRender) {
                     ${testimonialsHTML(category)}
             `;
 
-            items.forEach((item, index) => {
-                contentHTML += itemCardHTML(item, index, category);
-            });
+            contentHTML += sectionCardsHTML(category, items);
 
             contentHTML += `</div>`;
             contentArea.innerHTML = contentHTML;
@@ -660,9 +634,7 @@ function renderContent(category, afterRender) {
                     ${testimonialsHTML(category)}
             `;
 
-            items.forEach((item, index) => {
-                contentHTML += itemCardHTML(item, index, category);
-            });
+            contentHTML += sectionCardsHTML(category, items);
 
             contentHTML += `</div>`;
             contentArea.innerHTML = contentHTML;
@@ -796,14 +768,6 @@ window.renderContent = renderContent;
 //   #write/confirmation-bias -> one article
 // so the browser Back/Forward buttons work and links can be shared.
 
-// Article slug: explicit `slug` in data.js, else the content file's name,
-// else its position in the list.
-function getItemSlug(item, index) {
-    if (item.slug) return item.slug;
-    if (item.file) return item.file.split('/').pop().replace(/\.html?$/i, '');
-    return String(index);
-}
-
 function goTo(path) {
     if (path) {
         location.hash = path; // fires hashchange -> route()
@@ -912,6 +876,76 @@ if (emailLink) {
 // Keep the footer copyright year current
 const copyrightYear = document.getElementById('copyrightYear');
 if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
+// ---- Home overview: built only from `featured: true` items in data.js ----
+// Blocks hide themselves when nothing in them is featured.
+function featuredIn(category) {
+    return (contentData[category] || [])
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => item.featured);
+}
+
+function overviewBlockHTML(title, seeAllLabel, seeAllCategory, bodyHTML) {
+    return `
+        <section class="overview-block">
+            <div class="overview-block-head">
+                <h2 class="overview-heading">${title}</h2>
+                <a class="overview-see-all" href="#${seeAllCategory}">${seeAllLabel} →</a>
+            </div>
+            ${bodyHTML}
+        </section>
+    `;
+}
+
+function renderOverview() {
+    const el = document.getElementById('homeOverview');
+    if (!el) return;
+    const blocks = [];
+
+    const work = featuredIn('build');
+    if (work.length) {
+        blocks.push(overviewBlockHTML('Selected work', 'See all work', 'build', `
+            <div class="card-grid">${work.map(({ item, index }) =>
+                cardHTML(item, { category: 'build', index, variant: 'project', showBadge: false })).join('')}</div>
+        `));
+    }
+
+    const writing = featuredIn('write');
+    if (writing.length) {
+        blocks.push(overviewBlockHTML('Selected writing', 'See all writing', 'write', `
+            <div class="card-grid">${writing.map(({ item, index }) =>
+                cardHTML(item, { category: 'write', index, variant: 'text', showBadge: false })).join('')}</div>
+        `));
+    }
+
+    const recognition = featuredIn('brag');
+    if (recognition.length) {
+        blocks.push(overviewBlockHTML('Recognition', 'See all', 'brag', `
+            <ul class="recognition-list">${recognition.map(({ item, index }) => {
+                const meta = [shortSource(item), item.date].filter(Boolean).join(' · ');
+                return `
+                    <li><a href="${itemHref(item, index, 'brag')}"${linkAttrs(item)}>
+                        <span class="recognition-title">${item.title}</span>
+                        ${meta ? `<span class="recognition-meta">${meta}${isExternalItem(item) ? ' ↗' : ''}</span>` : ''}
+                    </a></li>`;
+            }).join('')}</ul>
+        `));
+    }
+
+    const offClock = ['paint', 'travel', 'comedy', 'dance']
+        .flatMap(category => featuredIn(category).map(f => ({ ...f, category })));
+    if (offClock.length) {
+        blocks.push(overviewBlockHTML('Off the clock', 'See all', offClock[0].category, `
+            <div class="media-grid">${offClock.map(({ item, index, category }) =>
+                cardHTML(item, { category, index, variant: 'media' })).join('')}</div>
+        `));
+    }
+
+    el.innerHTML = blocks.join('');
+    el.hidden = blocks.length === 0;
+}
+
+renderOverview();
 
 // Initial view comes from the URL (home if there's no hash)
 route();

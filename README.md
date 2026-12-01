@@ -46,6 +46,20 @@ write: [
 - **Any field you leave out** is simply not shown.
 - **A section with no items** shows "No content available yet".
 
+### Featured items and the home page
+Every item has `featured: true` or `featured: false`. Featured items:
+- appear in the home-page overview below the tiles: **Selected work** (projects), **Selected writing**, **Recognition** (brag), **Off the clock** (paint, travel, standup, dance)
+- get a "★ Featured" badge and sort to the top of their section page
+
+A home block with nothing featured is hidden. To change what's on the home page, just flip the flags.
+
+### Projects (I build stuff)
+Project items use a different card: `thumbnail` (image path), `title`, `company`, `years`, and a one-line `outcome`, shown as "COMPANY · YEARS".
+They can also have `file` / `description` like articles, for the page that opens when the card is clicked.
+For Off the clock items (paint, travel, standup, dance), add a `thumbnail` to show them on the home page.
+
+All cards are built in `card.js` (the shared Card component).
+
 ### Testimonials
 These go in the `testimonials` list at the bottom of `data.js`, and show at the top of **I brag** under "What people say".
 Each one has a `quote`, a `name`, a `role` (their role and how you know them) and an optional `link` (their LinkedIn, which makes the name clickable).

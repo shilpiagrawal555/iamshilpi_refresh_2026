@@ -1117,7 +1117,9 @@ img {
     text-decoration: underline;
 }
 
-.main-content.content-view + .site-footer {
+/* Footer and home overview show on the home page only */
+.main-content.content-view ~ .site-footer,
+.main-content.content-view ~ .home-overview {
     display: none;
 }
 
@@ -1666,4 +1668,269 @@ img {
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 600;
     letter-spacing: -0.01em;
+}
+
+
+/* ==== Home: "Start here" tile, featured badge, overview ==== */
+
+/* Tag + "★ Featured" side by side above a card title */
+.item-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+}
+
+.item-labels .item-tag {
+    margin-bottom: 0;
+}
+
+.item-badge {
+    color: var(--accent);
+}
+
+/* "I build stuff" tile: ★ in the corner, "Start here" label under it */
+.sidebar-btn.start-here {
+    overflow: visible;
+}
+
+.start-here-star {
+    position: absolute;
+    top: 6px;
+    right: 9px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.start-here-label {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar-btn.start-here:hover .start-here-label,
+.sidebar-btn.start-here:focus-visible .start-here-label,
+.touch-mode .start-here-label {
+    opacity: 1;
+}
+
+/* the dark hover/active background would hide the green star */
+.sidebar-btn.start-here:hover .start-here-star,
+.sidebar-btn.start-here.active .start-here-star {
+    color: #fff;
+}
+
+/* only on the home tiles, not in the section-page menu */
+.main-content.content-view .start-here-star,
+.main-content.content-view .start-here-label {
+    display: none;
+}
+
+/* Touch: leave room for the permanent label under the tile */
+.touch-mode .main-content:not(.content-view) .sidebar-btn.start-here {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .touch-mode .main-content:not(.content-view) .sidebar-btn.start-here {
+        margin-bottom: 18px;
+    }
+
+    /* the tile beside it keeps its normal height */
+    .main-content:not(.content-view) .sidebar-btn.start-here + .sidebar-btn {
+        align-self: start;
+    }
+}
+
+/* Tighter home spacing so the overview peeks above the fold */
+.main-content:not(.content-view) {
+    flex: none;
+    padding-bottom: 12px;
+}
+
+.home-overview {
+    width: 100%;
+    max-width: 1120px; /* lines up with the tiles above (1060px + padding) */
+    margin: 0 auto;
+    padding: 8px 30px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.overview-block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.overview-heading {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+}
+
+.overview-see-all {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.overview-see-all:hover,
+.overview-see-all:focus-visible {
+    text-decoration: underline;
+}
+
+/* Card grid: 3 columns desktop, 2 tablet, 1 phone */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card-grid .content-item {
+    height: 100%;
+}
+
+.main-content.content-view .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .card-grid,
+    .main-content.content-view .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-overview {
+        padding: 8px 16px 24px;
+        gap: 28px;
+    }
+}
+
+/* Project card: thumbnail on top, text below */
+.project-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: #ececec;
+}
+
+.project-card-body {
+    display: block;
+    padding: 16px 20px 20px;
+}
+
+/* Until a real image is added: a quiet tile with the project's initial */
+.thumb-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #bbb;
+    background-color: #ececec;
+}
+
+/* Recognition: a short list */
+.recognition-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.recognition-list li {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.recognition-list a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    padding: 12px 4px;
+    color: #333;
+    text-decoration: none;
+}
+
+.recognition-list a:hover .recognition-title,
+.recognition-list a:focus-visible .recognition-title {
+    color: var(--accent);
+}
+
+.recognition-title {
+    font-weight: 600;
+}
+
+.recognition-meta {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Off the clock: small media thumbnails */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+.media-card {
+    display: block;
+    color: #333;
+    text-decoration: none;
+}
+
+.media-card-thumb {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    transition: border-color 0.2s ease;
+}
+
+.media-card:hover .media-card-thumb,
+.media-card:focus-visible .media-card-thumb {
+    border-color: var(--accent);
+}
+
+.media-card-title {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
 }

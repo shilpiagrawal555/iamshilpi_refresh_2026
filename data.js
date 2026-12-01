@@ -1,7 +1,13 @@
-// Content data - Easy to modify and add new items
+// Content data - every item in every section.
+//
+// featured: true  -> shows on the home page overview (Selected work / writing /
+//                    Recognition / Off the clock), gets a "★ Featured" badge and
+//                    sorts to the top of its section page. false -> normal.
+// To feature / unfeature something, just flip this flag.
 const contentData = {
     write: [
         {
+            featured: true,
             tag: "Talk notes",
             title: "Data \"versus\" Gut",
             date: "1 Mar 2026",
@@ -11,6 +17,16 @@ const contentData = {
             discuss: { linkedin: "https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/" }
         },
         {
+            featured: true,
+            tag: "Thread",
+            title: "How to support someone in their grief",
+            date: "11 Jul 2021",
+            source: "X",
+            description: "What I learned the hard way about showing up for someone who's grieving.",
+            url: "https://x.com/shilpiagrawal55/status/1414024622354231296"
+        },
+        {
+            featured: false,
             tag: "Article",
             title: "Confirmation Bias (Stories We Tell Ourselves Matter)",
             date: "30 Dec 2024",
@@ -19,6 +35,7 @@ const contentData = {
             file: "content/write/confirmation-bias.html"
         },
         {
+            featured: false,
             tag: "Article",
             title: "My Ways To Deal With Imposter Syndrome",
             date: "15 Jun 2021",
@@ -27,6 +44,7 @@ const contentData = {
             file: "content/write/imposter-syndrome.html"
         },
         {
+            featured: false,
             tag: "Article",
             title: "COVID-19 Basics 101",
             date: "5 Feb 2021",
@@ -35,6 +53,7 @@ const contentData = {
             file: "content/write/covid.html"
         },
         {
+            featured: false,
             tag: "Article",
             title: "Why I Avoid LinkedIn",
             date: "5 Oct 2020",
@@ -43,6 +62,7 @@ const contentData = {
             file: "content/write/why-i-avoid-linkedin.html"
         },
         {
+            featured: false,
             tag: "Article",
             title: "Auf Wiedersehen, Gurgaon!",
             date: "17 Mar 2019",
@@ -51,6 +71,7 @@ const contentData = {
             file: "content/write/auf-wiedersehen-gurgaon.html"
         },
         {
+            featured: false,
             tag: "Poem",
             title: "Who Am I?",
             date: "18 Feb 2018",
@@ -59,6 +80,7 @@ const contentData = {
             file: "content/write/who-am-i.html"
         },
         {
+            featured: false,
             tag: "Poem",
             title: "Nirbhaya",
             date: "20 Feb 2012",
@@ -67,16 +89,41 @@ const contentData = {
             file: "content/write/nirbhaya.html"
         }
     ],
+    // Projects. Card shows: thumbnail, title, "COMPANY · YEARS", one-line outcome.
+    // TODO (Shilpi): years, outcomes, thumbnails (e.g. images/projects/<name>.jpg),
+    // and a write-up (file: "content/build/<name>.html") for each.
     build: [
         {
-            title: "Project Name",
-            date: "15 Nov 2025",
-            source: "GitHub",
-            description: "A description of the project I built. Description Description Description Description Description"
+            featured: true,
+            title: "ShareChat notifications",
+            company: "ShareChat · Moj",
+            years: "TODO years",
+            outcome: "Owned push notifications: over a billion a day to 340M users.",
+            thumbnail: "",   // TODO image
+            description: "TODO: a short write-up of the notifications work."
+        },
+        {
+            featured: true,
+            title: "EPIC clinic chain",
+            company: "EPIC World",
+            years: "TODO years",
+            outcome: "TODO: one-line outcome.",
+            thumbnail: "",   // TODO image
+            description: "TODO: a short write-up of the clinic chain work."
+        },
+        {
+            featured: true,
+            title: "ArguMend",
+            company: "TODO company",
+            years: "TODO years",
+            outcome: "TODO: one-line outcome.",
+            thumbnail: "",   // TODO image
+            description: "TODO: a short write-up of ArguMend."
         }
     ],
     paint: [
         {
+            featured: false,
             title: "How I restarted my painting journey",
             date: "5 Feb 2026",
             source: "Personal Collection",
@@ -85,6 +132,7 @@ const contentData = {
     ],
     travel: [
         {
+            featured: false,
             title: "Travel Destination",
             date: "5 Dec 2025",
             source: "Travel Blog",
@@ -93,6 +141,7 @@ const contentData = {
     ],
     comedy: [
         {
+            featured: false,
             title: "Comedy Show",
             date: "1 Dec 2025",
             source: "Local Venue",
@@ -101,6 +150,7 @@ const contentData = {
     ],
     dance: [
         {
+            featured: false,
             title: "Dance Performance",
             date: "18 Nov 2025",
             source: "Dance Studio",
@@ -109,6 +159,7 @@ const contentData = {
     ],
     readwatch: [
         {
+            featured: false,
             title: "Book or Movie Title",
             date: "25 Nov 2025",
             source: "Personal",
@@ -117,10 +168,29 @@ const contentData = {
     ],
     brag: [
         {
-            title: "Achievement Title",
-            date: "30 Nov 2025",
-            source: "Personal",
-            description: "Something I'm proud of. Description Description Description Description Description"
+            featured: true,
+            tag: "Award",
+            title: "Inc42's 50 Coolest Women",
+            date: "2021",
+            source: "Inc42",
+            description: "TODO: one line, and add url: to the Inc42 article."
+        },
+        {
+            featured: true,
+            tag: "Talk",
+            title: "Speaker: Data vs. Gut in Product Building and Growth",
+            date: "28 Feb 2026",
+            source: "eChai Ventures, Bengaluru",
+            description: "Spoke at eChai Ventures Bengaluru on when to trust data and when to trust your gut.",
+            url: "https://echai.ventures/events/product-growth-playbook-insights-from-top-product-leaders-and-founders-bengaluru-edition-feb-28-2026"
+        },
+        {
+            featured: true,
+            tag: "Talk",
+            title: "Product School talk",
+            date: "TODO date",
+            source: "Product School",
+            description: "TODO: talk title, one line, and url: to the recording."
         }
     ]
 };
