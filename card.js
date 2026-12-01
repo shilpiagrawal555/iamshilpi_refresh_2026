@@ -7,7 +7,10 @@
 //                         (compact: true - smaller, thumbnail only if one exists)
 //     variant 'media'   - small thumbnail + title, links to its section
 //     variant 'quote'   - testimonial: quote, name (links to LinkedIn if given), role
-//     variant 'photo'   - borderless 4:5 photo + tiny caption, links to its section
+//     variant 'photo'   - borderless 4:5 photo + optional one-line description
+//                         (label: "📸 I paint" -> on the home page the card links to
+//                         its section, captioned "📸 I paint · see all →")
+//     variant 'recognition' - bold source, title, year, ↗ if it has a url
 //
 // Any field left out of data.js is just skipped.
 
@@ -48,7 +51,7 @@ function shortSource(item) {
     return (item.source || '').replace(/^originally\s+(?:published\s+)?on\s+/i, '');
 }
 
-function cardHTML(item, { category, index, variant = 'text', showBadge = true, compact = false } = {}) {
+function cardHTML(item, { category, index, variant = 'text', showBadge = true, compact = false, label = '' } = {}) {
     const external = isExternalItem(item);
 
     if (variant === 'quote') {
@@ -67,12 +70,34 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
     }
 
     if (variant === 'photo') {
-        return `
+        const img = `<img src="${item.image}" alt="${(item.alt || item.description || '').replace(/"/g, '&quot;')}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>`;
+        const description = item.description ? `<span class="photo-description">${item.description}</span>` : '';
+        // Home page: the card links to its section; on the section page itself it's just a photo
+        return label
+            ? `
             <a class="photo-card" href="#${category}">
-                <img src="${item.image}" alt="${(item.caption || '').replace(/"/g, '&quot;')}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>
-                ${item.caption ? `<span class="photo-caption">${item.caption}</span>` : ''}
-            </a>
-        `;
+                ${img}
+                <span class="photo-caption">${label} · see all →</span>
+                ${description}
+            </a>`
+            : `
+            <figure class="photo-card">
+                ${img}
+                ${description ? `<figcaption>${description}</figcaption>` : ''}
+            </figure>`;
+    }
+
+    if (variant === 'recognition') {
+        const year = (String(item.date || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
+        const external = isExternalItem(item);
+        const body = `
+                ${item.source ? `<span class="recognition-source">${item.source}</span>` : ''}
+                <span class="recognition-title">${item.title || ''}</span>
+                ${year || external ? `<span class="recognition-year">${year}${external ? `${year ? ' ' : ''}↗` : ''}</span>` : ''}`;
+        // Links only when there's somewhere to go: a url, or a page on this site
+        return external || item.file || item.content
+            ? `<a class="recognition-card" href="${itemHref(item, index, category)}"${linkAttrs(item)}>${body}</a>`
+            : `<div class="recognition-card">${body}</div>`;
     }
 
     if (variant === 'media') {

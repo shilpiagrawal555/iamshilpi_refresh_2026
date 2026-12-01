@@ -862,12 +862,24 @@ function featuredIn(category, type = '') {
         .filter(({ item }) => (item.featured || (previewPlaceholders && type)) && (item.type || '') === type);
 }
 
-// Below the fold on the home page: "What people say" (featured testimonials,
-// up to 3) and "Off the clock" (featured photos, up to 6). Empty blocks hide.
+// Below the fold on the home page, in this order: "Recognition" (featured brag
+// items), "What people say" (featured testimonials, up to 3) and "Off the
+// clock" (featured photos, up to 4). Empty blocks hide.
 function renderHomeBelow() {
     const el = document.getElementById('homeBelow');
     if (!el) return;
     const blocks = [];
+
+    const recognition = featuredIn('brag');
+    if (recognition.length) {
+        blocks.push(`
+            <section class="home-block" aria-labelledby="homeRecognitionHeading">
+                <h2 class="home-block-heading" id="homeRecognitionHeading">Recognition</h2>
+                <div class="recognition-grid">${recognition.map(({ item, index }) =>
+                    cardHTML(item, { category: 'brag', index, variant: 'recognition' })).join('')}</div>
+            </section>
+        `);
+    }
 
     const quotes = featuredIn('brag', 'testimonial').slice(0, 3);
     if (quotes.length) {
@@ -882,13 +894,14 @@ function renderHomeBelow() {
 
     const photos = ['paint', 'dance', 'comedy', 'travel']
         .flatMap(category => featuredIn(category, 'photo').map(f => ({ ...f, category })))
-        .slice(0, 6);
+        .slice(0, 4);
     if (photos.length) {
         blocks.push(`
             <section class="home-block" aria-labelledby="homeOffClockHeading">
                 <h2 class="home-block-heading" id="homeOffClockHeading">Off the clock</h2>
                 <div class="photo-grid photo-strip">${photos.map(({ item, index, category }) =>
-                    cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>
+                    cardHTML(item, { category, index, variant: 'photo',
+                        label: `${buttonEmoji[category] ? buttonEmoji[category] + ' ' : ''}${categoryData[category].name}` })).join('')}</div>
             </section>
         `);
     }
@@ -905,32 +918,14 @@ function renderHomeWork() {
         cardHTML(item, { category: 'build', index, variant: 'project', showBadge: false, compact: true })).join('');
 }
 
-// One slim line under the home page: featured brag items
-function renderRecognition() {
-    const el = document.getElementById('homeRecognition');
-    if (!el) return;
-    const items = featuredIn('brag');
-    el.hidden = items.length === 0;
-    if (!items.length) return;
-    const links = items.map(({ item, index }) => {
-        const year = (String(item.date || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
-        return `<a href="${itemHref(item, index, 'brag')}"${linkAttrs(item)}>${item.title}${year ? ` (${year})` : ''}${isExternalItem(item) ? ' ↗' : ''}</a>`;
-    });
-    el.innerHTML = `
-        <h2 class="home-recognition-heading" id="homeRecognitionHeading">Recognition</h2>
-        <p class="home-recognition-items">${links.join('<span class="dot" aria-hidden="true"> · </span>')}</p>
-    `;
-}
-
 renderHomeWork();
 renderHomeBelow();
-renderRecognition();
 
 // Keyboard users: the face also looks toward whatever card or tile has focus
 // (it never takes focus itself, so Tab order is untouched)
 document.addEventListener('focusin', e => {
     if (touchMode || isMobileDevice() || !onHomePage()) return;
-    const target = e.target.closest('.home-work .content-item, .home-col-link, .home-tile, .home-recognition a');
+    const target = e.target.closest('.home-work .content-item, .home-col-link, .home-tile, .recognition-card');
     const photo = document.getElementById('profileImage');
     if (!target || !photo) return;
     const r = target.getBoundingClientRect();

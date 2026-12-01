@@ -8,9 +8,11 @@
 // Two special item types (type: "..."):
 //   type: "testimonial"  (in brag)  - quote, name, role ("Role, Company"), link (optional LinkedIn URL)
 //                                     featured ones show under "What people say" on the home page
-//   type: "photo"        (in paint, dance, comedy, travel) - image, caption (also used as alt text),
+//   type: "photo"        (in paint, dance, comedy, travel) - image, alt (what's in the photo, for screen readers),
+//                                     description (optional one line under the photo),
 //                                     focus (optional, which part stays in the 4:5 crop, e.g. "15% 50%")
-//                                     featured ones show under "Off the clock" on the home page (max 6)
+//                                     featured ones show under "Off the clock" on the home page (max 4),
+//                                     captioned "[emoji] [Section] · see all →" automatically
 const contentData = {
     write: [
         {
@@ -130,11 +132,12 @@ const contentData = {
     ],
     paint: [
         {
-            // Placeholder photo: swap in your own image + caption, then set featured: true
+            // Placeholder photo: swap in your own image + alt, then set featured: true
             type: "photo",
             featured: false,
             image: "images/paint.jpg",
-            caption: "TODO: caption for a painting"
+            alt: "Shilpi with one of her paintings",
+            description: ""   // optional one line under the photo
         },
         {
             featured: false,
@@ -146,11 +149,12 @@ const contentData = {
     ],
     travel: [
         {
-            // Placeholder photo: swap in your own image + caption, then set featured: true
+            // Placeholder photo: swap in your own image + alt, then set featured: true
             type: "photo",
             featured: false,
             image: "images/travel.jpg",
-            caption: "TODO: caption for a travel photo"
+            alt: "Shilpi travelling",
+            description: ""   // optional one line under the photo
         },
         {
             featured: false,
@@ -162,11 +166,12 @@ const contentData = {
     ],
     comedy: [
         {
-            // Placeholder photo: swap in your own image + caption, then set featured: true
+            // Placeholder photo: swap in your own image + alt, then set featured: true
             type: "photo",
             featured: false,
             image: "images/comedy.jpg",
-            caption: "TODO: caption for a standup photo",
+            alt: "Shilpi on stage doing standup",
+            description: "",  // optional one line under the photo
             focus: "12% 50%"
         },
         {
@@ -179,11 +184,12 @@ const contentData = {
     ],
     dance: [
         {
-            // Placeholder photo: swap in your own image + caption, then set featured: true
+            // Placeholder photo: swap in your own image + alt, then set featured: true
             type: "photo",
             featured: false,
             image: "images/dance.jpg",
-            caption: "TODO: caption for a dance photo"
+            alt: "Shilpi dancing",
+            description: ""   // optional one line under the photo
         },
         {
             featured: false,
@@ -223,7 +229,7 @@ const contentData = {
         {
             featured: true,
             tag: "Award",
-            title: "Inc42's 50 Coolest Women",
+            title: "50 Coolest Women in India's Product Ecosystem",
             date: "2021",
             source: "Inc42",
             description: "TODO: one line, and add url: to the Inc42 article."
@@ -231,19 +237,19 @@ const contentData = {
         {
             featured: true,
             tag: "Talk",
-            title: "Speaker: Data vs. Gut in Product Building and Growth",
+            title: "Speaker, Data vs Gut in Product Building",
             date: "28 Feb 2026",
-            source: "eChai Ventures, Bengaluru",
+            source: "eChai Ventures",
             description: "Spoke at eChai Ventures Bengaluru on when to trust data and when to trust your gut.",
-            url: "https://echai.ventures/events/product-growth-playbook-insights-from-top-product-leaders-and-founders-bengaluru-edition-feb-28-2026"
+            url: "https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/"
         },
         {
             featured: true,
             tag: "Talk",
-            title: "Product School talk",
-            date: "TODO date",
+            title: "Speaker, What is Product Management",
+            date: "2022",
             source: "Product School",
-            description: "TODO: talk title, one line, and url: to the recording."
+            description: "TODO: one line, and url: to the recording."
         }
     ]
 };

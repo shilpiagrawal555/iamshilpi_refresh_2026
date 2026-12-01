@@ -49,9 +49,9 @@ write: [
 ### Featured items and the home page
 Every item has `featured: true` or `featured: false`. Featured items:
 - **projects** (`build`): the first 3 show in the home page's left column, "What I build"
-- **testimonials** (brag, `type: "testimonial"`): up to 3 under "What people say", below the fold
-- **photos** (paint, dance, standup, travel, `type: "photo"`): up to 6 under "Off the clock"
-- **other brag items**: the slim "Recognition" line
+- **other brag items**: "Recognition", the first block below the fold (bold source, title, year, ↗ if it has a `url`)
+- **testimonials** (brag, `type: "testimonial"`): up to 3 under "What people say"
+- **photos** (paint, dance, standup, travel, `type: "photo"`): up to 4 under "Off the clock", captioned "[emoji] [section] · see all →"
 - everywhere: sort to the top of their section page (normal items also get a "★ Featured" badge)
 
 A home block with nothing featured is hidden. To change what's on the home page, just flip the flags.
@@ -64,7 +64,7 @@ All cards are built in `card.js` (the shared Card component).
 
 ### Testimonials and photos
 - **Testimonial** (in `brag`): `type: "testimonial"`, `quote`, `name`, `role` ("Role, Company"), optional `link` (their LinkedIn). They show as quote cards at the top of I brag. Quote marks are added automatically. Ask people before using their words.
-- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `caption` (also the alt text), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as a photo grid at the top of their section page.
+- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `alt` (what's in the photo, for screen readers), optional `description` (one line under the photo), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as a photo grid at the top of their section page.
 
 There are placeholder entries of both (with `featured: false`) in `data.js` to copy from.
 To preview the home page with the placeholders switched on, open http://localhost:8934/?preview=1 (it doesn't change `data.js`).

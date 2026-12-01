@@ -1133,8 +1133,7 @@ img {
 
 /* Footer, below-the-fold blocks and recognition line show on the home page only */
 .main-content.content-view ~ .site-footer,
-.main-content.content-view ~ .home-below,
-.main-content.content-view ~ .home-recognition {
+.main-content.content-view ~ .home-below {
     display: none;
 }
 
@@ -1923,7 +1922,6 @@ img {
 .social-icon:focus-visible,
 .home-col-link:focus-visible,
 .home-tile:focus-visible,
-.home-recognition a:focus-visible,
 .site-footer a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -1937,7 +1935,8 @@ img {
 
 @media (min-width: 1025px) {
     .main-content:not(.content-view) {
-        grid-template-columns: 340px 400px 340px;
+        /* full size from 1200px wide; narrower laptops shrink the side columns (the photo stays 400px) instead of cutting off the right one */
+        grid-template-columns: minmax(0, 340px) 400px minmax(0, 340px);
         padding-top: 18px;
     }
 }
@@ -2054,53 +2053,6 @@ img {
     border-color: var(--accent);
 }
 
-/* Slim recognition line under the main area */
-.home-recognition {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 4px 12px;
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 6px 30px 0;
-    box-sizing: border-box;
-    font-size: 14px;
-    color: #666;
-    text-align: center;
-}
-
-.home-recognition[hidden] {
-    display: none;
-}
-
-.home-recognition-heading {
-    margin: 0;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #888;
-}
-
-.home-recognition-items {
-    margin: 0;
-}
-
-.home-recognition a {
-    color: #333;
-    text-decoration: none;
-}
-
-.home-recognition a:hover {
-    color: var(--accent);
-    text-decoration: underline;
-}
-
-.home-recognition .dot {
-    color: #bbb;
-}
-
 /* Tablet: narrower side columns -> one tile per row on the right */
 @media (min-width: 769px) and (max-width: 1024px) {
     .main-content:not(.content-view) .home-tiles {
@@ -2124,10 +2076,6 @@ img {
 
     .home-col-heading {
         font-size: 18px;
-    }
-
-    .home-recognition {
-        padding: 6px 16px 0;
     }
 }
 
@@ -2222,7 +2170,7 @@ img {
 
 /* Below the fold */
 .home-below {
-    max-width: 1200px; /* lines up with the columns above (1140px + padding) */
+    max-width: 1200px; /* same content width as the three columns above */
     margin: 0 auto;
     padding: 28px 30px 4px;
     box-sizing: border-box;
@@ -2315,7 +2263,8 @@ img {
 }
 
 .photo-strip {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .photo-card {
@@ -2345,13 +2294,77 @@ img {
 
 .photo-caption {
     display: block;
-    margin-top: 6px;
-    font-size: 12px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1.35;
+    color: #333;
 }
 
-.home-recognition {
-    padding-top: 22px;
+.photo-card:hover .photo-caption {
+    color: var(--accent);
+}
+
+.photo-description,
+.photo-card figcaption {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #666;
+}
+
+figure.photo-card {
+    margin: 0;
+}
+
+/* Recognition: 3 across, stacked on phones */
+.recognition-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.recognition-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    color: #333;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+a.recognition-card:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+}
+
+@media (hover: hover) {
+    a.recognition-card:hover {
+        border-color: var(--accent);
+    }
+}
+
+.recognition-source {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.recognition-title {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.recognition-year {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 13px;
+    color: #777;
 }
 
 @media (max-width: 1024px) {
@@ -2359,8 +2372,13 @@ img {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .home-below {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
     .photo-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2371,12 +2389,32 @@ img {
     }
 
     .photo-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
     }
 
+    .recognition-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* same side padding as the top section */
     .home-below {
-        padding: 20px 16px 4px;
+        padding: 20px 10px 4px;
         gap: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-below {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+
+/* Very narrow phones: one photo per row */
+@media (max-width: 359px) {
+    .photo-strip {
+        grid-template-columns: 1fr;
     }
 }
 
