@@ -23,19 +23,8 @@ html {
 :root {
     --accent: #2F6B4F;
     --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    --font-heading: 'Fraunces', Georgia, serif;   /* all headings */
-    --font-hero: var(--font-heading);             /* "Hi, I'm Shilpi" */
-}
-
-/* TEMPORARY font comparison (?font=serif|sans|mixed, set in index.html).
-   Remove once a font is picked. */
-html[data-font="sans"] {
-    --font-heading: var(--font-body);
-    --font-hero: var(--font-body);
-}
-html[data-font="mixed"] {
-    --font-heading: var(--font-body);
-    --font-hero: 'Fraunces', Georgia, serif;
+    --font-heading: var(--font-body);             /* all other headings */
+    --font-hero: 'Fraunces', Georgia, serif;      /* only "Hi, I'm Shilpi" */
 }
 
 body {
@@ -1682,7 +1671,7 @@ img {
     border-color: var(--accent);
 }
 
-/* 6. Headings in a warm serif (Fraunces) - body text stays as is */
+/* 6. Heading fonts: --font-hero (Fraunces serif) for the intro title, --font-heading for the rest */
 .item-full-title,
 .mobile-section-title,
 .category-header-sidebar,
