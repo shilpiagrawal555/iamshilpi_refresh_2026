@@ -126,7 +126,7 @@ const contentData = {
     build: [
         {
             featured: true,
-            title: "ShareChat & Moj Notifications",
+            title: "Notifications for a billion pushes a day",
             company: "ShareChat & Moj",
             years: "Mar 2019 – Oct 2021",
             outcome: "A billion pushes a day to 340M users. Grew notifications to 25% of ShareChat's and 17% of Moj's daily users.",
@@ -136,7 +136,7 @@ const contentData = {
         },
         {
             featured: true,
-            title: "EPIC clinic chain",
+            title: "Helping a clinic chain pick where to open",
             company: "EPIC World",
             years: "2024–2025",
             outcome: "Used Google reviews to spot where clinics were needed. The chain picked 4 of our 5 locations.",
