@@ -2734,3 +2734,314 @@ a.recognition-card:focus-visible .recognition-title,
         grid-column: 1 / -1;
     }
 }
+
+/* ==== Section pages: one shared layout (matches the home page) ====
+   Same edges as the header, no big white panel (tiles sit on the grey page),
+   left nav as slim white tiles, section photo in the hero's white frame.
+   Article pages keep their white reading panel (no .section-list). */
+.main-content.content-view {
+    max-width: 1200px;           /* 1140px of content + 30px padding = the header's edges */
+    column-gap: var(--tile-gap);
+}
+
+@media (max-width: 1024px) {
+    .main-content.content-view {
+        max-width: 100%;
+    }
+}
+
+/* Left column: room around the tiles for their shadows, without moving their edges */
+.main-content.content-view .sidebar-left {
+    gap: var(--tile-gap);
+    margin: 0 -12px;
+    padding: 4px 12px 16px;
+}
+
+.main-content.content-view .sidebar .profile-image-container {
+    padding: 20px;
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+}
+
+/* Left nav: slim white tiles; the current section is dark */
+.main-content.content-view .sidebar-btn {
+    min-height: 44px;
+    height: auto;
+    padding: 0 var(--tile-padding);
+    font-size: 15px;
+    line-height: 1.25;
+    color: #333;
+    background-color: var(--tile-bg);
+    border: none;
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.main-content.content-view .sidebar-btn.active {
+    background-color: #333;
+    color: #fff;
+}
+
+.main-content.content-view .sidebar-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* The list: tiles straight on the grey page */
+.content-area.has-content.section-list {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    width: auto;
+    max-width: none;
+    margin: 0 -12px;             /* room for shadows; tile edges stay on the column edges */
+    padding: 4px 12px 24px;
+}
+
+.section-list .content-items {
+    gap: var(--tile-gap);
+}
+
+/* Text tiles (write, read/watch): tag, title, date · source, one-line description */
+.section-list .content-item {
+    background-color: var(--tile-bg);
+    border: none;
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+    padding: var(--tile-padding);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.section-list .content-item:not(.project-card) .item-description {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+/* Project tiles (build): thumbnail only when there is one, 2 per row */
+.section-list .card-grid {
+    gap: var(--tile-gap);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.section-list .project-card {
+    padding: 0;
+}
+
+.section-list .project-card-body {
+    padding: var(--tile-padding);
+}
+
+/* Photo sections (paint, travel, dance, standup): polaroids, 3 / 2 / 1 per row */
+.photo-polaroids {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tile-gap);
+}
+
+.photo-polaroids .photo-card {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 12px 14px;
+    font: inherit;
+    text-align: left;
+    color: #333;
+    cursor: zoom-in;
+    background-color: var(--tile-bg);
+    border: none;
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.photo-polaroids .photo-card img {
+    border-radius: 3px;
+}
+
+.photo-polaroids .photo-card:hover img {
+    opacity: 1;
+}
+
+.photo-polaroids .photo-caption {
+    margin-top: 12px;
+}
+
+/* I brag: Recognition tiles + testimonial tiles, as on the home page */
+.section-list .section-recognition,
+.section-list .section-quotes {
+    margin-bottom: 0;
+}
+
+.section-list .section-recognition + .section-quotes {
+    margin-top: 32px;
+}
+
+.section-list .quote-card {
+    background-color: var(--tile-bg);
+    border: none;
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+    padding: var(--tile-padding);
+}
+
+.section-list .quote-grid {
+    gap: var(--tile-gap);
+}
+
+.section-list .quote-grid--1 {
+    grid-template-columns: minmax(0, 640px);
+}
+
+.section-list .section-block-heading {
+    margin-bottom: 16px;
+}
+
+/* Hover (real mouse) and keyboard focus: lift + accent title, like the home page */
+.section-list .content-item:focus-visible,
+.photo-polaroids .photo-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+    box-shadow: var(--tile-shadow-hover);
+}
+
+.section-list .content-item:focus-visible .item-title,
+.photo-polaroids .photo-card:focus-visible .photo-caption {
+    color: var(--accent);
+}
+
+@media (hover: hover) {
+    .main-content.content-view .sidebar-btn:not(.active):hover {
+        transform: translateY(-2px);
+        box-shadow: var(--tile-shadow-hover);
+        background-color: var(--tile-bg);
+        color: var(--accent);
+    }
+
+    .main-content.content-view .sidebar-btn.active:hover {
+        background-color: #333;
+        color: #fff;
+    }
+
+    .section-list .content-item:hover,
+    .photo-polaroids .photo-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--tile-shadow-hover);
+        border-color: transparent;
+    }
+
+    .section-list .content-item:hover .item-title,
+    .photo-polaroids .photo-card:hover .photo-caption {
+        color: var(--accent);
+    }
+}
+
+@media (max-width: 1024px) {
+    .photo-polaroids,
+    .section-list .recognition-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones: photo banner in a white frame, then the tiles on the grey page */
+@media (max-width: 768px) {
+    .content-area.has-content.section-list {
+        margin: 0 -8px;
+        padding: 0 8px 24px;
+    }
+
+    .section-list .mobile-section-hero {
+        padding: 12px;
+        background-color: var(--tile-bg);
+        border-radius: var(--tile-radius);
+        box-shadow: var(--tile-shadow);
+    }
+
+    .main-content.content-view .section-list .mobile-section-image {
+        border-radius: 6px;
+    }
+
+    /* the pinned section title sits on the grey page now */
+    .main-content.content-view .section-list .mobile-section-title {
+        top: 0;
+        background-color: #f5f5f5;
+    }
+
+    .main-content.content-view .section-list .mobile-section-title::after {
+        background: linear-gradient(to bottom, #f5f5f5, rgba(245, 245, 245, 0));
+    }
+
+    .section-list .card-grid,
+    .photo-polaroids,
+    .section-list .recognition-grid,
+    .section-list .quote-grid,
+    .section-list .quote-grid--1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Lightbox: the larger photo and its caption over a dim page */
+.lightbox {
+    margin: auto;                /* the global margin reset would pin it top-left */
+    max-width: min(92vw, 900px);
+    max-height: 92vh;
+    padding: 12px 12px 14px;
+    border: none;
+    border-radius: var(--tile-radius);
+    background-color: var(--tile-bg);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: visible;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.lightbox-figure {
+    margin: 0;
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 70px);
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+.lightbox-caption {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #333;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #333;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--tile-shadow);
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .lightbox-close {
+        top: 8px;
+        right: 8px;
+    }
+}

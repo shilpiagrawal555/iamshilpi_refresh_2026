@@ -128,7 +128,7 @@ function showProfile() {
         </div>
     `;
     currentFace = defaultImage;
-    contentArea.classList.remove('has-content');
+    contentArea.classList.remove('has-content', 'section-list');
     mainContent.classList.remove('content-view');
     updateSidebarFade();
     
@@ -539,8 +539,8 @@ function renderContent(category, afterRender) {
             contentArea.innerHTML = contentHTML;
         }
 
-        // Expand layout for content viewing
-        contentArea.classList.add('has-content');
+        // Expand layout for content viewing; section-list = tiles on the grey page
+        contentArea.classList.add('has-content', 'section-list');
         mainContent.classList.add('content-view');
         // Scroll entire page to top after layout has updated
         requestAnimationFrame(() => {
@@ -613,8 +613,8 @@ function renderContent(category, afterRender) {
             contentArea.innerHTML = contentHTML;
         }
 
-        // Expand layout for content viewing
-        contentArea.classList.add('has-content');
+        // Expand layout for content viewing; section-list = tiles on the grey page
+        contentArea.classList.add('has-content', 'section-list');
         mainContent.classList.add('content-view');
 
         // Scroll entire page to top after layout has updated (so it sticks)
@@ -720,6 +720,7 @@ async function showItemContent(item, category) {
     
     const swapIn = () => {
         contentArea.innerHTML = contentHTML;
+        contentArea.classList.remove('section-list'); // articles keep the white reading panel
     };
 
     // If the panel is currently scrolled (browsing a long list), smooth-scroll
@@ -947,3 +948,46 @@ document.addEventListener('focusin', e => {
 route();
 
 
+
+// ---- Photo lightbox (section photo grids) ----
+// A native <dialog>: Esc closes it, focus stays inside while open and goes
+// back to the photo afterwards. Clicking outside the picture also closes it.
+let lightbox = null;
+let lightboxOpener = null;
+
+function openLightbox(opener) {
+    if (!lightbox) {
+        lightbox = document.createElement('dialog');
+        lightbox.className = 'lightbox';
+        lightbox.innerHTML = `
+            <button type="button" class="lightbox-close" aria-label="Close photo">×</button>
+            <figure class="lightbox-figure">
+                <img class="lightbox-image" alt="">
+                <figcaption class="lightbox-caption"></figcaption>
+            </figure>
+        `;
+        document.body.appendChild(lightbox);
+        lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+        // a click on the dim backdrop lands on the <dialog> itself
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+        lightbox.addEventListener('close', () => {
+            if (lightboxOpener && document.contains(lightboxOpener)) lightboxOpener.focus();
+            lightboxOpener = null;
+        });
+    }
+    const img = opener.querySelector('img');
+    const caption = opener.dataset.caption || '';
+    lightbox.querySelector('.lightbox-image').src = img ? img.src : '';
+    lightbox.querySelector('.lightbox-image').alt = img ? img.alt : '';
+    const cap = lightbox.querySelector('.lightbox-caption');
+    cap.textContent = caption;
+    cap.hidden = !caption;
+    lightbox.setAttribute('aria-label', caption || (img && img.alt) || 'Photo');
+    lightboxOpener = opener;
+    lightbox.showModal();
+}
+
+document.addEventListener('click', e => {
+    const opener = e.target.closest('.photo-open');
+    if (opener) openLightbox(opener);
+});

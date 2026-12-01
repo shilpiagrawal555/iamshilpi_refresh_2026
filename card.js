@@ -3,8 +3,8 @@
 //
 //   cardHTML(item, { category, index, variant, showBadge })
 //     variant 'text'    - title, "DATE · SOURCE", 2-line description (articles, brag…)
-//     variant 'project' - thumbnail, title, "COMPANY · YEARS", one-line outcome
-//                         (compact: true - smaller, thumbnail only if one exists)
+//     variant 'project' - thumbnail (only if one exists), title, "COMPANY · YEARS", outcome
+//                         (compact: true - smaller, for the home page)
 //     variant 'media'   - small thumbnail + title, links to its section
 //     variant 'quote'   - testimonial: quote, name (links to LinkedIn if given), role
 //     variant 'photo'   - borderless 4:5 photo + optional one-line description
@@ -72,7 +72,7 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
     if (variant === 'photo') {
         const img = `<img src="${item.image}" alt="${(item.alt || item.description || '').replace(/"/g, '&quot;')}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>`;
         const description = item.description ? `<span class="photo-description">${item.description}</span>` : '';
-        // Home page: the card links to its section; on the section page itself it's just a photo
+        // Home page: the card links to its section; on the section page it opens the lightbox
         return label
             ? `
             <a class="photo-card" href="#${category}">
@@ -81,10 +81,11 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
                 ${description}
             </a>`
             : `
-            <figure class="photo-card">
+            <button type="button" class="photo-card photo-open" data-caption="${(item.description || '').replace(/"/g, '&quot;')}"
+                    aria-label="Open photo${item.alt || item.description ? ': ' + (item.alt || item.description).replace(/"/g, '&quot;') : ''}">
                 ${img}
-                ${description ? `<figcaption>${description}</figcaption>` : ''}
-            </figure>`;
+                ${item.description ? `<span class="photo-caption">${item.description}</span>` : ''}
+            </button>`;
     }
 
     if (variant === 'recognition') {
@@ -111,9 +112,8 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
 
     if (variant === 'project') {
         const meta = [item.company, item.years].filter(Boolean).join(' · ');
-        const thumb = compact
-            ? (item.thumbnail ? `<img class="project-card-thumb" src="${item.thumbnail}" alt="" loading="lazy">` : '')
-            : thumbHTML(item, 'project-card-thumb');
+        // Thumbnail only when there is one; otherwise a text-only tile
+        const thumb = item.thumbnail ? `<img class="project-card-thumb" src="${item.thumbnail}" alt="" loading="lazy">` : '';
         return `
             <a class="content-item project-card${compact ? ' project-card--compact' : ''}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
                 ${thumb}
@@ -147,9 +147,12 @@ function thumbHTML(item, className) {
         : `<span class="${className} thumb-placeholder" aria-hidden="true">${(item.title || '?').trim().charAt(0)}</span>`;
 }
 
-// Projects (I build stuff) use the project card; everything else the text card
+// Projects (I build stuff) use the project card, brag the recognition tile,
+// everything else the text card
 function variantFor(category) {
-    return category === 'build' ? 'project' : 'text';
+    if (category === 'build') return 'project';
+    if (category === 'brag') return 'recognition';
+    return 'text';
 }
 
 // Featured first, otherwise in data.js order. Each item keeps its original
@@ -166,27 +169,31 @@ function sectionCardsHTML(category, items) {
     const html = [];
 
     const quotes = ofType('testimonial');
-    if (quotes.length) {
-        html.push(`
+    const quotesHTML = quotes.length ? `
             <section class="section-quotes" aria-labelledby="sectionQuotesHeading">
                 <h2 class="section-block-heading" id="sectionQuotesHeading">What people say</h2>
-                <div class="quote-grid">${quotes.map(({ item, index }) =>
+                <div class="quote-grid quote-grid--${Math.min(quotes.length, 2)}">${quotes.map(({ item, index }) =>
                     cardHTML(item, { category, index, variant: 'quote' })).join('')}</div>
-            </section>
-        `);
-    }
+            </section>` : '';
 
     const photos = ofType('photo');
-    if (photos.length) {
-        html.push(`<div class="photo-grid">${photos.map(({ item, index }) =>
-            cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>`);
-    }
+    const photosHTML = photos.length ? `<div class="photo-grid photo-polaroids">${photos.map(({ item, index }) =>
+            cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>` : '';
 
     const rest = ofType('');
+    let restHTML = '';
     if (rest.length) {
         const variant = variantFor(category);
         const cards = rest.map(({ item, index }) => cardHTML(item, { category, index, variant })).join('');
-        html.push(variant === 'project' ? `<div class="card-grid">${cards}</div>` : cards);
+        restHTML = variant === 'project' ? `<div class="card-grid">${cards}</div>`
+            : variant === 'recognition' ? `
+            <section class="section-recognition" aria-labelledby="sectionRecognitionHeading">
+                <h2 class="section-block-heading" id="sectionRecognitionHeading">Recognition</h2>
+                <div class="recognition-grid">${cards}</div>
+            </section>`
+            : cards;
     }
+    // I brag: Recognition, then What people say (same order as the home page)
+    html.push(...(category === 'brag' ? [restHTML, quotesHTML, photosHTML] : [quotesHTML, photosHTML, restHTML]));
     return html.join('');
 }

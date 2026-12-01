@@ -63,8 +63,8 @@ They can also have `file` / `description` like articles, for the page that opens
 All cards are built in `card.js` (the shared Card component).
 
 ### Testimonials and photos
-- **Testimonial** (in `brag`): `type: "testimonial"`, `quote`, `name`, `role` ("Role, Company"), optional `link` (their LinkedIn). They show as quote cards at the top of I brag. Quote marks are added automatically. Ask people before using their words.
-- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `alt` (what's in the photo, for screen readers), optional `description` (one line under the photo), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as a photo grid at the top of their section page.
+- **Testimonial** (in `brag`): `type: "testimonial"`, `quote`, `name`, `role` ("Role, Company"), optional `link` (their LinkedIn). They show as quote cards on I brag, under Recognition. Quote marks are added automatically. Ask people before using their words.
+- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `alt` (what's in the photo, for screen readers), optional `description` (one line under the photo), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as polaroids at the top of their section page; clicking one opens it larger, with the description as its caption.
 
 There are placeholder entries of both (with `featured: false`) in `data.js` to copy from.
 To preview the home page with the placeholders switched on, open http://localhost:8934/?preview=1 (it doesn't change `data.js`).
