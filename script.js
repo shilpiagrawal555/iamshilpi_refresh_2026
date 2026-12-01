@@ -21,22 +21,22 @@ const categoryData = {
     },
     paint: {
         name: "I paint",
-        image: "images/paint.jpg",
+        image: "images/paint.jpg",   // TODO: same photo as the "paint" photo item in data.js - pick a different section photo
         focus: "50% 20%"   // your face + the top of the painting
     },
     travel: {
         name: "I travel",
-        image: "images/travel.jpg",
+        image: "images/travel.jpg",   // TODO: same photo as the "travel" photo item in data.js - pick a different section photo
         focus: "50% 65%"
     },
     comedy: {
         name: "I do standup comedy",
-        image: "images/comedy.jpg",
+        image: "images/comedy.jpg",   // TODO: same photo as the "comedy" photo item in data.js - pick a different section photo
         focus: "15% 50%"   // you're on stage at the far left
     },
     dance: {
         name: "I dance",
-        image: "images/dance.jpg",
+        image: "images/dance.jpg",   // TODO: same photo as the "dance" photo item in data.js - pick a different section photo
         focus: "50% 0%"    // keep your head in
     },
     readwatch: {
@@ -516,7 +516,7 @@ function renderContent(category, afterRender) {
 
     // 📱 Mobile layout: image + title + content, no sidebars
     if (isMobile) {
-        if (items.length === 0) {
+        if (visibleCount(category) === 0) {
             contentArea.innerHTML = `
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
@@ -600,7 +600,7 @@ function renderContent(category, afterRender) {
     // first and delays this so that scroll is actually visible before the old
     // content is replaced, instead of instantly snapping.
     const finishRender = () => {
-        if (items.length === 0) {
+        if (visibleCount(category) === 0) {
             contentArea.innerHTML = emptySectionHTML(category);
         } else {
             let contentHTML = `
@@ -698,29 +698,28 @@ async function showItemContent(item, category) {
         `;
     }
 
-    // Only the back button floats while reading; title/date/source scroll
-    // normally with the article instead of taking up permanent sticky space.
+    // Detail page: "← All <section>" above the title, the article in one white tile
     const contentHTML = `
         <div class="content-viewer">
-            <div class="back-to-list-sticky">
-                <button class="back-to-list-btn" onclick="goTo('${category}')">← Back to List</button>
-            </div>
-            <div class="item-content-header">
-                <div class="item-full-title">${item.title || ''}</div>
-                <div class="item-meta">
-                    ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}
-                    ${item.source ? `<span class="item-full-source">${item.source}</span>` : ''}
+            <a class="back-link" href="#${category}">← All ${getCategoryName(category)}</a>
+            <article class="article-tile">
+                <div class="item-content-header">
+                    <h1 class="item-full-title">${item.title || ''}</h1>
+                    <div class="item-meta">
+                        ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}
+                        ${item.source ? `<span class="item-full-source">${item.source}</span>` : ''}
+                    </div>
                 </div>
-            </div>
-            <div class="item-content">
-                ${bodyHTML}
-            </div>
+                <div class="item-content">
+                    ${bodyHTML}
+                </div>
+            </article>
         </div>
     `;
     
     const swapIn = () => {
         contentArea.innerHTML = contentHTML;
-        contentArea.classList.remove('section-list'); // articles keep the white reading panel
+        contentArea.classList.add('section-list'); // same grey frame; the article itself is a white tile
     };
 
     // If the panel is currently scrolled (browsing a long list), smooth-scroll
@@ -765,7 +764,8 @@ function route() {
     }
 
     const items = contentData[category] || [];
-    const index = slug ? items.findIndex((item, i) => getItemSlug(item, i) === slug) : -1;
+    // drafts can't be opened by link either
+    const index = slug ? items.findIndex((item, i) => isVisibleItem(item) && getItemSlug(item, i) === slug) : -1;
     // Browser tab / history entry names the page you're on
     document.title = `${index >= 0 ? items[index].title : getCategoryName(category)} · ${SITE_TITLE}`;
     const openItem = index >= 0 ? () => showItemContent(items[index], category) : null;
@@ -860,6 +860,7 @@ const previewPlaceholders = new URLSearchParams(location.search).has('preview');
 function featuredIn(category, type = '') {
     return (contentData[category] || [])
         .map((item, index) => ({ item, index }))
+        .filter(({ item }) => isVisibleItem(item))
         .filter(({ item }) => (item.featured || (previewPlaceholders && type)) && (item.type || '') === type);
 }
 
@@ -916,7 +917,7 @@ function renderHomeWork() {
     const list = document.getElementById('homeWorkList');
     if (!list) return;
     list.innerHTML = featuredIn('build').slice(0, 3).map(({ item, index }) =>
-        cardHTML(item, { category: 'build', index, variant: 'project', showBadge: false, compact: true })).join('');
+        cardHTML(item, { category: 'build', index, variant: 'tile', showBadge: false, compact: true })).join('');
 }
 
 // "Currently: …" under the intro, only when it's set in data.js
@@ -950,40 +951,75 @@ route();
 
 
 // ---- Photo lightbox (section photo grids) ----
-// A native <dialog>: Esc closes it, focus stays inside while open and goes
-// back to the photo afterwards. Clicking outside the picture also closes it.
+// A native <dialog>: Esc closes it and focus stays inside while it's open,
+// then goes back to the photo. Also closes on a click outside the picture or
+// the × button. ‹ › buttons (and the arrow keys) step through the section.
 let lightbox = null;
+let lightboxPhotos = [];
+let lightboxIndex = 0;
 let lightboxOpener = null;
 
+function buildLightbox() {
+    lightbox = document.createElement('dialog');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `
+        <button type="button" class="lightbox-close" aria-label="Close photo">×</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+        <figure class="lightbox-figure">
+            <img class="lightbox-image" alt="">
+            <figcaption class="lightbox-caption">
+                <span class="lightbox-title"></span>
+                <span class="lightbox-meta"></span>
+                <span class="lightbox-description"></span>
+            </figcaption>
+        </figure>
+    `;
+    document.body.appendChild(lightbox);
+    lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showLightboxPhoto(lightboxIndex - 1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click', () => showLightboxPhoto(lightboxIndex + 1));
+    // a click on the dim backdrop lands on the <dialog> itself
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showLightboxPhoto(lightboxIndex - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); showLightboxPhoto(lightboxIndex + 1); }
+    });
+    lightbox.addEventListener('close', () => {
+        const back = lightboxPhotos[lightboxIndex] || lightboxOpener;
+        if (back && document.contains(back)) back.focus();
+        lightboxOpener = null;
+    });
+}
+
+function showLightboxPhoto(i) {
+    const n = lightboxPhotos.length;
+    if (!n) return;
+    lightboxIndex = (i + n) % n; // wraps around
+    const photo = lightboxPhotos[lightboxIndex];
+    const img = photo.querySelector('img');
+    const image = lightbox.querySelector('.lightbox-image');
+    image.src = img ? img.src : '';
+    image.alt = img ? img.alt : '';
+    const set = (sel, text) => {
+        const el = lightbox.querySelector(sel);
+        el.textContent = text || '';
+        el.hidden = !text;
+    };
+    set('.lightbox-title', photo.dataset.title);
+    set('.lightbox-meta', photo.dataset.meta);
+    set('.lightbox-description', photo.dataset.description);
+    lightbox.querySelector('.lightbox-caption').hidden = !(photo.dataset.title || photo.dataset.meta || photo.dataset.description);
+    lightbox.setAttribute('aria-label', photo.dataset.title || (img && img.alt) || 'Photo');
+    lightbox.querySelectorAll('.lightbox-nav').forEach(b => { b.hidden = n < 2; });
+}
+
 function openLightbox(opener) {
-    if (!lightbox) {
-        lightbox = document.createElement('dialog');
-        lightbox.className = 'lightbox';
-        lightbox.innerHTML = `
-            <button type="button" class="lightbox-close" aria-label="Close photo">×</button>
-            <figure class="lightbox-figure">
-                <img class="lightbox-image" alt="">
-                <figcaption class="lightbox-caption"></figcaption>
-            </figure>
-        `;
-        document.body.appendChild(lightbox);
-        lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
-        // a click on the dim backdrop lands on the <dialog> itself
-        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
-        lightbox.addEventListener('close', () => {
-            if (lightboxOpener && document.contains(lightboxOpener)) lightboxOpener.focus();
-            lightboxOpener = null;
-        });
-    }
-    const img = opener.querySelector('img');
-    const caption = opener.dataset.caption || '';
-    lightbox.querySelector('.lightbox-image').src = img ? img.src : '';
-    lightbox.querySelector('.lightbox-image').alt = img ? img.alt : '';
-    const cap = lightbox.querySelector('.lightbox-caption');
-    cap.textContent = caption;
-    cap.hidden = !caption;
-    lightbox.setAttribute('aria-label', caption || (img && img.alt) || 'Photo');
+    if (!lightbox) buildLightbox();
+    const grid = opener.closest('.photo-polaroids');
+    lightboxPhotos = grid ? [...grid.querySelectorAll('.photo-open')] : [opener];
     lightboxOpener = opener;
+    showLightboxPhoto(Math.max(0, lightboxPhotos.indexOf(opener)));
     lightbox.showModal();
 }
 

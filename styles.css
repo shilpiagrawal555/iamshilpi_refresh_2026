@@ -2803,7 +2803,6 @@ a.recognition-card:focus-visible .recognition-title,
     gap: var(--tile-gap);
 }
 
-/* Text tiles (write, read/watch): tag, title, date · source, one-line description */
 .section-list .content-item {
     background-color: var(--tile-bg);
     border: none;
@@ -2811,25 +2810,6 @@ a.recognition-card:focus-visible .recognition-title,
     box-shadow: var(--tile-shadow);
     padding: var(--tile-padding);
     transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.section-list .content-item:not(.project-card) .item-description {
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
-}
-
-/* Project tiles (build): thumbnail only when there is one, 2 per row */
-.section-list .card-grid {
-    gap: var(--tile-gap);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.section-list .project-card {
-    padding: 0;
-}
-
-.section-list .project-card-body {
-    padding: var(--tile-padding);
 }
 
 /* Photo sections (paint, travel, dance, standup): polaroids, 3 / 2 / 1 per row */
@@ -2861,10 +2841,6 @@ a.recognition-card:focus-visible .recognition-title,
 
 .photo-polaroids .photo-card:hover img {
     opacity: 1;
-}
-
-.photo-polaroids .photo-caption {
-    margin-top: 12px;
 }
 
 /* I brag: Recognition tiles + testimonial tiles, as on the home page */
@@ -2972,8 +2948,6 @@ a.recognition-card:focus-visible .recognition-title,
         background: linear-gradient(to bottom, #f5f5f5, rgba(245, 245, 245, 0));
     }
 
-    .section-list .card-grid,
-    .photo-polaroids,
     .section-list .recognition-grid,
     .section-list .quote-grid,
     .section-list .quote-grid--1 {
@@ -3043,5 +3017,235 @@ a.recognition-card:focus-visible .recognition-title,
     .lightbox-close {
         top: 8px;
         right: 8px;
+    }
+}
+
+/* ==== Section pages, final pass ==== */
+
+/* Optional one-line intro at the top of the content column */
+.section-intro {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #666;
+}
+
+/* One column of tiles at full content width */
+.tile-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tile-gap);
+}
+
+/* The text tile: text on the left, optional 4:3 thumbnail on the right.
+   Text always starts at the same left edge; no thumbnail = full width. */
+.tile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.tile-body {
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+.tile-thumb {
+    flex: none;
+    width: 160px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* descriptions: up to 3 lines (the full text is on the detail page) */
+.tile .item-description {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+/* Phones: thumbnail above the text, full tile width */
+@media (max-width: 639px) {
+    .tile.tile--has-thumb:not(.tile--compact) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tile:not(.tile--compact) .tile-thumb {
+        order: -1;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Home "I build stuff": the same tile, smaller; thumbnail (when added) on the right */
+.tile--compact {
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.tile--compact .tile-thumb {
+    width: 72px;
+    height: 54px;
+    border-radius: 4px;
+}
+
+/* Photo sections: polaroids - title, DATE · PLACE and description inside the frame */
+.polaroid-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 12px;
+}
+
+.polaroid-caption .item-labels {
+    margin-bottom: 2px;
+}
+
+.polaroid-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.35;
+}
+
+.polaroid-meta {
+    font-size: 13px;
+    color: #777;
+}
+
+.polaroid-description {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #555;
+}
+
+@media (hover: hover) {
+    .photo-polaroids .photo-card:hover .polaroid-title {
+        color: var(--accent);
+    }
+}
+
+.photo-polaroids .photo-card:focus-visible .polaroid-title {
+    color: var(--accent);
+}
+
+/* Photo sections also list any text tiles below the grid */
+.photo-polaroids + .tile-list {
+    margin-top: var(--tile-gap);
+}
+
+/* I brag: Recognition and What people say blocks */
+.section-list .section-recognition + .section-quotes {
+    margin-top: 32px;
+}
+
+/* Lightbox: full caption + previous / next */
+.lightbox-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lightbox-caption[hidden],
+.lightbox-caption > [hidden] {
+    display: none;
+}
+
+.lightbox-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.lightbox-meta {
+    font-size: 13px;
+    color: #777;
+}
+
+.lightbox-description {
+    font-size: 15px;
+    color: #555;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #333;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--tile-shadow);
+}
+
+.lightbox-nav[hidden] {
+    display: none;
+}
+
+.lightbox-prev { left: -22px; }
+.lightbox-next { right: -22px; }
+
+.lightbox-nav:hover,
+.lightbox-nav:focus-visible {
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+}
+
+/* Detail pages (articles, case studies): "← All …" link, then one white tile */
+.section-list .content-viewer {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 400;
+    gap: var(--tile-gap);
+}
+
+.back-link {
+    align-self: flex-start;
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.back-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.article-tile {
+    padding: 40px var(--tile-padding) 48px;
+    background-color: var(--tile-bg);
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+}
+
+@media (max-width: 768px) {
+    .article-tile {
+        padding: 24px var(--tile-padding) 32px;
+    }
+}
+
+/* Polaroids: one per row only on narrow phones (2 per row from 640px) */
+@media (max-width: 639px) {
+    .photo-polaroids {
+        grid-template-columns: 1fr;
     }
 }

@@ -1,18 +1,29 @@
 // Shared Card component - every card on the site is built here, so section
-// pages and the home-page overview always look the same.
+// pages and the home page always look the same.
 //
-//   cardHTML(item, { category, index, variant, showBadge })
-//     variant 'text'    - title, "DATE · SOURCE", 2-line description (articles, brag…)
-//     variant 'project' - thumbnail (only if one exists), title, "COMPANY · YEARS", outcome
-//                         (compact: true - smaller, for the home page)
-//     variant 'media'   - small thumbnail + title, links to its section
-//     variant 'quote'   - testimonial: quote, name (links to LinkedIn if given), role
-//     variant 'photo'   - borderless 4:5 photo + optional one-line description
-//                         (label: "📸 I paint" -> on the home page the card links to
-//                         its section, captioned "📸 I paint · see all →")
-//     variant 'recognition' - bold source, title, year, ↗ if it has a url
+//   cardHTML(item, { category, index, variant, showBadge, compact, label })
+//     variant 'tile'        - the text tile (build, write, read/watch, brag, home "I build stuff"):
+//                             tag line, title, "DATE · SOURCE" (projects: "COMPANY · YEARS"),
+//                             description (projects: outcome) up to 3 lines, and a 4:3
+//                             thumbnail on the right if the item has `thumbnail` / `image`
+//                             (compact: true - the smaller home-page version)
+//     variant 'quote'       - testimonial: quote, name (links to LinkedIn if given), role
+//     variant 'photo'       - polaroid: 4:5 photo in a white frame with the caption inside
+//                             (label: "🎨 I paint" -> the home-page version, captioned
+//                             "🎨 I paint · see all →" and linking to its section;
+//                             without it - section page: title, "DATE · PLACE", description,
+//                             and a click opens the lightbox)
+//     variant 'recognition' - home page Recognition: small source label, title, year, ↗
 //
 // Any field left out of data.js is just skipped.
+
+// Drafts (`draft: true` in data.js) are hidden everywhere - add ?preview=1 to
+// the address to see them.
+const SHOW_DRAFTS = new URLSearchParams(location.search).has('preview');
+
+function isVisibleItem(item) {
+    return !!item && (!item.draft || SHOW_DRAFTS);
+}
 
 // Article slug: explicit `slug` in data.js, else the content file's name,
 // else its position in the section's list (as written in data.js).
@@ -37,6 +48,10 @@ function linkAttrs(item) {
     return isExternalItem(item) ? ' target="_blank" rel="noopener"' : '';
 }
 
+function escapeAttr(text) {
+    return String(text || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
 // Small labels above the title: the item's own tag and "★ Featured"
 function cardLabelsHTML(item, showBadge) {
     const labels = [
@@ -51,7 +66,11 @@ function shortSource(item) {
     return (item.source || '').replace(/^originally\s+(?:published\s+)?on\s+/i, '');
 }
 
-function cardHTML(item, { category, index, variant = 'text', showBadge = true, compact = false, label = '' } = {}) {
+function yearOf(item) {
+    return (String(item.date || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
+}
+
+function cardHTML(item, { category, index, variant = 'tile', showBadge = true, compact = false, label = '' } = {}) {
     const external = isExternalItem(item);
 
     if (variant === 'quote') {
@@ -70,27 +89,37 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
     }
 
     if (variant === 'photo') {
-        const img = `<img src="${item.image}" alt="${(item.alt || item.description || '').replace(/"/g, '&quot;')}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>`;
-        const description = item.description ? `<span class="photo-description">${item.description}</span>` : '';
-        // Home page: the card links to its section; on the section page it opens the lightbox
-        return label
-            ? `
+        const alt = escapeAttr(item.title || item.alt || item.description);
+        const img = `<img src="${item.image}" alt="${alt}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>`;
+        // Home page "Off the clock": links to its section
+        if (label) {
+            return `
             <a class="photo-card" href="#${category}">
                 ${img}
                 <span class="photo-caption">${label} · <span class="photo-see-all">see all →</span></span>
-                ${description}
-            </a>`
-            : `
-            <button type="button" class="photo-card photo-open" data-caption="${(item.description || '').replace(/"/g, '&quot;')}"
-                    aria-label="Open photo${item.alt || item.description ? ': ' + (item.alt || item.description).replace(/"/g, '&quot;') : ''}">
+                ${item.description ? `<span class="photo-description">${item.description}</span>` : ''}
+            </a>`;
+        }
+        // Section page: everything inside the frame; a click opens the lightbox
+        const meta = [item.date, item.place].filter(Boolean).join(' · ');
+        const caption = (item.title || meta || item.description || cardLabelsHTML(item, showBadge)) ? `
+                <span class="polaroid-caption">
+                    ${cardLabelsHTML(item, showBadge)}
+                    ${item.title ? `<span class="polaroid-title">${item.title}</span>` : ''}
+                    ${meta ? `<span class="polaroid-meta">${meta}</span>` : ''}
+                    ${item.description ? `<span class="polaroid-description">${item.description}</span>` : ''}
+                </span>` : '';
+        return `
+            <button type="button" class="photo-card photo-open"
+                    data-title="${escapeAttr(item.title)}" data-meta="${escapeAttr(meta)}" data-description="${escapeAttr(item.description)}"
+                    aria-label="Open photo${alt ? ': ' + alt : ''}">
                 ${img}
-                ${item.description ? `<span class="photo-caption">${item.description}</span>` : ''}
+                ${caption}
             </button>`;
     }
 
     if (variant === 'recognition') {
-        const year = (String(item.date || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
-        const external = isExternalItem(item);
+        const year = yearOf(item);
         const body = `
                 ${item.source ? `<span class="recognition-source">${item.source}</span>` : ''}
                 <span class="recognition-title">${item.title || ''}</span>
@@ -101,58 +130,28 @@ function cardHTML(item, { category, index, variant = 'text', showBadge = true, c
             : `<div class="recognition-card">${body}</div>`;
     }
 
-    if (variant === 'media') {
-        return `
-            <a class="media-card" href="#${category}">
-                ${thumbHTML(item, 'media-card-thumb')}
-                <span class="media-card-title">${item.title || ''}</span>
-            </a>
-        `;
-    }
-
-    if (variant === 'project') {
-        const meta = [item.company, item.years].filter(Boolean).join(' · ');
-        // Thumbnail only when there is one; otherwise a text-only tile
-        const thumb = item.thumbnail ? `<img class="project-card-thumb" src="${item.thumbnail}" alt="" loading="lazy">` : '';
-        return `
-            <a class="content-item project-card${compact ? ' project-card--compact' : ''}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
-                ${thumb}
-                <span class="project-card-body">
-                    ${cardLabelsHTML(item, showBadge)}
-                    <span class="item-title">${item.title || ''}</span>
-                    ${meta ? `<span class="item-meta-line">${meta}${external ? ' ↗' : ''}</span>` : ''}
-                    ${item.outcome ? `<span class="item-description">${item.outcome}</span>` : ''}
-                </span>
-            </a>
-        `;
-    }
-
-    // 'text'
-    const source = shortSource(item);
-    const meta = [item.date, source && `${source}${external ? ' ↗' : ''}`].filter(Boolean).join(' · ');
+    // 'tile'
+    const isProject = !!(item.company || item.years || item.outcome);
+    const metaParts = isProject
+        ? [item.company, item.years]
+        : [item.date, shortSource(item)];
+    const meta = metaParts.filter(Boolean).join(' · ');
+    const description = isProject ? (item.outcome || '') : (item.description || '');
+    const thumbSrc = item.thumbnail || item.image || '';
+    const classes = ['content-item', 'tile',
+        compact ? 'tile--compact project-card project-card--compact' : '',
+        thumbSrc ? 'tile--has-thumb' : ''].filter(Boolean).join(' ');
     return `
-        <a class="content-item" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
-            ${cardLabelsHTML(item, showBadge)}
-            <span class="item-title">${item.title || ''}</span>
-            ${meta ? `<span class="item-meta-line">${meta}</span>` : ''}
-            ${item.description ? `<span class="item-description">${item.description}</span>` : ''}
+        <a class="${classes}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
+            <span class="tile-body${compact ? ' project-card-body' : ''}">
+                ${cardLabelsHTML(item, showBadge)}
+                <span class="item-title">${item.title || ''}</span>
+                ${meta || external ? `<span class="item-meta-line">${meta}${external ? `${meta ? ' ' : ''}↗` : ''}</span>` : ''}
+                ${description ? `<span class="item-description">${description}</span>` : ''}
+            </span>
+            ${thumbSrc ? `<img class="tile-thumb" src="${thumbSrc}" alt="" loading="lazy">` : ''}
         </a>
     `;
-}
-
-// Thumbnail, or a quiet placeholder until the image is added (TODO in data.js)
-function thumbHTML(item, className) {
-    return item.thumbnail
-        ? `<img class="${className}" src="${item.thumbnail}" alt="" loading="lazy">`
-        : `<span class="${className} thumb-placeholder" aria-hidden="true">${(item.title || '?').trim().charAt(0)}</span>`;
-}
-
-// Projects (I build stuff) use the project card, brag the recognition tile,
-// everything else the text card
-function variantFor(category) {
-    if (category === 'build') return 'project';
-    if (category === 'brag') return 'recognition';
-    return 'text';
 }
 
 // Featured first, otherwise in data.js order. Each item keeps its original
@@ -161,39 +160,52 @@ function featuredFirst(entries) {
     return [...entries].sort((a, b) => (b.item.featured ? 1 : 0) - (a.item.featured ? 1 : 0));
 }
 
-// A section's page: testimonials (quote cards) and photos (photo grid) get
-// their own blocks; everything else is the normal card list.
+// A section's page:
+//   optional one-line intro (sectionIntros in data.js)
+//   photo sections - polaroid grid (items with type: "photo"), then any text tiles
+//   I brag         - Recognition tiles, then testimonial quote tiles
+//   everything else - one column of tiles
+// Drafts are skipped; featured items come first.
 function sectionCardsHTML(category, items) {
-    const entries = items.map((item, index) => ({ item, index }));
+    const entries = items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item));
     const ofType = type => featuredFirst(entries.filter(({ item }) => (item.type || '') === type));
     const html = [];
 
-    const quotes = ofType('testimonial');
-    const quotesHTML = quotes.length ? `
+    const intro = (typeof sectionIntros !== 'undefined' && sectionIntros[category] || '').trim();
+    if (intro) html.push(`<p class="section-intro">${intro}</p>`);
+
+    const tiles = ofType('').map(({ item, index }) => cardHTML(item, { category, index, variant: 'tile' })).join('');
+
+    if (category === 'brag') {
+        if (tiles) {
+            html.push(`
+            <section class="section-recognition" aria-labelledby="sectionRecognitionHeading">
+                <h2 class="section-block-heading" id="sectionRecognitionHeading">Recognition</h2>
+                <div class="tile-list">${tiles}</div>
+            </section>`);
+        }
+        const quotes = ofType('testimonial');
+        if (quotes.length) {
+            html.push(`
             <section class="section-quotes" aria-labelledby="sectionQuotesHeading">
                 <h2 class="section-block-heading" id="sectionQuotesHeading">What people say</h2>
                 <div class="quote-grid quote-grid--${Math.min(quotes.length, 2)}">${quotes.map(({ item, index }) =>
                     cardHTML(item, { category, index, variant: 'quote' })).join('')}</div>
-            </section>` : '';
+            </section>`);
+        }
+        return html.join('');
+    }
 
     const photos = ofType('photo');
-    const photosHTML = photos.length ? `<div class="photo-grid photo-polaroids">${photos.map(({ item, index }) =>
-            cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>` : '';
-
-    const rest = ofType('');
-    let restHTML = '';
-    if (rest.length) {
-        const variant = variantFor(category);
-        const cards = rest.map(({ item, index }) => cardHTML(item, { category, index, variant })).join('');
-        restHTML = variant === 'project' ? `<div class="card-grid">${cards}</div>`
-            : variant === 'recognition' ? `
-            <section class="section-recognition" aria-labelledby="sectionRecognitionHeading">
-                <h2 class="section-block-heading" id="sectionRecognitionHeading">Recognition</h2>
-                <div class="recognition-grid">${cards}</div>
-            </section>`
-            : cards;
+    if (photos.length) {
+        html.push(`<div class="photo-polaroids">${photos.map(({ item, index }) =>
+            cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>`);
     }
-    // I brag: Recognition, then What people say (same order as the home page)
-    html.push(...(category === 'brag' ? [restHTML, quotesHTML, photosHTML] : [quotesHTML, photosHTML, restHTML]));
+    if (tiles) html.push(`<div class="tile-list">${tiles}</div>`);
     return html.join('');
+}
+
+// How many items a section shows (drafts don't count)
+function visibleCount(category) {
+    return (contentData[category] || []).filter(isVisibleItem).length;
 }

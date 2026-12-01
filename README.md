@@ -34,6 +34,9 @@ write: [
 
         // discuss: { linkedin: "https://...", x: "https://..." }
         //   optional: adds "💬 Discuss this on LinkedIn or X →" at the end of the article
+
+        // thumbnail: "images/....jpg"  // optional: a 4:3 picture on the right of the tile
+        // draft: true                  // hidden everywhere until you remove it (see ?preview=1)
     },
 ],
 ```
@@ -45,6 +48,10 @@ write: [
   Resize them first: about 1200px on the long side keeps pages fast.
 - **Any field you leave out** is simply not shown.
 - **A section with no items** shows "No content available yet".
+
+### Drafts and section intros
+- `draft: true` hides an item everywhere: section pages, home page and direct links. Open http://localhost:8934/?preview=1 to see drafts.
+- `sectionIntros` at the top of `data.js`: an optional one-line intro shown at the top of each section page (hidden while empty).
 
 ### Featured items and the home page
 Every item has `featured: true` or `featured: false`. Featured items:
@@ -64,7 +71,7 @@ All cards are built in `card.js` (the shared Card component).
 
 ### Testimonials and photos
 - **Testimonial** (in `brag`): `type: "testimonial"`, `quote`, `name`, `role` ("Role, Company"), optional `link` (their LinkedIn). They show as quote cards on I brag, under Recognition. Quote marks are added automatically. Ask people before using their words.
-- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `alt` (what's in the photo, for screen readers), optional `description` (one line under the photo), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as polaroids at the top of their section page; clicking one opens it larger, with the description as its caption.
+- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `title` (also the alt text), `date`, `place`, optional `description` (one line), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as polaroids on their section page, with the title, "DATE · PLACE" and description inside the frame; clicking one opens it larger, with ‹ › to step through the section.
 
 There are placeholder entries of both (with `featured: false`) in `data.js` to copy from.
 To preview the home page with the placeholders switched on, open http://localhost:8934/?preview=1 (it doesn't change `data.js`).

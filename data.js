@@ -5,11 +5,14 @@
 //                    sorts to the top of its section page. false -> normal.
 // To feature / unfeature something, just flip this flag.
 //
+// draft: true    -> hidden everywhere (section pages, home, direct links).
+//                   Add ?preview=1 to the address to see drafts.
+//
 // Two special item types (type: "..."):
 //   type: "testimonial"  (in brag)  - quote, name, role ("Role, Company"), link (optional LinkedIn URL)
 //                                     featured ones show under "What people say" on the home page
-//   type: "photo"        (in paint, dance, comedy, travel) - image, alt (what's in the photo, for screen readers),
-//                                     description (optional one line under the photo),
+//   type: "photo"        (in paint, dance, comedy, travel) - image, title (also the alt text), date, place,
+//                                     description (optional one line), alt (used only if there's no title),
 //                                     focus (optional, which part stays in the 4:5 crop, e.g. "15% 50%")
 //                                     featured ones show under "Off the clock" on the home page (max 4),
 //                                     captioned "[emoji] [Section] · see all →" automatically
@@ -18,6 +21,18 @@ const siteSettings = {
     // Short line under the home page intro, shown as "Currently: <this>".
     // Leave empty ("") to hide it. e.g. "building ArguMend, painting on weekends"
     currently: ""
+};
+
+// Optional one-line intro at the top of each section page (hidden while empty)
+const sectionIntros = {
+    build: "",
+    write: "",
+    paint: "",
+    travel: "",
+    comedy: "",
+    dance: "",
+    readwatch: "",
+    brag: ""
 };
 
 const contentData = {
@@ -136,6 +151,9 @@ const contentData = {
             thumbnail: "",   // TODO image
             description: "TODO: a short write-up of ArguMend."
         }
+        // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
+        // with featured: false - e.g.
+        // { featured: false, title: "", company: "", years: "", outcome: "", thumbnail: "" },
     ],
     paint: [
         {
@@ -143,6 +161,9 @@ const contentData = {
             type: "photo",
             featured: true,
             image: "images/paint.jpg",
+            title: "",   // TODO: title (also the alt text)
+            date: "",    // TODO
+            place: "",   // TODO
             alt: "Shilpi with one of her paintings",
             description: ""   // optional one line under the photo
         },
@@ -160,10 +181,14 @@ const contentData = {
             type: "photo",
             featured: true,
             image: "images/travel.jpg",
+            title: "",   // TODO: title (also the alt text)
+            date: "",    // TODO
+            place: "",   // TODO
             alt: "Shilpi travelling",
             description: ""   // optional one line under the photo
         },
         {
+            draft: true,   // placeholder
             featured: false,
             title: "Travel Destination",
             date: "5 Dec 2025",
@@ -177,11 +202,15 @@ const contentData = {
             type: "photo",
             featured: true,
             image: "images/comedy.jpg",
+            title: "",   // TODO: title (also the alt text)
+            date: "",    // TODO
+            place: "",   // TODO
             alt: "Shilpi on stage doing standup",
             description: "",  // optional one line under the photo
             focus: "12% 50%"
         },
         {
+            draft: true,   // placeholder
             featured: false,
             title: "Comedy Show",
             date: "1 Dec 2025",
@@ -195,10 +224,14 @@ const contentData = {
             type: "photo",
             featured: true,
             image: "images/dance.jpg",
+            title: "",   // TODO: title (also the alt text)
+            date: "",    // TODO
+            place: "",   // TODO
             alt: "Shilpi dancing",
             description: ""   // optional one line under the photo
         },
         {
+            draft: true,   // placeholder
             featured: false,
             title: "Dance Performance",
             date: "18 Nov 2025",
@@ -208,6 +241,7 @@ const contentData = {
     ],
     readwatch: [
         {
+            draft: true,   // placeholder
             featured: false,
             title: "Book or Movie Title",
             date: "25 Nov 2025",
@@ -220,6 +254,7 @@ const contentData = {
         // Placeholders - replace with real quotes, then set featured: true.
         {
             type: "testimonial",
+            draft: true,   // placeholder
             featured: false,
             quote: "Placeholder: paste a recommendation here.",
             name: "Person Name",
@@ -228,6 +263,7 @@ const contentData = {
         },
         {
             type: "testimonial",
+            draft: true,   // placeholder
             featured: false,
             quote: "Placeholder: a second quote.",
             name: "Another Person",
