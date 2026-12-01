@@ -35,7 +35,9 @@ write: [
         // discuss: { linkedin: "https://...", x: "https://..." }
         //   optional: adds "💬 Discuss this on LinkedIn or X →" at the end of the article
 
-        // thumbnail: "images/....jpg"  // optional: a 4:3 picture on the right of the tile
+        // thumbnail: "images/....jpg"  // optional: the card's 4:3 picture on the right.
+        //   Without it the card shows the item's first image (for an article file:
+        //   the first picture in the file); no image = text only
         // draft: true                  // hidden everywhere until you remove it (see ?preview=1)
     },
 ],
@@ -59,7 +61,7 @@ Every item has `featured: true` or `featured: false`. Featured items:
 - **other brag items**: "Recognition", the first block below the fold (bold source, title, year, ↗ if it has a `url`)
 - **testimonials** (brag, `type: "testimonial"`): up to 3 under "What people say"
 - **photos** (paint, dance, standup, travel, `type: "photo"`): up to 4 under "Off the clock", captioned "[emoji] [section] · see all →"
-- everywhere: sort to the top of their section page (normal items also get a "★ Featured" badge)
+- everywhere: sort to the top of their section page, with a "★ Featured" tag when the section also has non-featured items
 
 A home block with nothing featured is hidden. To change what's on the home page, just flip the flags.
 
@@ -71,7 +73,7 @@ All cards are built in `card.js` (the shared Card component).
 
 ### Testimonials and photos
 - **Testimonial** (in `brag`): `type: "testimonial"`, `quote`, `name`, `role` ("Role, Company"), optional `link` (their LinkedIn). They show as quote cards on I brag, under Recognition. Quote marks are added automatically. Ask people before using their words.
-- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `title` (also the alt text), `date`, `place`, optional `description` (one line), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). They show as polaroids on their section page, with the title, "DATE · PLACE" and description inside the frame; clicking one opens it larger, with ‹ › to step through the section.
+- **Photo** (in paint, dance, comedy, travel): `type: "photo"`, `image`, `title` (also the alt text), `date`, `place`, optional `description` (one line), optional `focus` (which part stays in the 4:5 crop, e.g. `"15% 50%"`). On the section page they're a normal card (photo as the thumbnail) that opens a page with the photo full size. More photos of the same item: `images: ["a.jpg", "b.jpg"]`.
 
 There are placeholder entries of both (with `featured: false`) in `data.js` to copy from.
 To preview the home page with the placeholders switched on, open http://localhost:8934/?preview=1 (it doesn't change `data.js`).

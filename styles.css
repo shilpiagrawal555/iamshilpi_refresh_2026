@@ -2812,37 +2812,6 @@ a.recognition-card:focus-visible .recognition-title,
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Photo sections (paint, travel, dance, standup): polaroids, 3 / 2 / 1 per row */
-.photo-polaroids {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--tile-gap);
-}
-
-.photo-polaroids .photo-card {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 12px 12px 14px;
-    font: inherit;
-    text-align: left;
-    color: #333;
-    cursor: zoom-in;
-    background-color: var(--tile-bg);
-    border: none;
-    border-radius: var(--tile-radius);
-    box-shadow: var(--tile-shadow);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.photo-polaroids .photo-card img {
-    border-radius: 3px;
-}
-
-.photo-polaroids .photo-card:hover img {
-    opacity: 1;
-}
-
 /* I brag: Recognition tiles + testimonial tiles, as on the home page */
 .section-list .section-recognition,
 .section-list .section-quotes {
@@ -2874,16 +2843,14 @@ a.recognition-card:focus-visible .recognition-title,
 }
 
 /* Hover (real mouse) and keyboard focus: lift + accent title, like the home page */
-.section-list .content-item:focus-visible,
-.photo-polaroids .photo-card:focus-visible {
+.section-list .content-item:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
     transform: translateY(-2px);
     box-shadow: var(--tile-shadow-hover);
 }
 
-.section-list .content-item:focus-visible .item-title,
-.photo-polaroids .photo-card:focus-visible .photo-caption {
+.section-list .content-item:focus-visible .item-title {
     color: var(--accent);
 }
 
@@ -2900,21 +2867,18 @@ a.recognition-card:focus-visible .recognition-title,
         color: #fff;
     }
 
-    .section-list .content-item:hover,
-    .photo-polaroids .photo-card:hover {
+    .section-list .content-item:hover {
         transform: translateY(-2px);
         box-shadow: var(--tile-shadow-hover);
         border-color: transparent;
     }
 
-    .section-list .content-item:hover .item-title,
-    .photo-polaroids .photo-card:hover .photo-caption {
+    .section-list .content-item:hover .item-title {
         color: var(--accent);
     }
 }
 
 @media (max-width: 1024px) {
-    .photo-polaroids,
     .section-list .recognition-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2952,71 +2916,6 @@ a.recognition-card:focus-visible .recognition-title,
     .section-list .quote-grid,
     .section-list .quote-grid--1 {
         grid-template-columns: 1fr;
-    }
-}
-
-/* Lightbox: the larger photo and its caption over a dim page */
-.lightbox {
-    margin: auto;                /* the global margin reset would pin it top-left */
-    max-width: min(92vw, 900px);
-    max-height: 92vh;
-    padding: 12px 12px 14px;
-    border: none;
-    border-radius: var(--tile-radius);
-    background-color: var(--tile-bg);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: visible;
-}
-
-.lightbox::backdrop {
-    background-color: rgba(0, 0, 0, 0.75);
-}
-
-.lightbox-figure {
-    margin: 0;
-}
-
-.lightbox-image {
-    display: block;
-    max-width: 100%;
-    max-height: calc(92vh - 70px);
-    margin: 0 auto;
-    border-radius: 3px;
-}
-
-.lightbox-caption {
-    margin-top: 10px;
-    font-size: 15px;
-    color: #333;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: -14px;
-    right: -14px;
-    width: 36px;
-    height: 36px;
-    border: none;
-    border-radius: 50%;
-    background-color: #fff;
-    color: #333;
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: var(--tile-shadow);
-}
-
-.lightbox-close:hover,
-.lightbox-close:focus-visible {
-    color: var(--accent);
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-@media (max-width: 768px) {
-    .lightbox-close {
-        top: 8px;
-        right: 8px;
     }
 }
 
@@ -3091,118 +2990,9 @@ a.recognition-card:focus-visible .recognition-title,
     border-radius: 4px;
 }
 
-/* Photo sections: polaroids - title, DATE · PLACE and description inside the frame */
-.polaroid-caption {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-top: 12px;
-}
-
-.polaroid-caption .item-labels {
-    margin-bottom: 2px;
-}
-
-.polaroid-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #333;
-    line-height: 1.35;
-}
-
-.polaroid-meta {
-    font-size: 13px;
-    color: #777;
-}
-
-.polaroid-description {
-    margin-top: 2px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: #555;
-}
-
-@media (hover: hover) {
-    .photo-polaroids .photo-card:hover .polaroid-title {
-        color: var(--accent);
-    }
-}
-
-.photo-polaroids .photo-card:focus-visible .polaroid-title {
-    color: var(--accent);
-}
-
-/* Photo sections also list any text tiles below the grid */
-.photo-polaroids + .tile-list {
-    margin-top: var(--tile-gap);
-}
-
 /* I brag: Recognition and What people say blocks */
 .section-list .section-recognition + .section-quotes {
     margin-top: 32px;
-}
-
-/* Lightbox: full caption + previous / next */
-.lightbox-caption {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.lightbox-caption[hidden],
-.lightbox-caption > [hidden] {
-    display: none;
-}
-
-.lightbox-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #333;
-}
-
-.lightbox-meta {
-    font-size: 13px;
-    color: #777;
-}
-
-.lightbox-description {
-    font-size: 15px;
-    color: #555;
-}
-
-.lightbox-nav {
-    position: absolute;
-    top: 50%;
-    width: 44px;
-    height: 44px;
-    margin-top: -22px;
-    border: none;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.92);
-    color: #333;
-    font-size: 28px;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: var(--tile-shadow);
-}
-
-.lightbox-nav[hidden] {
-    display: none;
-}
-
-.lightbox-prev { left: -22px; }
-.lightbox-next { right: -22px; }
-
-.lightbox-nav:hover,
-.lightbox-nav:focus-visible {
-    color: var(--accent);
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-@media (max-width: 768px) {
-    .lightbox-prev { left: 8px; }
-    .lightbox-next { right: 8px; }
 }
 
 /* Detail pages (articles, case studies): "← All …" link, then one white tile */
@@ -3243,9 +3033,54 @@ a.recognition-card:focus-visible .recognition-title,
     }
 }
 
-/* Polaroids: one per row only on narrow phones (2 per row from 640px) */
-@media (max-width: 639px) {
-    .photo-polaroids {
-        grid-template-columns: 1fr;
-    }
+
+/* ==== One card type on every section page ==== */
+
+/* Same type sizes as the home tiles */
+.tile .item-title {
+    font-size: 15px;
+}
+
+.tile .item-meta-line {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.tile .item-description {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+/* Never wider than the content column */
+.tile-list,
+.tile,
+.tile-body {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.tile .item-title,
+.tile .item-description {
+    overflow-wrap: anywhere;
+}
+
+/* Left photo + nav: no fade mask at the edges */
+.main-content.content-view .sidebar-left.fade-top,
+.main-content.content-view .sidebar-left.fade-bottom,
+.main-content.content-view .sidebar-left.fade-top.fade-bottom {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* Detail page: the item's own images at full size */
+.item-full-image {
+    margin: 0 0 20px;
+}
+
+.item-full-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
 }

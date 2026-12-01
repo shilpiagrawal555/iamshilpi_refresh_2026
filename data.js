@@ -11,8 +11,8 @@
 // Two special item types (type: "..."):
 //   type: "testimonial"  (in brag)  - quote, name, role ("Role, Company"), link (optional LinkedIn URL)
 //                                     featured ones show under "What people say" on the home page
-//   type: "photo"        (in paint, dance, comedy, travel) - image, title (also the alt text), date, place,
-//                                     description (optional one line), alt (used only if there's no title),
+//   type: "photo"        (in paint, dance, comedy, travel) - image (or images: [...]), title (also the alt text),
+//                                     date, place, description (optional), alt (used only if there's no title),
 //                                     focus (optional, which part stays in the 4:5 crop, e.g. "15% 50%")
 //                                     featured ones show under "Off the clock" on the home page (max 4),
 //                                     captioned "[emoji] [Section] · see all →" automatically

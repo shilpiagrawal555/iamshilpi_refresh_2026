@@ -541,6 +541,7 @@ function renderContent(category, afterRender) {
 
         // Expand layout for content viewing; section-list = tiles on the grey page
         contentArea.classList.add('has-content', 'section-list');
+        hydrateThumbnails(contentArea);
         mainContent.classList.add('content-view');
         // Scroll entire page to top after layout has updated
         requestAnimationFrame(() => {
@@ -615,6 +616,7 @@ function renderContent(category, afterRender) {
 
         // Expand layout for content viewing; section-list = tiles on the grey page
         contentArea.classList.add('has-content', 'section-list');
+        hydrateThumbnails(contentArea);
         mainContent.classList.add('content-view');
 
         // Scroll entire page to top after layout has updated (so it sticks)
@@ -686,6 +688,14 @@ async function showItemContent(item, category) {
         `;
     }
 
+    // Items without an article file/body (projects, photos…): show all their
+    // images at full size above the text
+    if (!item.file && !item.content) {
+        const images = itemImages(item).length ? itemImages(item) : (item.thumbnail ? [item.thumbnail] : []);
+        const alt = (item.title || item.alt || '').replace(/"/g, '&quot;');
+        bodyHTML = images.map(src => `<figure class="item-full-image"><img src="${src}" alt="${alt}"></figure>`).join('') + bodyHTML;
+    }
+
     // "Discuss this on LinkedIn / X" - optional `discuss` links in data.js
     const discussLinks = [
         ['LinkedIn', item.discuss?.linkedin],
@@ -704,10 +714,10 @@ async function showItemContent(item, category) {
             <a class="back-link" href="#${category}">← All ${getCategoryName(category)}</a>
             <article class="article-tile">
                 <div class="item-content-header">
-                    <h1 class="item-full-title">${item.title || ''}</h1>
+                    <h1 class="item-full-title">${item.title || item.alt || item.name || ''}</h1>
                     <div class="item-meta">
                         ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}
-                        ${item.source ? `<span class="item-full-source">${item.source}</span>` : ''}
+                        ${item.source || item.place ? `<span class="item-full-source">${item.source || item.place}</span>` : ''}
                     </div>
                 </div>
                 <div class="item-content">
@@ -918,6 +928,7 @@ function renderHomeWork() {
     if (!list) return;
     list.innerHTML = featuredIn('build').slice(0, 3).map(({ item, index }) =>
         cardHTML(item, { category: 'build', index, variant: 'tile', showBadge: false, compact: true })).join('');
+    hydrateThumbnails(list);
 }
 
 // "Currently: …" under the intro, only when it's set in data.js
@@ -948,82 +959,3 @@ document.addEventListener('focusin', e => {
 // Initial view comes from the URL (home if there's no hash)
 route();
 
-
-
-// ---- Photo lightbox (section photo grids) ----
-// A native <dialog>: Esc closes it and focus stays inside while it's open,
-// then goes back to the photo. Also closes on a click outside the picture or
-// the × button. ‹ › buttons (and the arrow keys) step through the section.
-let lightbox = null;
-let lightboxPhotos = [];
-let lightboxIndex = 0;
-let lightboxOpener = null;
-
-function buildLightbox() {
-    lightbox = document.createElement('dialog');
-    lightbox.className = 'lightbox';
-    lightbox.innerHTML = `
-        <button type="button" class="lightbox-close" aria-label="Close photo">×</button>
-        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
-        <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
-        <figure class="lightbox-figure">
-            <img class="lightbox-image" alt="">
-            <figcaption class="lightbox-caption">
-                <span class="lightbox-title"></span>
-                <span class="lightbox-meta"></span>
-                <span class="lightbox-description"></span>
-            </figcaption>
-        </figure>
-    `;
-    document.body.appendChild(lightbox);
-    lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
-    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showLightboxPhoto(lightboxIndex - 1));
-    lightbox.querySelector('.lightbox-next').addEventListener('click', () => showLightboxPhoto(lightboxIndex + 1));
-    // a click on the dim backdrop lands on the <dialog> itself
-    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
-    lightbox.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); showLightboxPhoto(lightboxIndex - 1); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); showLightboxPhoto(lightboxIndex + 1); }
-    });
-    lightbox.addEventListener('close', () => {
-        const back = lightboxPhotos[lightboxIndex] || lightboxOpener;
-        if (back && document.contains(back)) back.focus();
-        lightboxOpener = null;
-    });
-}
-
-function showLightboxPhoto(i) {
-    const n = lightboxPhotos.length;
-    if (!n) return;
-    lightboxIndex = (i + n) % n; // wraps around
-    const photo = lightboxPhotos[lightboxIndex];
-    const img = photo.querySelector('img');
-    const image = lightbox.querySelector('.lightbox-image');
-    image.src = img ? img.src : '';
-    image.alt = img ? img.alt : '';
-    const set = (sel, text) => {
-        const el = lightbox.querySelector(sel);
-        el.textContent = text || '';
-        el.hidden = !text;
-    };
-    set('.lightbox-title', photo.dataset.title);
-    set('.lightbox-meta', photo.dataset.meta);
-    set('.lightbox-description', photo.dataset.description);
-    lightbox.querySelector('.lightbox-caption').hidden = !(photo.dataset.title || photo.dataset.meta || photo.dataset.description);
-    lightbox.setAttribute('aria-label', photo.dataset.title || (img && img.alt) || 'Photo');
-    lightbox.querySelectorAll('.lightbox-nav').forEach(b => { b.hidden = n < 2; });
-}
-
-function openLightbox(opener) {
-    if (!lightbox) buildLightbox();
-    const grid = opener.closest('.photo-polaroids');
-    lightboxPhotos = grid ? [...grid.querySelectorAll('.photo-open')] : [opener];
-    lightboxOpener = opener;
-    showLightboxPhoto(Math.max(0, lightboxPhotos.indexOf(opener)));
-    lightbox.showModal();
-}
-
-document.addEventListener('click', e => {
-    const opener = e.target.closest('.photo-open');
-    if (opener) openLightbox(opener);
-});

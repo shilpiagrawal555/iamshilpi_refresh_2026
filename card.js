@@ -2,17 +2,13 @@
 // pages and the home page always look the same.
 //
 //   cardHTML(item, { category, index, variant, showBadge, compact, label })
-//     variant 'tile'        - the text tile (build, write, read/watch, brag, home "I build stuff"):
-//                             tag line, title, "DATE · SOURCE" (projects: "COMPANY · YEARS"),
-//                             description (projects: outcome) up to 3 lines, and a 4:3
-//                             thumbnail on the right if the item has `thumbnail` / `image`
-//                             (compact: true - the smaller home-page version)
-//     variant 'quote'       - testimonial: quote, name (links to LinkedIn if given), role
-//     variant 'photo'       - polaroid: 4:5 photo in a white frame with the caption inside
-//                             (label: "🎨 I paint" -> the home-page version, captioned
-//                             "🎨 I paint · see all →" and linking to its section;
-//                             without it - section page: title, "DATE · PLACE", description,
-//                             and a click opens the lightbox)
+//     variant 'tile'        - THE card on every section page and the home "I build stuff" column:
+//                             tag line, title, "DATE · SOURCE/PLACE" (projects: "COMPANY · YEARS"),
+//                             description (projects: outcome) up to 3 lines, and on the right a
+//                             4:3 thumbnail = the item's `thumbnail`, else its first image
+//                             (compact: true - the home-page size)
+//     variant 'photo'       - home page "Off the clock" photo (label: "🎨 I paint")
+//     variant 'quote'       - home page testimonial: quote, name, role
 //     variant 'recognition' - home page Recognition: small source label, title, year, ↗
 //
 // Any field left out of data.js is just skipped.
@@ -66,6 +62,47 @@ function shortSource(item) {
     return (item.source || '').replace(/^originally\s+(?:published\s+)?on\s+/i, '');
 }
 
+// All of an item's own images: `images: [...]` and/or `image`
+function itemImages(item) {
+    return [...(Array.isArray(item.images) ? item.images : []), item.image].filter(Boolean);
+}
+
+// The picture a card shows: `thumbnail` if set, else the item's first image.
+// (Articles kept in a file get their first <img> filled in after the list
+// renders - see hydrateThumbnails.)
+function thumbnailOf(item) {
+    return item.thumbnail || itemImages(item)[0] || '';
+}
+
+// First <img> inside an article file, fetched once per file
+const fileThumbCache = {};
+function firstImageInFile(file) {
+    if (!fileThumbCache[file]) {
+        fileThumbCache[file] = fetch(file)
+            .then(r => (r.ok ? r.text() : ''))
+            .then(html => (html.match(/<img[^>]+src="([^"]+)"/i) || [])[1] || '')
+            .catch(() => '');
+    }
+    return fileThumbCache[file];
+}
+
+// Cards for file-based items without their own thumbnail: add the file's first image
+function hydrateThumbnails(root) {
+    if (!root) return;
+    root.querySelectorAll('.tile[data-thumb-file]').forEach(tile => {
+        firstImageInFile(tile.dataset.thumbFile).then(src => {
+            if (!src || tile.querySelector('.tile-thumb') || !document.contains(tile)) return;
+            const img = document.createElement('img');
+            img.className = 'tile-thumb';
+            img.src = src;
+            img.alt = '';
+            img.loading = 'lazy';
+            tile.appendChild(img);
+            tile.classList.add('tile--has-thumb');
+        });
+    });
+}
+
 function yearOf(item) {
     return (String(item.date || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
 }
@@ -90,7 +127,7 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
 
     if (variant === 'photo') {
         const alt = escapeAttr(item.title || item.alt || item.description);
-        const img = `<img src="${item.image}" alt="${alt}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>`;
+        const img = `<img src="${thumbnailOf(item)}" alt="${alt}" loading="lazy"${item.focus ? ` style="object-position: ${item.focus}"` : ''}>`;
         // Home page "Off the clock": links to its section
         if (label) {
             return `
@@ -100,22 +137,7 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
                 ${item.description ? `<span class="photo-description">${item.description}</span>` : ''}
             </a>`;
         }
-        // Section page: everything inside the frame; a click opens the lightbox
-        const meta = [item.date, item.place].filter(Boolean).join(' · ');
-        const caption = (item.title || meta || item.description || cardLabelsHTML(item, showBadge)) ? `
-                <span class="polaroid-caption">
-                    ${cardLabelsHTML(item, showBadge)}
-                    ${item.title ? `<span class="polaroid-title">${item.title}</span>` : ''}
-                    ${meta ? `<span class="polaroid-meta">${meta}</span>` : ''}
-                    ${item.description ? `<span class="polaroid-description">${item.description}</span>` : ''}
-                </span>` : '';
-        return `
-            <button type="button" class="photo-card photo-open"
-                    data-title="${escapeAttr(item.title)}" data-meta="${escapeAttr(meta)}" data-description="${escapeAttr(item.description)}"
-                    aria-label="Open photo${alt ? ': ' + alt : ''}">
-                ${img}
-                ${caption}
-            </button>`;
+        return '';
     }
 
     if (variant === 'recognition') {
@@ -132,20 +154,26 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
 
     // 'tile'
     const isProject = !!(item.company || item.years || item.outcome);
-    const metaParts = isProject
-        ? [item.company, item.years]
-        : [item.date, shortSource(item)];
+    const isQuote = item.type === 'testimonial';
+    const title = isQuote ? (item.name || '') : (item.title || item.alt || '');
+    const metaParts = isProject ? [item.company, item.years]
+        : isQuote ? [item.role]
+        : [item.date, item.place || shortSource(item)];
     const meta = metaParts.filter(Boolean).join(' · ');
-    const description = isProject ? (item.outcome || '') : (item.description || '');
-    const thumbSrc = item.thumbnail || item.image || '';
+    const description = isProject ? (item.outcome || '')
+        : isQuote ? (item.quote ? `“${item.quote}”` : '')
+        : (item.description || '');
+    const thumbSrc = thumbnailOf(item);
     const classes = ['content-item', 'tile',
         compact ? 'tile--compact project-card project-card--compact' : '',
         thumbSrc ? 'tile--has-thumb' : ''].filter(Boolean).join(' ');
+    // article in a file, no thumbnail of its own: its first image is added after rendering
+    const fileAttr = !thumbSrc && item.file ? ` data-thumb-file="${escapeAttr(item.file)}"` : '';
     return `
-        <a class="${classes}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>
+        <a class="${classes}" href="${itemHref(item, index, category)}"${linkAttrs(item)}${fileAttr}>
             <span class="tile-body${compact ? ' project-card-body' : ''}">
                 ${cardLabelsHTML(item, showBadge)}
-                <span class="item-title">${item.title || ''}</span>
+                <span class="item-title">${title}</span>
                 ${meta || external ? `<span class="item-meta-line">${meta}${external ? `${meta ? ' ' : ''}↗` : ''}</span>` : ''}
                 ${description ? `<span class="item-description">${description}</span>` : ''}
             </span>
@@ -160,48 +188,22 @@ function featuredFirst(entries) {
     return [...entries].sort((a, b) => (b.item.featured ? 1 : 0) - (a.item.featured ? 1 : 0));
 }
 
-// A section's page:
-//   optional one-line intro (sectionIntros in data.js)
-//   photo sections - polaroid grid (items with type: "photo"), then any text tiles
-//   I brag         - Recognition tiles, then testimonial quote tiles
-//   everything else - one column of tiles
-// Drafts are skipped; featured items come first.
+// A section's page: an optional one-line intro (sectionIntros in data.js),
+// then ONE list of tiles - featured first, drafts skipped. "★ Featured" only
+// shows when the section has both featured and non-featured items.
 function sectionCardsHTML(category, items) {
-    const entries = items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item));
-    const ofType = type => featuredFirst(entries.filter(({ item }) => (item.type || '') === type));
+    const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
+    const featuredCount = entries.filter(({ item }) => item.featured).length;
+    const showBadge = featuredCount > 0 && featuredCount < entries.length;
     const html = [];
 
     const intro = (typeof sectionIntros !== 'undefined' && sectionIntros[category] || '').trim();
     if (intro) html.push(`<p class="section-intro">${intro}</p>`);
 
-    const tiles = ofType('').map(({ item, index }) => cardHTML(item, { category, index, variant: 'tile' })).join('');
-
-    if (category === 'brag') {
-        if (tiles) {
-            html.push(`
-            <section class="section-recognition" aria-labelledby="sectionRecognitionHeading">
-                <h2 class="section-block-heading" id="sectionRecognitionHeading">Recognition</h2>
-                <div class="tile-list">${tiles}</div>
-            </section>`);
-        }
-        const quotes = ofType('testimonial');
-        if (quotes.length) {
-            html.push(`
-            <section class="section-quotes" aria-labelledby="sectionQuotesHeading">
-                <h2 class="section-block-heading" id="sectionQuotesHeading">What people say</h2>
-                <div class="quote-grid quote-grid--${Math.min(quotes.length, 2)}">${quotes.map(({ item, index }) =>
-                    cardHTML(item, { category, index, variant: 'quote' })).join('')}</div>
-            </section>`);
-        }
-        return html.join('');
+    if (entries.length) {
+        html.push(`<div class="tile-list">${entries.map(({ item, index }) =>
+            cardHTML(item, { category, index, variant: 'tile', showBadge })).join('')}</div>`);
     }
-
-    const photos = ofType('photo');
-    if (photos.length) {
-        html.push(`<div class="photo-polaroids">${photos.map(({ item, index }) =>
-            cardHTML(item, { category, index, variant: 'photo' })).join('')}</div>`);
-    }
-    if (tiles) html.push(`<div class="tile-list">${tiles}</div>`);
     return html.join('');
 }
 
