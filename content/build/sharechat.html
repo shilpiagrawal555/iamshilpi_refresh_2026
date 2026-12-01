@@ -1,0 +1,46 @@
+<!-- content/build/sharechat.html (from "ShareChat_Website Content.docx") -->
+
+<p class="item-subtitle">Product Analyst → APM → Product Manager · Bengaluru · Mar 2019 – Oct 2021</p>
+
+<p>ShareChat is India's largest regional-language social network, across 15 Indian languages, built for the "next billion users": people in smaller towns, many coming online for the first time. Moj is its short-video app, launched after the TikTok ban in 2020. Together they reach 340M monthly users.</p>
+<p>I joined when the company had about 100 people and around 5 in product, and grew into leading the push notifications pod on ShareChat and Moj within the Growth vertical: more than a billion notifications every day across the two apps, contributing directly to the business north star metric of DAU.</p>
+<p><strong>The team:</strong> an Android developer, 3 backend developers, an iOS developer, a data scientist, a designer, QA, a product analyst, an APM and me, working closely with the Content Operations team.</p>
+<p><strong>The core funnel:</strong> notification triggered → delivered → clicked → value.</p>
+<p><strong>The challenges:</strong> how many notifications to trigger to which user, personalising and automating them, making them look attractive, and redirecting correctly.</p>
+
+<h2>1. Notification window and settings</h2>
+<p><strong>The problem:</strong> if notifications annoyed you, the only real option was to turn them all off, and in-app notifications were hard to find once you had seen them.</p>
+<p><strong>What I did:</strong> I fixed the ability to turn off, mute and discover notifications selectively by launching a new notification window and settings.</p>
+<div class="article-gallery gallery-screens">
+    <img src="content/build/media/sharechat-notification-settings.jpg" alt="ShareChat's new Notification Settings screen: mute, plus separate switches for likes, shares, saves, views, followers, comments, mentions and chat" loading="lazy">
+    <img src="content/build/media/sharechat-notification-window.jpg" alt="ShareChat's new Notifications window with tabs for All, News, Interactions, Comments and Followers" loading="lazy">
+</div>
+<p><strong>A tough scoping call:</strong> while redesigning the notification bell and settings screen, we had to decide whether to do what Instagram and Facebook do: club multiple notifications of the same type together, and keep notifications after logging out and back in. So far, we had been populating this screen with cached data. This would mean a network call and storing a number of notifications for every user in a database. I kept it out of scope based on:</p>
+<ul>
+    <li>data on the number of users who re-logged in and visited the bell icon</li>
+    <li>an estimate of how many users would benefit (mainly creators who want to find specific, important activity notifications)</li>
+    <li>the cost and latency it would introduce</li>
+</ul>
+
+<h2>2. Trending news notifications</h2>
+<p><strong>The vision:</strong> help users stay updated on news every time. Our users are not very active on news platforms and consume news only through social media. I prioritised setting up the complete use case of serving news through notifications: relevant news notifications that help users stay on top of news, increasing DAU and engagement. To do this, I deprioritised good projects like an in-app notification architecture, creator updates with the bell icon (like YouTube), and a notification hub inside the app, which wouldn't have moved the core funnel numbers for a significant share of users.</p>
+<figure><img src="content/build/media/sharechat-trending-news-notification.png" alt="The sticky 'Trending Now on ShareChat' notification with trending topics" loading="lazy"></figure>
+<p><strong>A surprising insight:</strong> the next billion users perceive the volume of notifications very differently from the top 1% of users in India, including me. More system notifications don't generally fatigue them mentally. It doesn't bother them, which went against my intuition that notifications play a big role in mental fatigue.</p>
+<p><strong>How I came across it:</strong> I did user research with the design team on sticky news notifications, to assess the negative impact of making them sticky. 80%+ of users, whether they clicked or not, found the notification useful and informative and didn't mind the stickiness. We then ran multiple experiments to validate that it didn't cause fatigue.</p>
+<p><strong>Where we used it:</strong> to trigger more notifications, especially to inactive users and users on Chinese OEM phones (low delivery rate), which resulted in reactivation gains.</p>
+<p><strong>Outcome:</strong> the trending news (sticky) notification gave a 2pp gain in D1 retention. Personalising it by what was trending and the topics each user followed raised CTR by 25%.</p>
+
+<h2>3. Preview in the video creation funnel</h2>
+<p><strong>The problem:</strong> creators posted videos straight after recording, with no chance to check them.</p>
+<p><strong>What I did:</strong> I pushed to add a preview step. A colleague argued, fairly, that an extra step in a funnel lowers conversion. My intuition said every major video app has preview for a reason. We A/B tested it: 3 steps became 4.</p>
+<p><strong>Outcome:</strong> conversion went up, and uploaded videos (UGC) grew 15%.</p>
+
+<h2>Also at ShareChat</h2>
+<p><strong>Moj notifications from scratch:</strong> set up after the TikTok ban, including notifications for creators moving over, growing to 17% of Moj's daily users.</p>
+<figure><img src="content/build/media/moj-creator-notifications.png" alt="Moj's 'People on Moj' notification suggesting creators to follow" loading="lazy"></figure>
+<p><strong>Notification volume experiment:</strong> 8 variants, from zero notifications upwards, to measure the real effect on daily users and uninstalls.</p>
+<p><strong>Build vs buy:</strong> replaced CleverTap with an internal tool for scheduling targeted notifications, saving about $1.2M a year ($100K a month), and trained 60+ members of the operations team to use it.</p>
+<p><strong>Creator payments:</strong> audited the Champions payment programme (creator monetisation), with a budget of more than $150K a month, found a bug paying creators twice, and developed a model to detect fraud.</p>
+<p><strong>New video player:</strong> 30% rise in engagement and 3x more followers per creator.</p>
+<p><strong>Healthy topics:</strong> defined healthy topics and used data-driven insights to grow them 2.5x on the platform.</p>
+<p><strong>Overall:</strong> notification CTR up 30% and delivery rate up 15% through multiple A/B experiments. Notifications grew from 15% to 25% of ShareChat's daily users, and from zero to 17% of Moj's.</p>

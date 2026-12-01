@@ -126,12 +126,13 @@ const contentData = {
     build: [
         {
             featured: true,
-            title: "ShareChat notifications",
+            title: "ShareChat & Moj Notifications",
             company: "ShareChat & Moj",
-            years: "2019–2021",
-            outcome: "A billion pushes a day to 340M users. Grew notifications from 15% to 25% of daily users.",
-            thumbnail: "",   // TODO image
-            description: "TODO: a short write-up of the notifications work."
+            years: "Mar 2019 – Oct 2021",
+            outcome: "More than a billion pushes a day to 340M users across the two apps. Grew notifications from 15% to 25% of daily users for ShareChat, and from scratch to 17% for Moj.",
+            slug: "sharechat",
+            file: "content/build/sharechat.html"
+            // thumbnail: optional - without it the card shows the page's first image
         },
         {
             featured: true,

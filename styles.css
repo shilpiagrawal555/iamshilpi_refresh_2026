@@ -3157,3 +3157,40 @@ a.recognition-card:focus-visible .recognition-title,
         line-clamp: 2;
     }
 }
+
+/* Project pages: the role / place / dates line under the title */
+.item-full-content .item-subtitle {
+    margin-top: 0;
+    font-size: 15px;
+    color: #777;
+}
+
+/* Two phone screenshots side by side, uncropped */
+.item-full-content .article-gallery.gallery-screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 480px;
+}
+
+.item-full-content .article-gallery.gallery-screens img {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    max-height: none;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+/* Home "I build stuff" tiles: a smaller thumbnail and a one-line meta, so a
+   picture doesn't make the tile (and the whole top block) taller */
+.tile--compact .tile-thumb {
+    width: 56px;
+    height: 42px;
+}
+
+@media (min-width: 1025px) {
+    .tile--compact .item-meta-line {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
