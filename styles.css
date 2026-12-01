@@ -3180,3 +3180,74 @@ a.recognition-card:focus-visible .recognition-title,
     border: 1px solid #eee;
 }
 
+
+/* ==== Project pages (from the per-project content files) ==== */
+
+/* "Link:" line under the role / dates line */
+.item-full-content .item-link-line {
+    margin-top: -8px;
+    font-size: 15px;
+}
+
+/* Hero image at the top of the page: full reading width */
+.item-full-content .item-hero img {
+    width: 100%;
+    max-height: none;
+}
+
+/* Captions under images */
+.item-full-content figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #777;
+    text-align: center;
+}
+
+/* 1-3 images side by side, uncropped, with one caption under them */
+.item-full-content .image-group-row {
+    display: grid;
+    grid-template-columns: repeat(var(--group-cols, 1), minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.item-full-content .image-group--2 { --group-cols: 2; }
+.item-full-content .image-group--3 { --group-cols: 3; }
+
+.item-full-content .image-group-row img {
+    width: 100%;
+    max-height: none;
+    border-radius: 6px;
+}
+
+/* a single image (e.g. a phone screenshot) stays a sensible size */
+.item-full-content .image-group--1 .image-group-row {
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+/* "Photos" section: a 2-column gallery, caption under each photo */
+.item-full-content .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    align-items: start;
+}
+
+.item-full-content .photo-gallery figure {
+    margin: 0;
+}
+
+.item-full-content .photo-gallery img {
+    width: 100%;
+    max-height: none;
+    border-radius: 6px;
+}
+
+@media (max-width: 639px) {
+    .item-full-content .image-group--3 .image-group-row,
+    .item-full-content .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+}

@@ -126,13 +126,13 @@ const contentData = {
     build: [
         {
             featured: true,
-            title: "Notifications for a billion pushes a day",
+            title: "Building for Bharat",
             company: "ShareChat & Moj",
             years: "Mar 2019 – Oct 2021",
-            outcome: "A billion pushes a day to 340M users. Grew notifications to 25% of ShareChat's and 17% of Moj's daily users.",
+            outcome: "Led push notifications for ShareChat and Moj, a billion a day, and worked with the creators behind the content.",
             slug: "sharechat",
             file: "content/build/sharechat.html",
-            thumbnail: "content/build/media/sharechat-trending-news-notification.png"   // card picture on the I build stuff page
+            thumbnail: "content/build/media/sharechat-team-mural.jpeg"   // the hero image; card picture on the I build stuff page
         },
         {
             featured: true,
