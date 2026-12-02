@@ -136,7 +136,7 @@ const contentData = {
             thumbnail: "content/build/media/sharechat-team-mural.jpeg"   // the hero image; card picture on the I build stuff page
         },
         {
-            featured: true,
+            featured: false,
             title: "Where should we grow next?",
             company: "EPIC World",
             years: "Feb 2024 – Oct 2025",
@@ -186,7 +186,7 @@ const contentData = {
             thumbnail: "content/build/media/zinnov-summary.jpg"   // card picture: the study summary
         },
         {
-            featured: false,
+            featured: true,
             title: "Wall of Appreciation",
             company: "Side project",
             years: "beta",
