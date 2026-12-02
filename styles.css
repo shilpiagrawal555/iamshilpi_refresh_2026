@@ -5652,3 +5652,31 @@ a.recognition-card:focus-visible .recognition-title,
     align-items: center;
     gap: 12px;
 }
+
+/* Article pages: tighter gap between the title, the role line and the first section */
+.item-content-header {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.item-full-title {
+    margin-bottom: 0;
+}
+
+.item-meta:not(:empty) {
+    margin-top: 10px;
+}
+
+.item-content {
+    padding-top: 0;
+}
+
+.item-full-content .item-subtitle {
+    margin-bottom: 8px;
+}
+
+.item-full-content .item-subtitle + h3,
+.item-full-content .item-subtitle + h2,
+.item-full-content .item-link-line + h3 {
+    margin-top: 18px;
+}
