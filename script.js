@@ -713,6 +713,12 @@ async function showItemContent(item, category) {
         <div class="content-viewer">
             <a class="back-link" href="#${category}">← All ${getCategoryName(category)}</a>
             <article class="article-tile">
+                <div class="article-pin">
+                    <div class="article-pin-bar">
+                        <a class="article-pin-back" href="#${category}" aria-label="All ${getCategoryName(category)}">←</a>
+                        <button type="button" class="article-pin-title" title="Back to top">${item.title || item.alt || item.name || ''}</button>
+                    </div>
+                </div>
                 <div class="item-content-header">
                     <h1 class="item-full-title">${item.title || item.alt || item.name || ''}</h1>
                     <div class="item-meta">
@@ -730,6 +736,7 @@ async function showItemContent(item, category) {
     const swapIn = () => {
         contentArea.innerHTML = contentHTML;
         contentArea.classList.add('section-list'); // same grey frame; the article itself is a white tile
+        setUpArticlePin();
     };
 
     // If the panel is currently scrolled (browsing a long list), smooth-scroll
@@ -740,6 +747,39 @@ async function showItemContent(item, category) {
     } else {
         swapIn();
     }
+}
+
+// Pinned article title: once the big title has scrolled up out of the panel,
+// a slim bar with "←" and the title fades in at the top (desktop and phones).
+// Tapping the title scrolls back to the top.
+// (Looks the bar and title up on every scroll, because the article can be
+// re-rendered - e.g. on phones - after this runs.)
+let articlePinCleanup = null;
+function setUpArticlePin() {
+    if (articlePinCleanup) return; // one listener on the panel serves every article
+    let queued = false;
+    const update = () => {
+        queued = false;
+        const pin = contentArea.querySelector('.article-pin');
+        const title = contentArea.querySelector('.item-full-title');
+        if (!pin || !title) return;
+        // Show once the big title's bottom has gone up under the bar
+        const bar = pin.firstElementChild.offsetHeight || 44;
+        const gone = title.getBoundingClientRect().bottom < contentArea.getBoundingClientRect().top + bar;
+        pin.classList.toggle('is-visible', gone);
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    const onClick = (e) => {
+        if (e.target.closest('.article-pin-title')) contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    contentArea.addEventListener('scroll', onScroll, { passive: true });
+    contentArea.addEventListener('click', onClick);
+    window.addEventListener('resize', onScroll);
+    articlePinCleanup = () => {
+        contentArea.removeEventListener('scroll', onScroll);
+        contentArea.removeEventListener('click', onClick);
+        window.removeEventListener('resize', onScroll);
+    };
 }
 
 // Make renderContent globally accessible for back button

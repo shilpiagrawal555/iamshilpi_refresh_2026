@@ -3251,3 +3251,93 @@ a.recognition-card:focus-visible .recognition-title,
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==== Pinned article title (desktop and phones) ====
+   A zero-height sticky anchor at the top of the article tile; its bar fades in
+   (script.js adds .is-visible) once the big title has scrolled out of view.
+   It takes no space, so nothing in the article moves when it appears. */
+.article-tile {
+    position: relative;
+}
+
+.article-pin {
+    position: sticky;
+    top: -4px;                       /* = the panel's top padding, so it pins flush with its top edge */
+    z-index: 10;
+    height: 0;
+    margin: -40px calc(-1 * var(--tile-padding)) 40px;   /* starts at the tile's top edge */
+}
+
+.article-pin-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px var(--tile-padding);
+    background-color: var(--tile-bg);
+    border-bottom: 1px solid #eee;
+    border-radius: var(--tile-radius) var(--tile-radius) 0 0;
+    box-shadow: 0 6px 12px -8px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.article-pin.is-visible .article-pin-bar {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+.article-pin-back {
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.article-pin-title {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.article-pin-back:focus-visible,
+.article-pin-title:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .article-pin {
+        top: 0;                      /* the panel has no top padding on phones */
+        margin-top: -24px;
+        margin-bottom: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-pin-bar,
+    .article-pin.is-visible .article-pin-bar {
+        transform: none;
+        transition: none;
+    }
+}
