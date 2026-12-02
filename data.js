@@ -378,16 +378,14 @@ const bragPage = {
         }
     ],
     quotesLink: "https://www.linkedin.com/in/shilpi-agrawal/details/recommendations/",
-    // exactly as in the resume (Additional information), minus the Inc42 line shown in the card above
+    // exactly as in the resume (Additional information), minus the Inc42 line (shown in the card above) and the Tools / Interests lines
     proud: [
         "Co-authored a <a href=\"https://www.slideshare.net/slideshow/online-housewives-reselling-of-clothing-lifestyle-in-india/76548717\" target=\"_blank\" rel=\"noopener\">Zinnov study on online resellers</a> with Meesho (then pre-Series A, now public); in <a href=\"https://timesofindia.indiatimes.com/business/startups/trend-tracking/indian-homemakers-generate-8-9-billion-in-sales-through-whatsapp-facebook-report/articleshow/58937782.cms\" target=\"_blank\" rel=\"noopener\">Times of India</a> (2017)",
         "Guest webinar speaker at <a href=\"https://www.youtube.com/watch?v=FmRivfGmAuU\" target=\"_blank\" rel=\"noopener\">Product School</a> (2022)",
         "Spoke at an <a href=\"https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/\" target=\"_blank\" rel=\"noopener\">eChai event</a> (2026), to women founders at gradCapital (2021) and to <a href=\"https://luma.com/04at5jb5\" target=\"_blank\" rel=\"noopener\">women in product marketing</a> (2026)",
         "Mentor aspiring PMs (<a href=\"https://topmate.io/shilpi\" target=\"_blank\" rel=\"noopener\">Topmate</a>, 4.8/5); a mentee won a <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:6864790000219803648/\" target=\"_blank\" rel=\"noopener\">product teardown</a> and another negotiated 26% increase in pay",
         "Started Interdesi, a Slack community at Intercom for Indians relocating to Dublin",
-        "Volunteer: teach English online to government school students (eVidyaloka); Nirmaan NGO in college; Be My Eyes",
-        "Tools: Figma, Balsamiq, SQL, Python, Looker Studio, Cursor, Claude Code, Lovable, Vercel, Supabase, GitHub, Postman",
-        "Interests: Stand-up comedy at local open mics, painting, dancing, writing poems, making memes, travelling"
+        "Volunteer: teach English online to government school students (eVidyaloka); Nirmaan NGO in college; Be My Eyes"
     ]
 };
 
