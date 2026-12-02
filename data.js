@@ -38,7 +38,7 @@ const sectionIntros = {
 const contentData = {
     write: [
         {
-            featured: true,
+            featured: false,
             tag: "Talk notes",
             title: "Data \"versus\" Gut",
             date: "1 Mar 2026",
@@ -48,13 +48,14 @@ const contentData = {
             discuss: { linkedin: "https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/" }
         },
         {
-            featured: true,
+            featured: false,
             tag: "Thread",
             title: "How to support someone in their grief",
             date: "11 Jul 2021",
             source: "X",
             description: "What I learned the hard way about showing up for someone who's grieving.",
-            url: "https://x.com/shilpiagrawal55/status/1414024622354231296"
+            file: "content/write/grief.html",
+            discuss: { x: "https://x.com/shilpiagrawal55/status/1414024622354231296" }
         },
         {
             featured: false,
