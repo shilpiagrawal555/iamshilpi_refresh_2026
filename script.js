@@ -709,7 +709,7 @@ async function showItemContent(item, category) {
     // isn't this section's list - a link to see everything in the section
     const sectionName = getCategoryName(category);
     const cameFromList = !(trail.length > 1) || trail[trail.length - 2] === category;
-    const allLink = cameFromList ? '' : `<a class="article-nav-all" href="#${category}">All ${sectionName} →</a>`;
+    const allLink = cameFromList ? '' : `<a class="article-nav-all" href="#${category}" aria-label="All ${sectionName}"><span class="all-long">All ${sectionName} →</span><span class="all-short" aria-hidden="true">All ${buttonEmoji[category] || ''} →</span></a>`;
     const contentHTML = `
         <div class="content-viewer">
             <div class="article-nav">

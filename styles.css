@@ -6098,9 +6098,23 @@ a.recognition-card:focus-visible .recognition-title,
     }
 }
 
+.all-short {
+    display: none;
+}
+
+/* phones: the pinned bar keeps a short "All 🛠️ →" so it always fits beside the title */
 @media (max-width: 768px) {
+    .article-pin-bar .article-nav-all .all-long {
+        display: none;
+    }
+
+    .article-pin-bar .article-nav-all .all-short {
+        display: inline;
+    }
+
     .article-pin-bar .article-nav-all {
-        display: none;   /* phones: the bar keeps just back + title; the link sits above the article */
+        padding: 6px 0 6px 10px;
+        border-left: 1px solid #e5e5e5;
     }
 }
 
