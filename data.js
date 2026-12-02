@@ -152,6 +152,16 @@ const contentData = {
             outcome: "Helps couples work through fights with relationship research, not an AI that takes sides.",
             thumbnail: "",   // TODO image
             description: "TODO: a short write-up of ArguMend."
+        },
+        {
+            featured: false,
+            title: "Making Intercom feel native on mobile",
+            company: "Intercom",
+            years: "Nov 2021 – Oct 2022",
+            outcome: "Led Surveys, the Messenger redesign and rich push on Intercom's iOS and Android SDKs, used by 25K+ businesses.",
+            slug: "intercom",
+            file: "content/build/intercom.html",
+            thumbnail: "content/build/media/intercom-surveys-hero.png"   // the hero image; card picture on the I build stuff page
         }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.

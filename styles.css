@@ -3215,8 +3215,11 @@ a.recognition-card:focus-visible .recognition-title,
 .item-full-content .image-group--2 { --group-cols: 2; }
 .item-full-content .image-group--3 { --group-cols: 3; }
 
-.item-full-content .image-group-row img {
+.item-full-content .image-group-row img,
+.item-full-content .image-group-row video {
+    display: block;
     width: 100%;
+    height: auto;
     max-height: none;
     border-radius: 6px;
 }
