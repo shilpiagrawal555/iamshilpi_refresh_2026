@@ -4282,3 +4282,10 @@ a.recognition-card:focus-visible .recognition-title,
     opacity: 1;
     color: inherit;
 }
+
+/* wide images (slides, charts): stacked on phones so they stay readable */
+@media (max-width: 639px) {
+    .item-full-content .image-group--stack-phone .image-group-row {
+        grid-template-columns: 1fr;
+    }
+}

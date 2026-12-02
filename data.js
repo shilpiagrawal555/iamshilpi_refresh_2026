@@ -182,7 +182,7 @@ const contentData = {
             outcome: "Designed the research and built the estimate that sized India's homemaker reseller market for Meesho, before their Series A.",
             slug: "zinnov",
             file: "content/build/zinnov.html",
-            thumbnail: ""   // TODO: one of the study charts once the images arrive
+            thumbnail: "content/build/media/zinnov-summary.jpg"   // card picture: the study summary
         }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.
