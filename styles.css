@@ -6026,3 +6026,80 @@ a.recognition-card:focus-visible .recognition-title,
     outline-offset: 3px;
     border-radius: 4px;
 }
+
+/* ==== Article navigation: back + "All <section> →", and "More in <section>" at the end ==== */
+.article-nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.article-nav-all {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.article-nav-all:hover {
+    text-decoration: underline;
+}
+
+.article-pin-bar .article-nav-all {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.more-from {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.more-from-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.more-from-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.more-from-all {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.more-from-all:hover {
+    text-decoration: underline;
+}
+
+.more-from-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tile-gap);
+}
+
+@media (max-width: 1024px) {
+    .more-from-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .article-pin-bar .article-nav-all {
+        display: none;   /* phones: the bar keeps just back + title; the link sits above the article */
+    }
+}

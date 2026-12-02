@@ -705,19 +705,26 @@ async function showItemContent(item, category) {
         `;
     }
 
-    // Detail page: "← All <section>" above the title, the article in one white tile
+    // Detail page: "← where you came from" above the tile, plus - when that
+    // isn't this section's list - a link to see everything in the section
+    const sectionName = getCategoryName(category);
+    const cameFromList = !(trail.length > 1) || trail[trail.length - 2] === category;
+    const allLink = cameFromList ? '' : `<a class="article-nav-all" href="#${category}">All ${sectionName} →</a>`;
     const contentHTML = `
         <div class="content-viewer">
-            <a class="back-link smart-back" href="#${category}" data-fallback="${category}">← ${backLabel(category, 'All ' + getCategoryName(category))}</a>
+            <div class="article-nav">
+                <a class="back-link smart-back" href="#${category}" data-fallback="${category}">← ${backLabel(category, 'All ' + sectionName)}</a>
+                ${allLink}
+            </div>
             <article class="article-tile">
                 <div class="article-pin">
                     <div class="article-pin-bar">
                         <a class="article-pin-back smart-back" href="#${category}" data-fallback="${category}">← ${backLabel(category)}</a>
                         <button type="button" class="article-pin-title" title="Back to top">${item.title || item.alt || item.name || ''}</button>
+                        ${allLink}
                     </div>
                 </div>
                 <div class="item-content-header">
-                    <a class="item-section-label" href="#${category}">${buttonEmoji[category] ? `<span aria-hidden="true">${buttonEmoji[category]}</span> ` : ''}${getCategoryName(category)}</a>
                     <h1 class="item-full-title">${item.title || item.alt || item.name || ''}</h1>
                     <div class="item-meta">
                         ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}
@@ -728,17 +735,40 @@ async function showItemContent(item, category) {
                     ${bodyHTML}
                 </div>
             </article>
+            ${moreFromHTML(item, category)}
         </div>
     `;
     
     const swapIn = () => {
         contentArea.innerHTML = contentHTML;
+        hydrateThumbnails(contentArea);
         contentArea.classList.add('section-list'); // same grey frame; the article itself is a white tile
         setUpArticlePin();
     };
 
     swapIn();
     window.scrollTo(0, 0); // an article always opens at its top
+}
+
+// End of a project/article: "More in I build stuff" - a few others from the
+// same section, and a link to see them all
+function moreFromHTML(item, category) {
+    if (!['build', 'write'].includes(category)) return '';
+    const items = contentData[category] || [];
+    const others = items.map((it, index) => ({ it, index }))
+        .filter(({ it }) => it !== item && isVisibleItem(it))
+        .sort((a, b) => (b.it.featured ? 1 : 0) - (a.it.featured ? 1 : 0))
+        .slice(0, 3);
+    if (!others.length) return '';
+    return `
+        <section class="more-from">
+            <div class="more-from-head">
+                <h2 class="more-from-title">More in ${getCategoryName(category)}</h2>
+                <a class="more-from-all" href="#${category}">See all →</a>
+            </div>
+            <div class="more-from-list">${others.map(({ it, index }) =>
+                cardHTML(it, { category, index, variant: 'tile', showBadge: false, compact: true })).join('')}</div>
+        </section>`;
 }
 
 // Pinned article title: once the big title has scrolled up out of the panel,
