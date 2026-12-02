@@ -4358,4 +4358,9 @@ a.recognition-card:focus-visible .recognition-title,
 .item-full-content .tweet blockquote::before,
 .item-full-content .tweet blockquote::after {
     content: none;
+
+/* detailed diagrams: one per row, full width of the article */
+.item-full-content .image-group--full .image-group-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
 }
