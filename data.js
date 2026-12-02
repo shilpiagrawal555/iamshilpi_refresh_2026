@@ -173,6 +173,16 @@ const contentData = {
             slug: "vmock",
             file: "content/build/vmock.html",
             thumbnail: ""   // no hero image in the content file
+        },
+        {
+            featured: false,
+            title: "Sizing a market nobody believed in",
+            company: "Zinnov",
+            years: "2017",
+            outcome: "Designed the research and built the estimate that sized India's homemaker reseller market for Meesho, before their Series A.",
+            slug: "zinnov",
+            file: "content/build/zinnov.html",
+            thumbnail: ""   // TODO: one of the study charts once the images arrive
         }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.
