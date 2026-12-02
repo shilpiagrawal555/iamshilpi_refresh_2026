@@ -941,6 +941,27 @@ contentArea.addEventListener('keydown', e => {
     goTo(tile.dataset.href.slice(1));
 });
 
+// Photo carousels (e.g. Volunteering on I brag): ‹ › scroll one photo at a
+// time; the buttons dim at either end.
+function updateCarousel(row) {
+    const box = row.closest('.proud-carousel');
+    if (!box) return;
+    box.querySelector('.carousel-prev').disabled = row.scrollLeft < 4;
+    box.querySelector('.carousel-next').disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+}
+contentArea.addEventListener('click', e => {
+    const btn = e.target.closest('.carousel-btn');
+    if (!btn) return;
+    const row = btn.closest('.proud-carousel').querySelector('.proud-cards');
+    const step = row.querySelector('.proud-card')?.offsetWidth + 16 || row.clientWidth;
+    row.scrollBy({ left: btn.classList.contains('carousel-next') ? step : -step, behavior: 'smooth' });
+});
+contentArea.addEventListener('scroll', e => {
+    if (e.target.classList?.contains('proud-cards--carousel')) updateCarousel(e.target);
+}, true);
+new MutationObserver(() => contentArea.querySelectorAll('.proud-cards--carousel').forEach(updateCarousel))
+    .observe(contentArea, { childList: true });
+
 // Sticky bars sit right under the fixed header, whose height differs by
 // screen size - keep --header-h in step with it.
 function syncHeaderHeight() {

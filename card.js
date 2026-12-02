@@ -445,11 +445,14 @@ function proudTileHTML(t, isPart = false) {
     const links = (t.links || []).map(l =>
         `<a class="recognition-ext" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('');
     const cards = (t.cards || []).length
-        ? `<div class="proud-cards">${t.cards.map(c => `
+        ? `${t.carousel ? '<div class="proud-carousel">' : ''}<div class="proud-cards${t.carousel ? ' proud-cards--carousel' : ''}">${t.cards.map(c => `
             ${c.url ? `<a class="proud-card" href="${escapeAttr(c.url)}" target="_blank" rel="noopener">` : '<div class="proud-card">'}
                 <span class="proud-card-pic"><img src="${c.image}" alt="" loading="lazy"></span>
                 <span class="proud-card-caption">${c.caption}${c.url ? ' <span aria-hidden="true">↗</span>' : ''}</span>
-            ${c.url ? '</a>' : '</div>'}`).join('')}</div>` : '';
+            ${c.url ? '</a>' : '</div>'}`).join('')}</div>${t.carousel ? `
+            <button type="button" class="carousel-btn carousel-prev" aria-label="Previous photo">‹</button>
+            <button type="button" class="carousel-btn carousel-next" aria-label="Next photo">›</button>
+            </div>` : ''}` : '';
     const parts = (t.parts || []).length
         ? `<div class="proud-parts proud-parts--${t.parts.length}">${t.parts.map(p => proudTileHTML(p, true)).join('')}</div>` : '';
     const body = `

@@ -522,6 +522,7 @@ const bragPage = {
             title: "Teaching, in college and now online",
             text: "I taught English to Class 7 students of a government school in rural Uttar Pradesh through eVidyaloka. I went to a government school myself and learnt English from books sneaked out of the library, so this felt like closing a loop. Before that I taught science and math with Nirmaan at BITS Pilani, and I help on Be My Eyes.",
             quote: "Somewhere along the way, I started knowing the names of these kids. And I could see them start to try to form correct sentences and fail and try again. That gave me so much joy I can't explain.",
+            carousel: true,   // big photos, one at a time, with ← → buttons
             cards: [
                 { image: "content/brag/media/evidyaloka.jpg", caption: "eVidyaloka: teaching online, 2026", url: "https://www.linkedin.com/feed/update/urn:li:activity:7521253762372427776/" },
                 { image: "content/brag/media/nirmaan-1.jpg", caption: "Nirmaan, BITS Pilani: after a class" },
