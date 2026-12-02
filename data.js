@@ -277,16 +277,16 @@ const contentData = {
         {
             type: "testimonial",
             featured: true,
-            quote: "Incredibly data-driven, with sharp product instincts.",
-            name: "Nikhil Dixit",
-            role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence"
+            quote: "Her capabilities as a person owning and driving a project early in the career stood out to me.",
+            name: "Kunal Jain",
+            role: "Deep Learning Engineer at NVIDIA"
         },
         {
             type: "testimonial",
             featured: true,
-            quote: "Her capabilities as a person owning and driving a project early in the career stood out to me.",
-            name: "Kunal Jain",
-            role: "Deep Learning Engineer at NVIDIA"
+            quote: "Incredibly data-driven, with sharp product instincts.",
+            name: "Nikhil Dixit",
+            role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence"
         },
         {
             featured: true,
@@ -295,10 +295,11 @@ const contentData = {
             date: "2021",
             source: "Inc42",
             description: "Named among Inc42's 50 Coolest Women in India's Product Ecosystem.",
-            url: "https://inc42.com/?p=244784"
+            url: "https://inc42.com/features/the-50-coolest-women-in-indias-product-ecosystem/",
+            image: "content/brag/media/inc42-coolest-women.jpg"   // shown on the home Recognition card
         },
         {
-            featured: true,
+            featured: false,
             tag: "Talk",
             title: "Speaker, Data vs Gut in Product Building",
             date: "28 Feb 2026",
@@ -307,7 +308,7 @@ const contentData = {
             url: "https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/"
         },
         {
-            featured: true,
+            featured: false,
             tag: "Talk",
             title: "Guest webinar speaker",
             date: "2022",
@@ -356,34 +357,36 @@ const bragPage = {
     recognition: {
         title: "The 50 Coolest Women in India's Product Ecosystem",
         meta: "Inc42 Media · March 2021",
-        link: "https://inc42.com/?p=244784"
+        link: "https://inc42.com/features/the-50-coolest-women-in-indias-product-ecosystem/",
+        image: "content/brag/media/inc42-coolest-women.jpg"
     },
     quotes: [
-        {
-            highlight: "Incredibly data-driven, with sharp product instincts.",
-            full: "Shilpi is an incredibly data-driven person, with sharp product instincts. Driven, focused, and thoughtful. A super fun person to work with, and a delight to have on the team.",
-            name: "Nikhil Dixit",
-            role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence",
-            context: "Worked with me on the same team, 2026"
-        },
         {
             highlight: "Her capabilities as a person owning and driving a project early in the career stood out to me.",
             full: "I worked with Shilpi on a couple of projects during my time at VMock. Her optimistic attitude often contributed to positive energy within the team, particularly while tackling tough problems. She seldom runs out of ideas on how to go about getting to better than the current solutions. Despite not having a CS background, it was amazingly easy to discuss and brainstorm the technical aspects of the projects with her. Her capabilities as a person owning and driving a project early in the career stood out to me. She'd be a great asset to any product team.",
             name: "Kunal Jain",
             role: "Deep Learning Engineer at NVIDIA",
             context: "Worked with me on the same team at VMock, 2020"
+        },
+        {
+            highlight: "Incredibly data-driven, with sharp product instincts.",
+            full: "Shilpi is an incredibly data-driven person, with sharp product instincts. Driven, focused, and thoughtful. A super fun person to work with, and a delight to have on the team.",
+            name: "Nikhil Dixit",
+            role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence",
+            context: "Worked with me on the same team, 2026"
         }
     ],
     quotesLink: "https://www.linkedin.com/in/shilpi-agrawal/details/recommendations/",
+    // exactly as in the resume (Additional information), minus the Inc42 line shown in the card above
     proud: [
-        "I have given talks at an eChai Ventures event (2026), to women founders at gradCapital (2021) and to women in product marketing (2026), including the WIPM panel \"Make Product Make Sense\". I was also a guest webinar speaker at Product School (2022).",
-        "I mentor people, especially women, who want to move into product (<a href=\"https://topmate.io/shilpi\" target=\"_blank\" rel=\"noopener\">topmate.io/shilpi</a>, rated 4.8/5). One mentee won a product teardown competition; another negotiated 26% higher pay.",
-        "I co-authored a Zinnov study on online resellers with Meesho (then pre-Series A, now public), covered in the Times of India (2017).",
-        "At Intercom, there was no community for Indians relocating like me, so I started Interdesi as a Slack channel. Initially, it was just me posting into a void, but slowly, others joined in.",
-        "At ShareChat, I went from Product Analyst to APM to PM, and replaced CleverTap with an internal tool, saving about $1.2M a year.",
-        "I volunteer on Be My Eyes, an app that lets blind and low-vision people borrow a sighted volunteer's eyes over live video.",
-        "I taught children through Nirmaan, an NGO, in college, and recently taught English online to government school students with eVidyaloka.",
-        "Course topper in Workshop, first year at BITS Pilani."
+        "Co-authored a <a href=\"https://www.slideshare.net/slideshow/online-housewives-reselling-of-clothing-lifestyle-in-india/76548717\" target=\"_blank\" rel=\"noopener\">Zinnov study on online resellers</a> with Meesho (then pre-Series A, now public); in <a href=\"https://timesofindia.indiatimes.com/business/startups/trend-tracking/indian-homemakers-generate-8-9-billion-in-sales-through-whatsapp-facebook-report/articleshow/58937782.cms\" target=\"_blank\" rel=\"noopener\">Times of India</a> (2017)",
+        "Guest webinar speaker at <a href=\"https://www.youtube.com/watch?v=FmRivfGmAuU\" target=\"_blank\" rel=\"noopener\">Product School</a> (2022)",
+        "Spoke at an <a href=\"https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/\" target=\"_blank\" rel=\"noopener\">eChai event</a> (2026), to women founders at gradCapital (2021) and to <a href=\"https://luma.com/04at5jb5\" target=\"_blank\" rel=\"noopener\">women in product marketing</a> (2026)",
+        "Mentor aspiring PMs (<a href=\"https://topmate.io/shilpi\" target=\"_blank\" rel=\"noopener\">Topmate</a>, 4.8/5); a mentee won a <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:6864790000219803648/\" target=\"_blank\" rel=\"noopener\">product teardown</a> and another negotiated 26% increase in pay",
+        "Started Interdesi, a Slack community at Intercom for Indians relocating to Dublin",
+        "Volunteer: teach English online to government school students (eVidyaloka); Nirmaan NGO in college; Be My Eyes",
+        "Tools: Figma, Balsamiq, SQL, Python, Looker Studio, Cursor, Claude Code, Lovable, Vercel, Supabase, GitHub, Postman",
+        "Interests: Stand-up comedy at local open mics, painting, dancing, writing poems, making memes, travelling"
     ]
 };
 

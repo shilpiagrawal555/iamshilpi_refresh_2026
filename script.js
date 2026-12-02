@@ -927,7 +927,7 @@ function renderHomeBelow() {
         blocks.push(`
             <section class="home-block" aria-labelledby="homeRecognitionHeading">
                 <h2 class="home-block-heading" id="homeRecognitionHeading">Recognition</h2>
-                <div class="recognition-grid">${recognition.map(({ item, index }) =>
+                <div class="recognition-grid recognition-grid--${Math.min(recognition.length, 3)}">${recognition.map(({ item, index }) =>
                     cardHTML(item, { category: 'brag', index, variant: 'recognition' })).join('')}</div>
             </section>
         `);

@@ -142,14 +142,19 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
 
     if (variant === 'recognition') {
         const year = yearOf(item);
-        const body = `
+        const text = `
                 ${item.source ? `<span class="recognition-source">${item.source}</span>` : ''}
                 <span class="recognition-title">${item.title || ''}</span>
                 ${year || external ? `<span class="recognition-year">${year}${external ? `${year ? ' ' : ''}↗` : ''}</span>` : ''}`;
+        // with an image: picture beside the text (stacked on phones)
+        const body = item.image
+            ? `<img class="recognition-image" src="${item.image}" alt="" loading="lazy"><span class="recognition-text">${text}</span>`
+            : text;
+        const cls = `recognition-card${item.image ? ' recognition-card--image' : ''}`;
         // Links only when there's somewhere to go: a url, or a page on this site
         return external || item.file || item.content
-            ? `<a class="recognition-card" href="${itemHref(item, index, category)}"${linkAttrs(item)}>${body}</a>`
-            : `<div class="recognition-card">${body}</div>`;
+            ? `<a class="${cls}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>${body}</a>`
+            : `<div class="${cls}">${body}</div>`;
     }
 
     // 'tile'
@@ -404,12 +409,15 @@ function bragHTML() {
     const r = b.recognition;
     const recHTML = r ? `
         <section class="rw-section brag-award">
+            ${r.image ? `<img class="brag-award-image" src="${r.image}" alt="Inc42's The Coolest Women in India's Product Ecosystem: a grid of the women named" loading="lazy">` : ''}
+            <div class="brag-award-row">
             <span class="brag-award-icon" aria-hidden="true">🏆</span>
             <div class="brag-award-body">
                 <span class="brag-award-label">Recognition</span>
                 <h2 class="brag-award-title">${r.title}</h2>
                 ${r.meta ? `<span class="brag-award-meta">${r.meta}</span>` : ''}
                 ${r.link ? `<a class="standup-more" href="${escapeAttr(r.link)}" target="_blank" rel="noopener">See the list ↗</a>` : ''}
+            </div>
             </div>
         </section>` : '';
     const quotes = (b.quotes || []).map(q => `

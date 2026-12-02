@@ -3894,6 +3894,19 @@ a.recognition-card:focus-visible .recognition-title,
 /* ==== I brag: recognition card, recommendations, list ==== */
 .brag-award {
     display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.brag-award-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.brag-award-row {
+    display: flex;
     align-items: flex-start;
     gap: 18px;
 }
@@ -3956,7 +3969,7 @@ a.recognition-card:focus-visible .recognition-title,
 
 .brag-quotes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;          /* one column, each quote full width */
     gap: var(--tile-gap);
     align-items: start;
 }
@@ -4040,5 +4053,47 @@ a.recognition-card:focus-visible .recognition-title,
 
     .brag-award-title {
         font-size: 19px;
+    }
+}
+
+
+/* Home Recognition: a single item spans the row; with an image, picture beside the text */
+.recognition-grid--1 {
+    grid-template-columns: 1fr;
+}
+
+.recognition-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.recognition-card--image {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.recognition-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.recognition-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.recognition-card--image .recognition-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .recognition-card--image {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
