@@ -5392,3 +5392,14 @@ a.recognition-card:focus-visible .recognition-title,
         flex: 0 0 72%;
     }
 }
+
+/* landing spot for a quote opened from home */
+.brag-quote {
+    scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+@media (max-width: 768px) {
+    .brag-quote {
+        scroll-margin-top: calc(var(--header-h) + 56px);
+    }
+}

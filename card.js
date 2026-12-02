@@ -117,7 +117,7 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
         // On home the card opens the "What people say" part of I brag
         // (script.js handles the click; data-scroll = where to land)
         const linkAttrs = category === 'brag'
-            ? ` class="quote-card quote-card--link" data-href="#brag" data-scroll=".brag-quotes-block" role="link" tabindex="0" aria-label="${escapeAttr(`${item.name || ''}: read in I brag`)}"`
+            ? ` class="quote-card quote-card--link" data-href="#brag" data-scroll=".brag-quotes-block" data-name="${escapeAttr(item.name || '')}" role="link" tabindex="0" aria-label="${escapeAttr(`${item.name || ''}: read in I brag`)}"`
             : ' class="quote-card"';
         return `
             <figure${linkAttrs}>

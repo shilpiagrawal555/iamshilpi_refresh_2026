@@ -1097,10 +1097,21 @@ renderCurrently();
 // Same for the "What people say" cards, which land on that part of I brag.
 function openHomeCard(card) {
     const target = card.dataset.scroll;
+    const name = card.dataset.name;
     if (target) {
-        // after the section has rendered (and been put at its top), go to the part
-        window.addEventListener('hashchange', () => requestAnimationFrame(() =>
-            contentArea.querySelector(target)?.scrollIntoView({ block: 'start' })), { once: true });
+        // after the section has rendered, go to the part - the very quote that
+        // was clicked if we can find it - and again while pictures above it
+        // load and push it down
+        const land = () => {
+            const quote = name && [...contentArea.querySelectorAll('.brag-quote')]
+                .find(q => q.querySelector('.brag-quote-name')?.textContent.trim() === name);
+            (quote || contentArea.querySelector(target))?.scrollIntoView({ block: 'start' });
+        };
+        window.addEventListener('hashchange', () => {
+            requestAnimationFrame(land);
+            const view = location.hash;
+            [300, 800, 1500].forEach(t => setTimeout(() => { if (location.hash === view) land(); }, t));
+        }, { once: true });
     }
     goTo(card.dataset.href.slice(1));
 }
