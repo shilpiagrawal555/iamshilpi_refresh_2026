@@ -4541,10 +4541,5 @@ a.recognition-card:focus-visible .recognition-title,
 
     .main-content:not(.content-view) .home-build-tile { order: 2; }
     .main-content:not(.content-view) .sidebar-right   { order: 3; }
-    .main-content:not(.content-view) .home-work-heading { order: 4; display: block; margin: 24px 0 0; }
-    .main-content:not(.content-view) .home-work-list  { order: 5; display: flex; flex-direction: column; gap: var(--tile-gap); }
-}
-
-.home-work-heading {
-    display: none;
+    .main-content:not(.content-view) .home-work-list  { order: 4; display: flex; flex-direction: column; gap: var(--tile-gap); margin-top: 12px; }
 }
