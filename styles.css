@@ -5619,3 +5619,36 @@ a.recognition-card:focus-visible .recognition-title,
         height: 260px;
     }
 }
+
+/* Recommender's round photo beside their name (home + I brag) */
+.quote-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quote-who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.quote-photo {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e6e6e6;
+}
+
+.brag-quote figcaption .quote-person + .recognition-ext {
+    margin-top: 12px;
+}
+
+.quote-card figcaption.quote-person {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
