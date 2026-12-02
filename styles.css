@@ -4249,3 +4249,36 @@ a.recognition-card:focus-visible .recognition-title,
     opacity: 0.14;
     pointer-events: none;
 }
+
+/* Testimonials, final: no oversized floating marks. Real “ ” inline with the
+   italic text, and a thin accent bar on the left of the quote. */
+.quote-card::before,
+.quote-card::after,
+.brag-quote::before,
+.brag-quote::after {
+    content: none;
+}
+
+.quote-card blockquote,
+.brag-quote-text {
+    padding: 0 0 0 16px;
+    border-left: 3px solid var(--accent);
+}
+
+.quote-card blockquote::before,
+.brag-quote-text::before {
+    content: "“";
+    position: static;
+    font: inherit;
+    opacity: 1;
+    color: inherit;
+}
+
+.quote-card blockquote::after,
+.brag-quote-text::after {
+    content: "”";
+    position: static;
+    font: inherit;
+    opacity: 1;
+    color: inherit;
+}
