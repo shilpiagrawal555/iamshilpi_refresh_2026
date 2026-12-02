@@ -3784,8 +3784,10 @@ a.recognition-card:focus-visible .recognition-title,
 
 /* enlarged photo */
 .photo-zoom {
-    max-width: min(92vw, 900px);
-    max-height: 90vh;
+    margin: auto;            /* centre on screen (the global reset zeroes dialog margins) */
+    max-width: min(92vw, 1000px);
+    max-height: 88vh;
+    overflow: hidden;
     padding: 0;
     border: 0;
     border-radius: var(--tile-radius);
@@ -3795,13 +3797,15 @@ a.recognition-card:focus-visible .recognition-title,
 }
 
 .photo-zoom::backdrop {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.75);
 }
 
 .photo-zoom img {
     display: block;
-    max-width: 100%;
-    max-height: 90vh;
+    max-width: min(92vw, 1000px);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
 }
 
 .photo-zoom-close {
