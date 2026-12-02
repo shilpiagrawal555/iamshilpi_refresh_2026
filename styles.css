@@ -3445,11 +3445,12 @@ a.recognition-card:focus-visible .recognition-title,
 /* phones: one column; wide tiles stack their photos top to bottom */
 @media (max-width: 768px) {
     .paintings {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .painting {
         padding: 16px;
+        min-width: 0;
     }
 
     .painting-frame {
@@ -3457,19 +3458,27 @@ a.recognition-card:focus-visible .recognition-title,
         padding: 0;
     }
 
+    /* progress photos: a swipeable strip (like home Recognition) -
+       the next photo peeks in from the right */
     .painting-row {
-        flex-direction: column;
-        overflow-x: visible;
+        gap: 10px;
         padding-bottom: 0;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .painting-row::-webkit-scrollbar {
+        display: none;
     }
 
     .painting-shot img {
-        width: 100%;
-        height: auto;
+        height: 300px;
+        max-width: 78vw;
+        object-fit: contain;
     }
 
     .painting-shot-label {
-        max-width: none;
+        max-width: 78vw;
     }
 }
 
