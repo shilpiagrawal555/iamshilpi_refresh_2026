@@ -4570,23 +4570,30 @@ a.recognition-card:focus-visible .recognition-title,
 }
 
 /* ==== Recognition photo strip (home card + I brag) ====
-   Pictures share one height and are never cropped. When they don't all fit,
-   the strip scrolls sideways and snaps; on phones the next picture peeks in. */
+   Two small pictures at one height, never cropped. Desktop: on the home card
+   they sit left of the text; on I brag they're a short row above it.
+   Phones: a swipeable strip (the second picture peeks in from the right). */
 .recognition-card--image {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+}
+
+.recognition-card--image .recognition-text {
+    flex: 1;
+    min-width: 0;
 }
 
 .recognition-strip {
+    flex: none;
     display: flex;
-    gap: 12px;
+    gap: 10px;
+    max-width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
 }
 
 .recognition-strip::-webkit-scrollbar {
@@ -4596,7 +4603,7 @@ a.recognition-card:focus-visible .recognition-title,
 .recognition-strip img {
     flex: none;
     display: block;
-    height: 300px;
+    height: 200px;
     width: auto;
     border-radius: 6px;
     scroll-snap-align: start;
@@ -4605,30 +4612,25 @@ a.recognition-card:focus-visible .recognition-title,
 }
 
 .recognition-strip--large img {
-    height: 360px;
+    height: 220px;
 }
 
 .brag-award .recognition-strip {
     margin-bottom: 20px;
 }
 
-/* wider screens: share the width, same height, no scrolling */
-@media (min-width: 769px) {
-    .recognition-strip {
-        overflow: visible;
-    }
-
-    .recognition-strip img,
-    .recognition-strip--large img {
-        flex: var(--ar) 1 0;
-        width: 0;
-        height: auto;
+/* medium screens: pictures above the text so the text isn't squeezed */
+@media (max-width: 1024px) {
+    .recognition-card--image {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
     }
 }
 
 @media (max-width: 768px) {
     .recognition-strip img,
     .recognition-strip--large img {
-        height: 240px;
+        height: 200px;
     }
 }
