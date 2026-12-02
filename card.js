@@ -216,57 +216,42 @@ function visibleCount(category) {
 }
 
 
-// I paint page: no cards, nothing to click except the progress thumbnails.
-// Each painting whole (never cropped) in a white frame, caption underneath;
-// an optional "From sketch to finish" row; an optional smaller extra photo.
-// 2 columns on desktop, 1 on phones (styles.css).
+// I paint page: no cards, nothing clickable.
+//  - a plain painting: one tile; every tile has the same picture area, with the
+//    painting fitted whole inside it (white space around), caption underneath
+//  - a painting with progress photos or an extra photo: one wide tile across
+//    both columns, full images side by side (finished first, then the steps /
+//    extra photo); scrolls sideways if they don't fit, stacks on phones
 function paintingsHTML() {
     const src = name => paintingsFolder + name;
-    const thumb = name => paintingsFolder + name.replace(/\.jpg$/, '-thumb.jpg');
-    const caption = text => (text || '').trim();
-    const figure = (name, text, cls) => `
-        <figure class="${cls}">
-            <img src="${src(name)}" alt="${escapeAttr(caption(text) || 'A painting by Shilpi')}" loading="lazy">
-            ${caption(text) ? `<figcaption>${caption(text)}</figcaption>` : ''}
-        </figure>`;
-    const progressHTML = p => {
-        if (!p.progress || !p.progress.length) return '';
-        const steps = [...p.progress, p.image];
+    const clean = text => (text || '').trim();
+    const img = (name, alt) => `<img src="${src(name)}" alt="${escapeAttr(alt || 'A painting by Shilpi')}" loading="lazy">`;
+
+    return `<div class="paintings">${paintings.map(p => {
+        const caption = clean(p.caption);
+        const steps = p.progress || [];
+        if (!steps.length && !p.extra) {
+            return `
+            <figure class="painting">
+                <div class="painting-frame">${img(p.image, caption)}</div>
+                ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+            </figure>`;
+        }
+        const shots = [
+            { name: p.image, label: steps.length ? 'Finished' : '', alt: caption },
+            ...steps.map((name, i) => ({ name, label: steps.length > 1 ? `Step ${i + 1}` : 'In progress', alt: `${caption} (in progress)` })),
+            ...(p.extra ? [{ name: p.extra.image, label: clean(p.extra.caption), alt: clean(p.extra.caption) }] : [])
+        ];
         return `
-            <div class="painting-progress">
-                <span class="painting-progress-label">From sketch to finish</span>
-                <div class="painting-progress-row">${steps.map((name, i) => `
-                    <button type="button" class="painting-progress-thumb" data-full="${src(name)}"
-                        aria-label="${i === steps.length - 1 ? 'Finished painting' : `Step ${i + 1}`}: enlarge">
-                        <img src="${thumb(name)}" alt="" loading="lazy">
-                    </button>`).join('')}
+            <figure class="painting painting--wide">
+                <div class="painting-row" tabindex="0" aria-label="Photos of this painting">${shots.map(s => `
+                    <div class="painting-shot">
+                        ${img(s.name, s.alt)}
+                        ${s.label ? `<span class="painting-shot-label">${s.label}</span>` : ''}
+                    </div>`).join('')}
                 </div>
-            </div>`;
-    };
-    return `<div class="paintings">${paintings.map(p => `
-        <div class="painting">
-            ${figure(p.image, p.caption, 'painting-main')}
-            ${progressHTML(p)}
-            ${p.extra ? figure(p.extra.image, p.extra.caption, 'painting-extra') : ''}
-        </div>`).join('')}
+                ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+            </figure>`;
+    }).join('')}
     </div>`;
 }
-
-// Enlarge a progress thumbnail (the only clickable thing on the I paint page)
-document.addEventListener('click', e => {
-    const btn = e.target.closest('.painting-progress-thumb');
-    if (!btn) return;
-    let dlg = document.getElementById('paintingZoom');
-    if (!dlg) {
-        dlg = document.createElement('dialog');
-        dlg.id = 'paintingZoom';
-        dlg.className = 'painting-zoom';
-        dlg.innerHTML = '<img alt=""><button type="button" class="painting-zoom-close" aria-label="Close">×</button>';
-        dlg.addEventListener('click', () => dlg.close()); // click anywhere (or Esc) closes
-        document.body.appendChild(dlg);
-    }
-    const img = dlg.querySelector('img');
-    img.src = btn.dataset.full;
-    img.alt = btn.getAttribute('aria-label').replace(/: enlarge$/, '');
-    dlg.showModal();
-});

@@ -3347,144 +3347,122 @@ a.recognition-card:focus-visible .recognition-title,
 
 
 /* ==== I paint: paintings shown large, captions underneath (no cards) ====
-   Same white frame / radius / shadow as the photo frame. Paintings are never
-   cropped. 2 columns on desktop, 1 on phones. */
+   Same white tile as everywhere else. Paintings are never cropped: each sits
+   whole inside an equal-sized picture area, so tiles in a row line up.
+   Paintings with progress / extra photos get one wide tile across both
+   columns. 2 columns on desktop, 1 on phones. */
 .paintings {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px var(--tile-gap);
-    align-items: start;
+    grid-auto-flow: row dense;      /* a wide tile never leaves a hole: the next painting fills it */
+    gap: var(--tile-gap);
 }
 
 .painting {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: var(--tile-padding);
+    margin: 0;
+    padding: 24px;
     background-color: var(--tile-bg);
     border-radius: var(--tile-radius);
     box-shadow: var(--tile-shadow);
 }
 
-.painting figure {
-    margin: 0;
+/* equal picture area; the painting fits inside it whole */
+.painting-frame {
+    aspect-ratio: 4 / 5;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.painting img {
+.painting-frame img {
     display: block;
-    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
     height: auto;
-    border-radius: 6px;
+    border-radius: 4px;
 }
 
 .painting figcaption {
-    margin-top: 10px;
+    margin-top: 16px;
     font-size: 14px;
     line-height: 1.5;
     color: #555;
 }
 
-/* the extra photo: smaller, right under the painting */
-.painting-extra {
-    width: 55%;
+/* wide tile: full images side by side, sideways scroll when they don't fit */
+.painting--wide {
+    grid-column: 1 / -1;
 }
 
-.painting-extra figcaption {
-    font-size: 13px;
-    color: #777;
-}
-
-.painting-progress-label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #777;
-}
-
-.painting-progress-row {
+.painting-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;            /* room for the scrollbar */
 }
 
-.painting-progress-thumb {
-    padding: 0;
-    border: 1px solid #e6e6e6;
-    border-radius: 6px;
-    background: #fafafa;
-    overflow: hidden;
-    cursor: zoom-in;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.painting-progress-thumb img {
-    width: auto;
-    height: 64px;
-    border-radius: 0;
-}
-
-.painting-progress-thumb:hover {
-    box-shadow: var(--tile-shadow-hover);
-    transform: translateY(-1px);
-}
-
-.painting-progress-thumb:focus-visible {
+.painting-row:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline-offset: 4px;
+    border-radius: 4px;
 }
 
-/* enlarged progress photo */
-.painting-zoom {
-    max-width: min(92vw, 900px);
-    max-height: 90vh;
-    padding: 0;
-    border: 0;
-    border-radius: var(--tile-radius);
-    background: #fff;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-    cursor: zoom-out;
+.painting-shot {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scroll-snap-align: start;
 }
 
-.painting-zoom::backdrop {
-    background: rgba(0, 0, 0, 0.6);
-}
-
-.painting-zoom img {
+.painting-shot img {
     display: block;
-    max-width: 100%;
-    max-height: 90vh;
+    height: 380px;
     width: auto;
-    height: auto;
+    max-width: none;
+    border-radius: 4px;
 }
 
-.painting-zoom-close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 32px;
-    height: 32px;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    font-size: 20px;
-    line-height: 1;
-    color: #333;
-    cursor: pointer;
+.painting-shot-label {
+    max-width: 280px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #777;
 }
 
+/* phones: one column; wide tiles stack their photos top to bottom */
 @media (max-width: 768px) {
     .paintings {
         grid-template-columns: 1fr;
-        gap: var(--tile-gap);
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .painting-progress-thumb,
-    .painting-progress-thumb:hover {
-        transition: none;
-        transform: none;
+    .painting {
+        padding: 16px;
+    }
+
+    .painting-frame {
+        aspect-ratio: auto;
+        padding: 0;
+    }
+
+    .painting-row {
+        flex-direction: column;
+        overflow-x: visible;
+        padding-bottom: 0;
+    }
+
+    .painting-shot img {
+        width: 100%;
+        height: auto;
+    }
+
+    .painting-shot-label {
+        max-width: none;
     }
 }
