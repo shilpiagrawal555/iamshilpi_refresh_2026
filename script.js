@@ -1009,7 +1009,7 @@ new MutationObserver(() => contentArea.querySelectorAll('.proud-cards--carousel'
 // Sideways rows (photo strips, carousels) always start at their first picture.
 // While pictures load, a snapping row can re-snap to the 2nd one - so hold it
 // at the start until the visitor scrolls it themselves.
-const SIDE_ROWS = '.recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
+const SIDE_ROWS = '.feature-track, .recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
 function holdRowsAtStart(root = document) {
     root.querySelectorAll(SIDE_ROWS).forEach(row => {
         if (row.dataset.held) return;
@@ -1104,6 +1104,48 @@ function renderHomeWork() {
     list.innerHTML = featuredIn('build').slice(0, 3).map(({ item, index }) =>
         cardHTML(item, { category: 'build', index, variant: 'tile', showBadge: false, compact: true })).join('');
     hydrateThumbnails(list);
+    renderFeatureCarousel();
+}
+
+// Desktop home, left column: one card with the featured projects, hero
+// picture on top, ‹ › and dots to flip through them
+function renderFeatureCarousel() {
+    const box = document.getElementById('homeFeatureCarousel');
+    if (!box) return;
+    const items = featuredIn('build').slice(0, 5);
+    if (!items.length) return;
+    box.innerHTML = `
+        <div class="feature-track" tabindex="0" aria-label="Featured work: scroll sideways">${items.map(({ item, index }) => `
+            <a class="feature-slide" href="${itemHref(item, index, 'build')}">
+                <span class="feature-pic"><img src="${thumbnailOf(item)}" alt="" loading="lazy"></span>
+                <span class="feature-text">
+                    <span class="feature-title">${item.title}</span>
+                    <span class="feature-meta">${[item.company, item.years].filter(Boolean).join(' · ')}</span>
+                    ${item.outcome ? `<span class="feature-line">${item.outcome}</span>` : ''}
+                </span>
+            </a>`).join('')}
+        </div>
+        <button type="button" class="feature-btn feature-prev" aria-label="Previous project">‹</button>
+        <button type="button" class="feature-btn feature-next" aria-label="Next project">›</button>
+        <div class="feature-dots">${items.map((_, i) => `<button type="button" class="feature-dot" data-i="${i}" aria-label="Project ${i + 1}"></button>`).join('')}</div>`;
+    box.hidden = false;
+    const track = box.querySelector('.feature-track');
+    const update = () => {
+        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        box.querySelectorAll('.feature-dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
+        box.querySelector('.feature-prev').disabled = i <= 0;
+        box.querySelector('.feature-next').disabled = i >= items.length - 1;
+    };
+    const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    box.addEventListener('click', e => {
+        const cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (e.target.closest('.feature-prev')) go(cur - 1);
+        else if (e.target.closest('.feature-next')) go(cur + 1);
+        else if (e.target.closest('.feature-dot')) go(+e.target.closest('.feature-dot').dataset.i);
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
 }
 
 // "Currently: …" under the intro, only when it's set in data.js

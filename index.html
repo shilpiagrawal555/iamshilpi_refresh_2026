@@ -22,7 +22,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@shilpiagrawal55">
     <!-- Heading font (design preview) -->
-    <link rel="stylesheet" href="styles.css?v=20261203b">
+    <link rel="stylesheet" href="styles.css?v=20261203d">
 </head>
 <body>
     <div class="container">
@@ -74,9 +74,11 @@
                     <!-- Same tile as the right column; opens the I build stuff page -->
                     <button class="sidebar-btn home-tile home-build-tile" data-category="build">I build stuff</button>
                     <!-- Phones only: a title over the projects, which sit below all the tiles -->
-                    <h2 class="home-block-heading home-work-heading">Featured work</h2>
+                    <h2 class="home-block-heading home-work-heading" id="homeWorkHeading">Featured work</h2>
                     <!-- Featured projects (script.js) -->
                     <div class="home-work-list" id="homeWorkList"></div>
+                    <!-- Desktop: the featured projects as one card you flip through (script.js) -->
+                    <div class="feature-carousel" id="homeFeatureCarousel" hidden></div>
                 </section>
                 <button class="sidebar-btn" data-category="build">I build stuff</button>
                 <button class="sidebar-btn sidebar-btn-right" data-category="brag">I brag</button>
@@ -98,6 +100,8 @@
             <!-- Right column (home only): every other section as a light tile -->
             <aside class="sidebar sidebar-right" id="rightSidebar" aria-label="Sections">
                 <div class="home-tiles">
+                    <!-- Desktop only: "I build stuff" moves to this side (phones keep it on the left) -->
+                    <button class="sidebar-btn home-tile home-tile--desk" data-category="build">I build stuff</button>
                     <button class="sidebar-btn home-tile" data-category="brag">I brag</button>
                     <button class="sidebar-btn home-tile" data-category="write">I write</button>
                     <button class="sidebar-btn home-tile" data-category="paint">I paint</button>
@@ -144,9 +148,9 @@
         </footer>
     </div>
 
-    <script src="data.js?v=20261203b"></script>
-    <script src="card.js?v=20261203b"></script>
-    <script src="script.js?v=20261203b"></script>
+    <script src="data.js?v=20261203d"></script>
+    <script src="card.js?v=20261203d"></script>
+    <script src="script.js?v=20261203d"></script>
 </body>
 </html>
 
