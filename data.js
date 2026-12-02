@@ -362,7 +362,8 @@ const standup = {
         { image: "standup-01.jpg", caption: "", focus: "20% 50%" },   // focus: which part stays in view when cropped
         { image: "standup-02.jpg", caption: "" },
         { image: "standup-03.jpg", caption: "" },
-        { image: "standup-04.jpg", caption: "" }
+        { image: "standup-04.jpg", caption: "" },
+        { image: "standup-05.jpg", caption: "", focus: "50% 65%" }
     ],
     sections: [
         { heading: "How it started", text: "I started watching stand-up comedy and open mics while working in Gurgaon in 2017: George Carlin specials on YouTube (I still remember his lines) and early Indian comedians like Nitin Gupta aka Rivaldo. Comedy fascinates me because at its core it is about relatability, curiosity, surprise and human behaviour." },
