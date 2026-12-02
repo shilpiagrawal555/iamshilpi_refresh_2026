@@ -2195,8 +2195,7 @@ img {
 
 /* Home: as many columns as quotes (1 is centred, never an empty column) */
 .home-below .quote-grid--1 {
-    grid-template-columns: minmax(0, 640px);
-    justify-content: center;
+    grid-template-columns: 1fr;          /* a single testimonial spans the row */
 }
 
 .home-below .quote-grid--2 {
@@ -4121,4 +4120,51 @@ a.recognition-card:focus-visible .recognition-title,
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 4px;
+}
+
+
+/* ==== Testimonials (home + I brag): full quote in italics, in quotes, with a
+   soft oversized quote mark; no highlighted excerpt ==== */
+.quote-card,
+.brag-quote {
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-card::before,
+.brag-quote::before {
+    content: "“";
+    position: absolute;
+    top: -6px;
+    left: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 88px;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.quote-card blockquote,
+.brag-quote-text {
+    position: relative;
+    margin: 0;
+    padding-top: 18px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    font-style: italic;
+    color: #3a3a3a;
+}
+
+.brag-quote-text::before { content: "“"; }
+.brag-quote-text::after { content: "”"; }
+
+.quote-card figcaption {
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.quote-context {
+    font-size: 13px;
+    color: #999;
 }

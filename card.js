@@ -120,6 +120,7 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
                 <figcaption>
                     <span class="quote-name">${name}</span>
                     ${item.role ? `<span class="quote-role">${item.role}</span>` : ''}
+                    ${item.context ? `<span class="quote-context">${item.context}</span>` : ''}
                 </figcaption>
             </figure>
         `;
@@ -422,10 +423,7 @@ function bragHTML() {
         </section>` : '';
     const quotes = (b.quotes || []).map(q => `
         <figure class="brag-quote">
-            <blockquote>
-                <p class="brag-quote-highlight">“${q.highlight}”</p>
-                ${q.full ? `<p class="brag-quote-full">${q.full}</p>` : ''}
-            </blockquote>
+            <blockquote class="brag-quote-text">${q.full || q.highlight || ''}</blockquote>
             <figcaption>
                 <span class="brag-quote-name">${q.name}</span>
                 ${q.role ? `<span class="brag-quote-role">${q.role}</span>` : ''}

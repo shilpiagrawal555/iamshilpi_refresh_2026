@@ -278,13 +278,14 @@ const contentData = {
         {
             type: "testimonial",
             featured: true,
-            quote: "Her capabilities as a person owning and driving a project early in the career stood out to me.",
+            quote: "I worked with Shilpi on a couple of projects during my time at VMock. Her optimistic attitude often contributed to positive energy within the team, particularly while tackling tough problems. She seldom runs out of ideas on how to go about getting to better than the current solutions. Despite not having a CS background, it was amazingly easy to discuss and brainstorm the technical aspects of the projects with her. Her capabilities as a person owning and driving a project early in the career stood out to me. She'd be a great asset to any product team.",
             name: "Kunal Jain",
-            role: "Deep Learning Engineer at NVIDIA"
+            role: "Deep Learning Engineer at NVIDIA",
+            context: "Worked with me on the same team at VMock, 2020"
         },
         {
             type: "testimonial",
-            featured: true,
+            featured: false,
             quote: "Incredibly data-driven, with sharp product instincts.",
             name: "Nikhil Dixit",
             role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence"
