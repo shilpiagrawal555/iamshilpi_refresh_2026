@@ -430,6 +430,35 @@ function photoStripHTML(srcs, cls) {
     }).join('')}</span>`;
 }
 
+// "More things I'm proud of": one tile per item (see proudTiles in data.js).
+// A tile with href opens that page on the site; its buttons open in a new tab.
+function proudTileHTML(t, isPart = false) {
+    const tag = isPart ? 'h4' : 'h3';
+    const media = [
+        t.image ? `<img class="proud-image" src="${t.image}" alt="" loading="lazy">` : '',
+        t.youtube ? `<div class="proud-video"><iframe src="https://www.youtube-nocookie.com/embed/${t.youtube}" title="${escapeAttr(t.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : '',
+        t.embed ? `<div class="proud-embed${t.embedTall ? ' proud-embed--tall' : ''}"><iframe src="${t.embed}" title="${escapeAttr(t.title)}" loading="lazy" allowfullscreen></iframe></div>` : ''
+    ].join('');
+    const links = (t.links || []).map(l =>
+        `<a class="recognition-ext" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('');
+    const parts = (t.parts || []).length
+        ? `<div class="proud-parts proud-parts--${t.parts.length}">${t.parts.map(p => proudTileHTML(p, true)).join('')}</div>` : '';
+    const body = `
+        ${media && !parts ? media : ''}
+        <div class="proud-text">
+            ${t.kicker ? `<span class="proud-kicker">${t.kicker}</span>` : ''}
+            <${tag} class="proud-title">${t.title}${t.href ? ' <span class="proud-arrow" aria-hidden="true">→</span>' : ''}</${tag}>
+            ${t.text ? `<p class="proud-desc">${t.text}</p>` : ''}
+            ${t.quote ? `<blockquote class="proud-quote">“${t.quote}”${t.quoteBy ? `<cite>${t.quoteBy}</cite>` : ''}</blockquote>` : ''}
+            ${links ? `<div class="proud-links">${links}</div>` : ''}
+        </div>
+        ${parts}`;
+    const cls = `${isPart ? 'proud-part' : 'proud-tile'}${t.href ? ' proud-link' : ''}${t.image && !parts ? ' has-image' : ''}`;
+    return t.href
+        ? `<div class="${cls}" data-href="${t.href}" role="link" tabindex="0" aria-label="${escapeAttr(t.title)}">${body}</div>`
+        : `<div class="${cls}">${body}</div>`;
+}
+
 // I brag page: recognition card, recommendations (2 side by side, stacked on
 // phones), then "More things I'm proud of".
 function bragHTML() {
@@ -458,7 +487,7 @@ function bragHTML() {
                 ${q.link || b.quotesLink ? `<a class="recognition-ext" href="${escapeAttr(q.link || b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
             </figcaption>
         </figure>`).join('');
-    const proud = (b.proud || []).filter(t => t && t.trim());
+    const proud = b.proudTiles || [];
     return `
         <div class="standup">
             ${recHTML}
@@ -468,9 +497,9 @@ function bragHTML() {
                 <div class="brag-quotes">${quotes}</div>
             </section>` : ''}
             ${proud.length ? `
-            <section class="rw-section">
-                <h2 class="rw-heading">More things I'm proud of</h2>
-                <ul class="brag-list">${proud.map(t => `<li>${t}</li>`).join('')}</ul>
+            <section class="proud-block">
+                <h2 class="brag-block-heading">More things I'm proud of</h2>
+                <div class="proud-tiles">${proud.map(t => proudTileHTML(t)).join('')}</div>
             </section>` : ''}
         </div>`;
 }

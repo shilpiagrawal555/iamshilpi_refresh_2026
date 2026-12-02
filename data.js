@@ -441,14 +441,86 @@ const bragPage = {
         }
     ],
     quotesLink: "https://www.linkedin.com/in/shilpi-agrawal/details/recommendations/",
-    // exactly as in the resume (Additional information), minus the Inc42 line (shown in the card above) and the Tools / Interests lines
-    proud: [
-        "Co-authored a <a href=\"https://www.slideshare.net/slideshow/online-housewives-reselling-of-clothing-lifestyle-in-india/76548717\" target=\"_blank\" rel=\"noopener\">Zinnov study on online resellers</a> with Meesho (then pre-Series A, now public); in <a href=\"https://timesofindia.indiatimes.com/business/startups/trend-tracking/indian-homemakers-generate-8-9-billion-in-sales-through-whatsapp-facebook-report/articleshow/58937782.cms\" target=\"_blank\" rel=\"noopener\">Times of India</a> (2017)",
-        "Guest webinar speaker at <a href=\"https://www.youtube.com/watch?v=FmRivfGmAuU\" target=\"_blank\" rel=\"noopener\">Product School</a> (2022)",
-        "Spoke at an <a href=\"https://www.linkedin.com/pulse/data-versus-gut-shilpi-agrawal-eccpc/\" target=\"_blank\" rel=\"noopener\">eChai event</a> (2026), to women founders at gradCapital (2021) and to <a href=\"https://luma.com/04at5jb5\" target=\"_blank\" rel=\"noopener\">women in product marketing</a> (2026)",
-        "Mentor aspiring PMs (<a href=\"https://topmate.io/shilpi\" target=\"_blank\" rel=\"noopener\">Topmate</a>, 4.8/5); a mentee won a <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:6864790000219803648/\" target=\"_blank\" rel=\"noopener\">product teardown</a> and another negotiated 26% increase in pay",
-        "Started Interdesi, a Slack community at Intercom for Indians relocating to Dublin",
-        "Volunteer: teach English online to government school students (eVidyaloka); Nirmaan NGO in college; Be My Eyes"
+    // "More things I'm proud of" (from the resume's Additional information),
+    // one tile each. A tile can have:
+    //   href   - the whole tile opens this page on the site (e.g. "#build/zinnov")
+    //   image  - a picture; youtube - a video id to embed; embed - an iframe URL
+    //   quote  - a short quote shown in italics, with quoteBy
+    //   links  - small outlined buttons that open in a new tab
+    //   parts  - smaller cards inside one tile (same fields)
+    proudTiles: [
+        {
+            kicker: "Research · 2017",
+            title: "Sized a market nobody believed in",
+            text: "Co-authored a Zinnov study on online resellers with Meesho (then pre-Series A, now public). The numbers were so big people were sceptical, and the Times of India covered it.",
+            image: "content/build/media/zinnov-summary.jpg",
+            href: "#build/zinnov",
+            links: [{ label: "Times of India", url: "https://timesofindia.indiatimes.com/business/startups/trend-tracking/indian-homemakers-generate-8-9-billion-in-sales-through-whatsapp-facebook-report/articleshow/58937782.cms" }]
+        },
+        {
+            kicker: "Webinar · 2022",
+            title: "Guest speaker at Product School",
+            youtube: "FmRivfGmAuU"
+        },
+        {
+            kicker: "Talks",
+            title: "Speaking",
+            parts: [
+                {
+                    kicker: "eChai Ventures · 2026",
+                    title: "Data \"versus\" Gut",
+                    text: "It's not data versus gut, it's data and gut. My notes from the talk.",
+                    image: "content/write/media/data-vs-gut-cover.jpg",
+                    href: "#write/data-versus-gut"
+                },
+                {
+                    kicker: "gradCapital · 2021",
+                    title: "To women founders",
+                    embed: "https://drive.google.com/file/d/1U_M2Xo1xymng9OHHFZP9FD-rQe2RR_JZ/preview",
+                    links: [{ label: "Open the deck", url: "https://docs.google.com/presentation/d/1U_M2Xo1xymng9OHHFZP9FD-rQe2RR_JZ/edit?usp=sharing" }]
+                },
+                {
+                    kicker: "Women in Product Marketing × Clueso · 2026",
+                    title: "Make Product Make Sense",
+                    image: "content/brag/media/wipm-luma.jpg",
+                    links: [{ label: "See the event", url: "https://luma.com/04at5jb5" }]
+                }
+            ]
+        },
+        {
+            kicker: "Mentoring",
+            title: "Mentoring aspiring PMs",
+            text: "1:1 calls on Topmate, rated 4.8/5.",
+            parts: [
+                {
+                    title: "Book a call",
+                    image: "content/brag/media/topmate-card.png",
+                    links: [{ label: "topmate.io/shilpi", url: "https://topmate.io/shilpi" }]
+                },
+                {
+                    title: "A mentee won a product teardown",
+                    embed: "https://www.linkedin.com/embed/feed/update/urn:li:activity:6864790000219803648",
+                    embedTall: true,
+                    links: [{ label: "See the post", url: "https://www.linkedin.com/feed/update/urn:li:activity:6864790000219803648/" }]
+                },
+                {
+                    title: "Another negotiated 26% more",
+                    quote: "I really wish I had turned to this earlier in my negotiation process. Shilpi was incredibly supportive during discussions with HR, who can sometimes seem daunting. Her frameworks and guidance made navigating negotiations smoother, and thanks to her advice, I managed to secure a 26% increase on my initial offer. Highly recommend it without a doubt!",
+                    quoteBy: "A mentee on Topmate, Feb 2024",
+                    links: [{ label: "Read on Topmate", url: "https://topmate.io/shilpi" }]
+                }
+            ]
+        },
+        {
+            kicker: "Community",
+            title: "Started Interdesi",
+            text: "A Slack community at Intercom for Indians relocating to Dublin."
+        },
+        {
+            kicker: "Volunteering",
+            title: "Teaching and helping",
+            text: "I teach English online to government school students with eVidyaloka, volunteered with Nirmaan NGO in college, and help blind and low-vision people on Be My Eyes."
+        }
     ]
 };
 

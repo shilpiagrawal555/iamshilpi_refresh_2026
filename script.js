@@ -927,6 +927,20 @@ document.addEventListener('click', e => {
 const copyrightYear = document.getElementById('copyrightYear');
 if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
+// Clickable tiles on section pages (e.g. I brag's "More things I'm proud of"):
+// the tile opens its page on the site; links inside it still work on their own.
+contentArea.addEventListener('click', e => {
+    const tile = e.target.closest('.proud-link[data-href]');
+    if (!tile || e.target.closest('a, iframe')) return;
+    goTo(tile.dataset.href.slice(1));
+});
+contentArea.addEventListener('keydown', e => {
+    const tile = e.target.closest('.proud-link[data-href]');
+    if (!tile || e.target !== tile || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    goTo(tile.dataset.href.slice(1));
+});
+
 // Sticky bars sit right under the fixed header, whose height differs by
 // screen size - keep --header-h in step with it.
 function syncHeaderHeight() {
