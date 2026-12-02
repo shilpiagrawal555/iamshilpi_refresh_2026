@@ -147,6 +147,16 @@ const contentData = {
         },
         {
             featured: true,
+            title: "Receipts without the paper",
+            company: "the startup",
+            years: "2023",
+            outcome: "Wrote the MVP requirements and wireframes for a Dubai fintech's e-receipt app and merchant portal.",
+            slug: "the startup",
+            file: "content/build/the startup.html",
+            thumbnail: "content/build/media/the startup-home.jpg"
+        },
+        {
+            featured: true,
             title: "ArguMend",
             company: "Side project",
             years: "2026",

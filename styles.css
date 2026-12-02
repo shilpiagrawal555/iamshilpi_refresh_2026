@@ -4289,3 +4289,13 @@ a.recognition-card:focus-visible .recognition-title,
         grid-template-columns: 1fr;
     }
 }
+
+/* a tall hero (e.g. a phone wireframe): capped height, shown whole */
+.item-hero--tall img {
+    max-height: 520px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+    object-fit: contain;
+}
