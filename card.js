@@ -148,11 +148,12 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
                 <span class="recognition-title">${item.title || ''}</span>
                 ${item.note ? `<span class="recognition-note">“${item.note}”</span>` : ''}
                 ${year || external ? `<span class="recognition-year">${year}${external ? `${year ? ' ' : ''}↗` : ''}</span>` : ''}`;
-        // with an image: picture beside the text (stacked on phones)
-        const body = item.image
-            ? `<img class="recognition-image" src="${item.image}" alt="" loading="lazy"><span class="recognition-text">${text}</span>`
+        // with pictures: a swipeable strip of them above the text
+        const pics = item.images || (item.image ? [item.image] : []);
+        const body = pics.length
+            ? `${photoStripHTML(pics, 'recognition-strip')}<span class="recognition-text">${text}</span>`
             : text;
-        const cls = `recognition-card${item.image ? ' recognition-card--image' : ''}`;
+        const cls = `recognition-card${pics.length ? ' recognition-card--image' : ''}`;
         // Links only when there's somewhere to go: a url, or a page on this site
         return external || item.file || item.content
             ? `<a class="${cls}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>${body}</a>`
@@ -406,6 +407,22 @@ document.addEventListener('play', e => {
 }, true);
 
 
+// A row of pictures at one shared height, each whole (never cropped).
+// If they don't all fit, the row scrolls sideways and snaps picture by picture
+// (on phones the next one peeks in from the right, so it reads as swipeable).
+// On wider screens they share the full width instead (no scrolling): each
+// grows in proportion to its width/height ratio (ar), so heights match.
+const RECOGNITION_PICS = {
+    'inc42-shilpi.jpg': { ar: 0.995, alt: "Inc42's 50 Coolest Women in India's Product Ecosystem card: Shilpi Agrawal, Product manager, ShareChat" },
+    'inc42-coolest-women.jpg': { ar: 1.912, alt: "Inc42's The Coolest Women in India's Product Ecosystem: a grid of the women named" }
+};
+function photoStripHTML(srcs, cls) {
+    return `<span class="${cls}">${srcs.map(src => {
+        const pic = RECOGNITION_PICS[src.split('/').pop()] || { ar: 1.5, alt: '' };
+        return `<img src="${src}" alt="${pic.alt}" style="--ar: ${pic.ar}" loading="lazy" draggable="false">`;
+    }).join('')}</span>`;
+}
+
 // I brag page: recognition card, recommendations (2 side by side, stacked on
 // phones), then "More things I'm proud of".
 function bragHTML() {
@@ -413,7 +430,7 @@ function bragHTML() {
     const r = b.recognition;
     const recHTML = r ? `
         <section class="rw-section brag-award">
-            ${r.image ? `<img class="brag-award-image" src="${r.image}" alt="Inc42's The Coolest Women in India's Product Ecosystem: a grid of the women named" loading="lazy">` : ''}
+            ${r.images ? photoStripHTML(r.images, 'recognition-strip recognition-strip--large') : ''}
             <div class="brag-award-row">
             <span class="brag-award-icon" aria-hidden="true">🏆</span>
             <div class="brag-award-body">
