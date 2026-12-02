@@ -127,7 +127,7 @@ const contentData = {
     build: [
         {
             featured: true,
-            title: "Receipts without the paper",
+            title: "Paperless Receipts",
             company: "the startup",
             years: "2023",
             outcome: "Wrote the MVP requirements and wireframes for a Dubai fintech's e-receipt app and merchant portal.",
