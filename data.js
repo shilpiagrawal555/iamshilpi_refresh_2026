@@ -210,7 +210,7 @@ const contentData = {
             featured: true,
             title: "Wall of Appreciation",
             company: "Side project",
-            years: "beta",
+            years: "2026",
             outcome: "A home for the gratitude you give and receive, like LinkedIn recommendations but far less formal.",
             slug: "wall-of-appreciation",
             file: "content/build/wall-of-appreciation.html",
