@@ -5071,3 +5071,18 @@ a.recognition-card:focus-visible .recognition-title,
         padding: 16px;
     }
 }
+
+/* every "proud" tile is full width; on desktop a tile with one picture/video
+   puts it on the left and the text on the right */
+.proud-tiles {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 769px) {
+    .proud-tile.has-media {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+    }
+}

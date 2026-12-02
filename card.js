@@ -453,7 +453,7 @@ function proudTileHTML(t, isPart = false) {
             ${links ? `<div class="proud-links">${links}</div>` : ''}
         </div>
         ${parts}`;
-    const cls = `${isPart ? 'proud-part' : 'proud-tile'}${t.href ? ' proud-link' : ''}${t.image && !parts ? ' has-image' : ''}`;
+    const cls = `${isPart ? 'proud-part' : 'proud-tile'}${t.href ? ' proud-link' : ''}${media && !parts ? ' has-media' : ''}`;
     return t.href
         ? `<div class="${cls}" data-href="${t.href}" role="link" tabindex="0" aria-label="${escapeAttr(t.title)}">${body}</div>`
         : `<div class="${cls}">${body}</div>`;
