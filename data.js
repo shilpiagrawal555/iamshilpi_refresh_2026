@@ -46,7 +46,7 @@ const contentData = {
             description: "A few of my tweets over the years, mostly me noticing product and UX things in everyday apps.",
             slug: "tweets",
             file: "content/write/tweets.html",
-            thumbnail: "content/write/media/tweets/thumb.jpg"   // on stage, from the X banner
+            thumbnail: "content/write/media/tweets/avatar.jpg"   // X profile picture
         },
         {
             featured: false,
