@@ -362,7 +362,10 @@ function standupHTML() {
 
 // Click-to-enlarge for photos (button.photo-zoom-btn with data-full)
 document.addEventListener('click', e => {
-    const btn = e.target.closest('.photo-zoom-btn');
+    // article pictures marked class="zoomable" open full size too, as a
+    // detailed view you can scroll around in
+    const zoomImg = e.target.closest('img.zoomable');
+    const btn = e.target.closest('.photo-zoom-btn') || zoomImg;
     if (!btn) return;
     let dlg = document.getElementById('photoZoom');
     if (!dlg) {
@@ -370,13 +373,19 @@ document.addEventListener('click', e => {
         dlg.id = 'photoZoom';
         dlg.className = 'photo-zoom';
         dlg.innerHTML = '<img alt=""><button type="button" class="photo-zoom-close" aria-label="Close">×</button>';
-        dlg.addEventListener('click', () => dlg.close()); // click anywhere (or Esc) closes
+        // click anywhere (or Esc) closes; in the detailed view only the × and
+        // the dark backdrop close it, so people can click/drag around the picture
+        dlg.addEventListener('click', ev => {
+            if (!dlg.classList.contains('photo-zoom--detail') || ev.target === dlg || ev.target.closest('.photo-zoom-close')) dlg.close();
+        });
         document.body.appendChild(dlg);
     }
     const img = dlg.querySelector('img');
-    img.src = btn.dataset.full;
-    img.alt = btn.querySelector('img')?.alt || '';
+    img.src = zoomImg ? zoomImg.currentSrc || zoomImg.src : btn.dataset.full;
+    img.alt = zoomImg ? zoomImg.alt : (btn.querySelector('img')?.alt || '');
+    dlg.classList.toggle('photo-zoom--detail', !!zoomImg);
     dlg.showModal();
+    dlg.scrollTo(0, 0);
 });
 
 

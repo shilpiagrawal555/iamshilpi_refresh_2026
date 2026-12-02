@@ -5403,3 +5403,176 @@ a.recognition-card:focus-visible .recognition-title,
         scroll-margin-top: calc(var(--header-h) + 56px);
     }
 }
+
+/* ==== Article pictures: zoom, stacks, scroll frames, carousels (the startup and onward) ==== */
+.item-full-content img.zoomable {
+    cursor: zoom-in;
+}
+
+/* the line under the title, a little more prominent */
+.item-full-content .item-subtitle--strong {
+    font-size: 17px;
+    font-weight: 500;
+    color: #444;
+}
+
+/* small muted note after a sub-heading, e.g. "(same for Web/Android/iOS)" */
+.item-full-content .h-note {
+    font-weight: 400;
+    font-size: 0.85em;
+    color: #888;
+}
+
+.item-full-content h4 {
+    margin: 32px 0 8px;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* pictures one under the other, each full width */
+.item-full-content .image-group--stack .image-group-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.item-full-content .image-group--stack img,
+.item-full-content .image-group--full img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+/* one tall, detailed screen: big, centred */
+.item-full-content .image-group--tall .image-group-row,
+.item-full-content .image-group--single .image-group-row {
+    display: flex;
+    justify-content: center;
+}
+
+.item-full-content .image-group--tall img {
+    width: min(100%, 560px);
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+.item-full-content .image-group--single img {
+    width: min(100%, 380px);
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+/* a tall phone screen shown big, in a frame you scroll inside */
+.item-full-content .image-scroll-frame {
+    max-height: 620px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 -16px 16px -16px rgba(0, 0, 0, 0.15);
+}
+
+.item-full-content .image-scroll-frame img {
+    display: block;
+    width: min(100%, 620px);
+    height: auto;
+    margin: 0 auto;
+}
+
+/* sideways-scrolling row of screens */
+.item-full-content .image-carousel-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+}
+
+.item-full-content .image-carousel-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 300px;
+    scroll-snap-align: start;
+}
+
+.item-full-content .image-carousel-item--wide {
+    width: min(85%, 640px);
+}
+
+.item-full-content .image-carousel-item img {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+.item-full-content .image-carousel-caption {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+    .item-full-content .image-scroll-frame {
+        max-height: 70vh;
+    }
+
+    .item-full-content .image-carousel-item {
+        width: 78%;
+    }
+
+    .item-full-content .image-carousel-item--wide {
+        width: 90%;
+    }
+
+    .item-full-content .image-carousel-item img {
+        height: 300px;
+    }
+}
+
+/* detailed zoom: the picture at (up to) full size, scroll around inside */
+.photo-zoom.photo-zoom--detail {
+    width: 96vw;
+    max-width: 96vw;
+    height: 92vh;
+    max-height: 92vh;
+    overflow: auto;
+    cursor: default;
+    background: #fff;
+}
+
+.photo-zoom.photo-zoom--detail img {
+    max-width: none;
+    max-height: none;
+    width: max(100%, min(1600px, 100%));
+    min-width: 100%;
+    height: auto;
+}
+
+.photo-zoom.photo-zoom--detail .photo-zoom-close {
+    position: fixed;
+    top: calc(4vh + 8px);
+    right: calc(2vw + 8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+    /* phones: show wide diagrams at a readable size; scroll sideways */
+    .photo-zoom.photo-zoom--detail img {
+        width: auto;
+        min-width: 100%;
+        max-width: 1400px;
+    }
+}

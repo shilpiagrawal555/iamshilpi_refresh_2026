@@ -138,10 +138,10 @@ const contentData = {
     build: [
         {
             featured: true,
-            title: "Paperless Receipts",
-            company: "the startup",
+            title: "Go paperless with your receipts",
+            company: "FinTech Startup",
             years: "2023",
-            outcome: "Wrote the MVP requirements and wireframes for a Dubai fintech's e-receipt app and merchant portal.",
+            outcome: "Designed MVP and wireframes for a Dubai based fintech startup consolidating receipts digitally and merchant portal.",
             slug: "the startup",
             file: "content/build/the startup.html",
             thumbnail: "content/build/media/the startup-home.jpg"
