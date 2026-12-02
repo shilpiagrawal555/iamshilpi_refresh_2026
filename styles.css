@@ -4102,3 +4102,23 @@ a.recognition-card:focus-visible .recognition-title,
 .item-full-content .image-group--wide .image-group-row {
     max-width: 600px;
 }
+
+/* "· see all →" next to a home block heading (same muted caption style as the photo strip) */
+.home-block-more {
+    margin-left: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.home-block-more:hover {
+    text-decoration: underline;
+}
+
+.home-block-more:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
