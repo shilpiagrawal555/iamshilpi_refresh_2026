@@ -5948,3 +5948,58 @@ a.recognition-card:focus-visible .recognition-title,
     color: #888;
     font-variant-numeric: tabular-nums;
 }
+
+/* ==== Phones: photo → Featured work (same carousel card as desktop) → all 8 tiles ==== */
+@media (max-width: 768px) {
+    .main-content:not(.content-view) .home-work-heading,
+    .main-content:not(.content-view) .home-work-list {
+        display: none;
+    }
+
+    .main-content:not(.content-view) .feature-carousel:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        order: 2;
+        position: relative;
+        height: 470px;
+        background-color: var(--tile-bg);
+        border-radius: var(--tile-radius);
+        box-shadow: var(--tile-shadow);
+        overflow: hidden;
+    }
+
+    .feature-head {
+        display: block;
+        flex: none;
+        margin: 0;
+        padding: 14px 16px 10px;
+        font-family: var(--font-heading);
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .feature-carousel .feature-track {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+    }
+
+    .feature-btn {
+        top: 40%;
+    }
+
+    /* all the section tiles come after it: I build stuff (left column) then the rest */
+    .main-content:not(.content-view) .home-build-tile { order: 3; }
+    .main-content:not(.content-view) .sidebar-right   { order: 4; }
+}
+
+@media (max-width: 768px) {
+    .main-content:not(.content-view) .feature-carousel:not([hidden]) {
+        height: 490px;
+    }
+
+    .feature-text {
+        padding-bottom: 38px;
+    }
+}
