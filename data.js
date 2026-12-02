@@ -351,6 +351,29 @@ const paintings = [
 const paintingsFolder = "content/paint/media/";
 
 
+// I do standup comedy page (from "standup.docx"): intro, video with a photo
+// strip under it, the story, then a link to the LinkedIn post. No cards.
+// Leave a video "" to hide it; captions "" are skipped.
+const standup = {
+    intro: "I perform stand-up comedy at local open mics. I also once hosted a stand-up show for a friend's birthday.",
+    youtube: "-L_doBSPF2k",     // video ID from https://youtu.be/-L_doBSPF2k (unlisted)
+    instagram: "",              // TODO (Shilpi): Instagram reel link, optional
+    photos: [
+        { image: "standup-01.jpg", caption: "", focus: "20% 50%" },   // focus: which part stays in view when cropped
+        { image: "standup-02.jpg", caption: "" },
+        { image: "standup-03.jpg", caption: "" },
+        { image: "standup-04.jpg", caption: "" }
+    ],
+    sections: [
+        { heading: "How it started", text: "I started watching stand-up comedy and open mics while working in Gurgaon in 2017: George Carlin specials on YouTube (I still remember his lines) and early Indian comedians like Nitin Gupta aka Rivaldo. Comedy fascinates me because at its core it is about relatability, curiosity, surprise and human behaviour." },
+        { heading: "My first set", text: "I kept postponing it until 2022, when a move to Dublin made it \"now or never\". I signed up for Womann ki Baat by Jaipur Comedy Club in March 2022 and wrote my whole 4 to 5 minute set on the last day, with a lot of help and encouragement from comedian Aditya. The laughs from a crowd of 50+ stayed with me for a long time." },
+        { heading: "Since then", text: "More open mics: one failed miserably, and a few never happened because nobody showed up. Recently Aditya asked me to host his one-hour birthday special. I had never hosted before (I chatted with Claude just to understand what hosting means), and people assumed I was a seasoned host. Best compliment ever." },
+        { heading: "Comedy and product", text: "Both need you to understand your audience deeply, figure out what resonates, take feedback and rejection graciously, and keep talking until you get the buy-in. At the core, you are trying to make someone's day a little better." }
+    ],
+    linkedin: "https://www.linkedin.com/posts/shilpi-agrawal_i-started-watching-stand-up-comedy-had-to-activity-7490409713059360768-qXM2/"
+};
+const standupFolder = "content/comedy/media/";
+
 // I read/watch page (from the "Website Content" Google Doc + exports).
 // Grouped sections, not cards. A section has paragraphs (text), a list of
 // books, and/or IMDb lists (watch). Each book: title, author, stars (1-5, or 0

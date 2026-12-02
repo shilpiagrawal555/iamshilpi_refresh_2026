@@ -195,6 +195,7 @@ function featuredFirst(entries) {
 function sectionCardsHTML(category, items) {
     if (category === 'paint' && typeof paintings !== 'undefined') return paintingsHTML();
     if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatchHTML();
+    if (category === 'comedy' && typeof standup !== 'undefined') return standupHTML();
     const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
     const featuredCount = entries.filter(({ item }) => item.featured).length;
     const showBadge = featuredCount > 0 && featuredCount < entries.length;
@@ -214,6 +215,7 @@ function sectionCardsHTML(category, items) {
 function visibleCount(category) {
     if (category === 'paint' && typeof paintings !== 'undefined') return paintings.length;
     if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatch.sections.length;
+    if (category === 'comedy' && typeof standup !== 'undefined') return 1;
     return (contentData[category] || []).filter(isVisibleItem).length;
 }
 
@@ -297,3 +299,61 @@ function readWatchHTML() {
      .map(([label, url]) => `<a class="rw-button" href="${escapeAttr(url)}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
     return `<div class="readwatch">${sections}${links ? `<div class="rw-links">${links}</div>` : ''}</div>`;
 }
+
+
+// I do standup comedy page: video tile (YouTube, plus Instagram beside it when
+// set) with the stage photos as an even strip underneath, then the story,
+// then "Read the full story on LinkedIn". Photos enlarge on click.
+function standupHTML() {
+    const s = standup;
+    const yt = (s.youtube || '').trim();
+    const ig = (s.instagram || '').trim().replace(/\/?(\?.*)?$/, '');
+    const videos = [
+        yt ? `<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" title="Shilpi doing stand-up comedy" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : '',
+        ig ? `<div class="video-frame video-frame--reel"><iframe src="${escapeAttr(ig)}/embed" title="Stand-up clip on Instagram" loading="lazy" allowfullscreen></iframe></div>` : ''
+    ].filter(Boolean);
+    const photos = (s.photos || []).filter(p => p.image).map(p => {
+        const cap = (p.caption || '').trim();
+        return `
+            <figure class="standup-photo">
+                <button type="button" class="photo-zoom-btn" data-full="${standupFolder}${p.image}" aria-label="Enlarge photo${cap ? `: ${escapeAttr(cap)}` : ''}">
+                    <img src="${standupFolder}${p.image}" alt="${escapeAttr(cap || 'Shilpi on stage')}" loading="lazy"${p.focus ? ` style="object-position: ${escapeAttr(p.focus)}"` : ''}>
+                </button>
+                ${cap ? `<figcaption>${cap}</figcaption>` : ''}
+            </figure>`;
+    }).join('');
+    return `
+        <div class="standup">
+            ${s.intro ? `<p class="section-intro">${s.intro}</p>` : ''}
+            ${videos.length || photos ? `
+            <section class="rw-section standup-media">
+                ${videos.length ? `<div class="standup-videos standup-videos--${videos.length}">${videos.join('')}</div>` : ''}
+                ${photos ? `<div class="standup-photos">${photos}</div>` : ''}
+            </section>` : ''}
+            ${(s.sections || []).map(sec => `
+            <section class="rw-section">
+                <h2 class="rw-heading">${sec.heading}</h2>
+                <p class="rw-text">${sec.text}</p>
+            </section>`).join('')}
+            ${s.linkedin ? `<a class="standup-more" href="${escapeAttr(s.linkedin)}" target="_blank" rel="noopener">Read the full story on LinkedIn ↗</a>` : ''}
+        </div>`;
+}
+
+// Click-to-enlarge for photos (button.photo-zoom-btn with data-full)
+document.addEventListener('click', e => {
+    const btn = e.target.closest('.photo-zoom-btn');
+    if (!btn) return;
+    let dlg = document.getElementById('photoZoom');
+    if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.id = 'photoZoom';
+        dlg.className = 'photo-zoom';
+        dlg.innerHTML = '<img alt=""><button type="button" class="photo-zoom-close" aria-label="Close">×</button>';
+        dlg.addEventListener('click', () => dlg.close()); // click anywhere (or Esc) closes
+        document.body.appendChild(dlg);
+    }
+    const img = dlg.querySelector('img');
+    img.src = btn.dataset.full;
+    img.alt = btn.querySelector('img')?.alt || '';
+    dlg.showModal();
+});
