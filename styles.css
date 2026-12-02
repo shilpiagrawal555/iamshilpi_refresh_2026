@@ -4566,6 +4566,8 @@ a.recognition-card:focus-visible .recognition-title,
     .main-content:not(.content-view) .content-area:not(.has-content) .profile-image {
         width: 100%;
         height: 100%;
+    }
+}
 
 /* ==== Recognition photo strip (home card + I brag) ====
    Pictures share one height and are never cropped. When they don't all fit,
