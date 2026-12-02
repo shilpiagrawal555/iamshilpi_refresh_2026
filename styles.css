@@ -5686,3 +5686,20 @@ a.recognition-card:focus-visible .recognition-title,
 .recognition-strip img {
     aspect-ratio: var(--ar);
 }
+
+/* "Featured work" title over the home projects: phones only (where they sit below the tiles) */
+.home-work-heading {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .main-content:not(.content-view) .home-work-heading {
+        display: block;
+        order: 4;
+        margin: 28px 0 0;
+    }
+
+    .main-content:not(.content-view) .home-work-list {
+        order: 5;
+    }
+}
