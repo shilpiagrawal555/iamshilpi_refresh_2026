@@ -717,6 +717,7 @@ async function showItemContent(item, category) {
                     </div>
                 </div>
                 <div class="item-content-header">
+                    <a class="item-section-label" href="#${category}">${buttonEmoji[category] ? `<span aria-hidden="true">${buttonEmoji[category]}</span> ` : ''}${getCategoryName(category)}</a>
                     <h1 class="item-full-title">${item.title || item.alt || item.name || ''}</h1>
                     <div class="item-meta">
                         ${item.date ? `<span class="item-full-date">${item.date}</span>` : ''}

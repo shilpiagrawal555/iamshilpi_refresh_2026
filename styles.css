@@ -6003,3 +6003,26 @@ a.recognition-card:focus-visible .recognition-title,
         padding-bottom: 38px;
     }
 }
+
+/* Small section label above an article title: "✍️ I write" - opens that section's list */
+.item-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.item-section-label:hover {
+    text-decoration: underline;
+}
+
+.item-section-label:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
