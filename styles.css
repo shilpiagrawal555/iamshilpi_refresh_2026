@@ -3613,3 +3613,59 @@ a.recognition-card:focus-visible .recognition-title,
         justify-content: center;
     }
 }
+
+/* I read/watch: IMDb lists in the Watch section */
+.rw-subheading {
+    margin: 20px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #555;
+}
+
+.watch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+}
+
+.watch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.watch-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.watch-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+}
+
+.watch-meta {
+    font-size: 12px;
+    color: #777;
+}
+
+.watch-rating {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #B07D00;
+}
+
+@media (max-width: 768px) {
+    .watch-list {
+        grid-template-columns: 1fr;
+    }
+}

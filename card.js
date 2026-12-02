@@ -278,6 +278,17 @@ function readWatchHTML() {
             <h2 class="rw-heading">${sec.heading}</h2>
             ${(sec.text || []).map(t => `<p class="rw-text">${t}</p>`).join('')}
             ${sec.books && sec.books.length ? `<ul class="book-list">${sec.books.map(book).join('')}</ul>` : ''}
+            ${(sec.watch || []).filter(w => w.items && w.items.length).map(w => `
+                <h3 class="rw-subheading">${w.heading}</h3>
+                <ul class="watch-list">${w.items.map(t => `
+                    <li class="watch-item">
+                        <span class="watch-body">
+                            <span class="watch-title">${t.title}</span>
+                            <span class="watch-meta">${[t.type, t.year].filter(Boolean).join(' · ')}</span>
+                        </span>
+                        <span class="watch-rating" aria-label="Rated ${t.rating} out of 10">★ ${t.rating}/10</span>
+                    </li>`).join('')}
+                </ul>`).join('')}
         </section>`).join('');
     const links = [
         ['All my reviews on Goodreads', readWatch.links.goodreads],
