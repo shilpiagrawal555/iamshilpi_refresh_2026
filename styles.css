@@ -5898,3 +5898,42 @@ a.recognition-card:focus-visible .recognition-title,
     position: absolute;
     inset: 0;
 }
+
+/* "Featured work" sits inside the white card (desktop), so the left column
+   is one tile from top to bottom like the photo and the tiles */
+.feature-head {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .main-content:not(.content-view) .home-work-heading {
+        display: none;
+    }
+
+    .main-content:not(.content-view) .feature-carousel:not([hidden]) {
+        grid-row: 1 / -1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .feature-head {
+        display: block;
+        flex: none;
+        margin: 0;
+        padding: 16px 18px 12px;
+        font-family: var(--font-heading);
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .feature-carousel .feature-track {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+    }
+
+    .feature-btn {
+        top: 42%;
+    }
+}
