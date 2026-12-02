@@ -436,8 +436,9 @@ function proudTileHTML(t, isPart = false) {
     const tag = isPart ? 'h4' : 'h3';
     const media = [
         t.image ? (t.imageUrl
-            ? `<a class="proud-image-link" href="${escapeAttr(t.imageUrl)}" target="_blank" rel="noopener" aria-label="${escapeAttr(t.title)} (opens in a new tab)"><img class="proud-image" src="${t.image}" alt="" loading="lazy"></a>`
-            : `<img class="proud-image" src="${t.image}" alt="" loading="lazy">`) : '',
+            ? `<a class="proud-image-link" href="${escapeAttr(t.imageUrl)}" target="_blank" rel="noopener" aria-label="${escapeAttr(t.title)} (opens in a new tab)"><img class="proud-image${t.portrait ? ' proud-image--portrait' : ''}" src="${t.image}" alt="" loading="lazy"></a>`
+            : `<img class="proud-image${t.portrait ? ' proud-image--portrait' : ''}" src="${t.image}" alt="" loading="lazy">`) : '',
+        t.gallery ? `<div class="proud-gallery">${t.gallery.map(src => `<img src="${src}" alt="A review on Topmate" loading="lazy">`).join('')}</div>` : '',
         t.youtube ? `<div class="proud-video"><iframe src="https://www.youtube-nocookie.com/embed/${t.youtube}" title="${escapeAttr(t.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : '',
         t.embed ? `<div class="proud-embed${t.embedTall ? ' proud-embed--tall' : ''}"><iframe src="${t.embed}" title="${escapeAttr(t.title)}" loading="lazy" allowfullscreen></iframe></div>` : ''
     ].join('');
@@ -455,7 +456,7 @@ function proudTileHTML(t, isPart = false) {
             ${links ? `<div class="proud-links">${links}</div>` : ''}
         </div>
         ${parts}`;
-    const cls = `${isPart ? 'proud-part' : 'proud-tile'}${isPart && media ? ' has-media' : ''}${t.href ? ' proud-link' : ''}${media && !parts ? ' has-media' : ''}`;
+    const cls = `${isPart ? 'proud-part' : 'proud-tile'}${isPart && (t.image || t.youtube || t.embed) ? ' has-media' : ''}${t.href ? ' proud-link' : ''}${(t.image || t.youtube || t.embed) && !parts ? ' has-media' : ''}`;
     return t.href
         ? `<div class="${cls}" data-href="${t.href}" role="link" tabindex="0" aria-label="${escapeAttr(t.title)}">${body}</div>`
         : `<div class="${cls}">${body}</div>`;

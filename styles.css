@@ -5135,3 +5135,55 @@ a.recognition-card:focus-visible .recognition-title,
     object-fit: contain;
     background-color: #fff;
 }
+
+/* tall pictures (Topmate posters and review cards): whole picture, not too tall */
+.proud-image--portrait {
+    aspect-ratio: auto;
+    width: auto;
+    max-width: 100%;
+    max-height: 380px;
+    margin: 0 auto;
+    object-fit: contain;
+    background: none;
+}
+
+.proud-image-link:has(.proud-image--portrait) {
+    display: flex;
+    justify-content: center;
+}
+
+.proud-image-link .proud-image--portrait {
+    border: 0;
+}
+
+/* a row of review cards that scrolls sideways when it doesn't fit */
+.proud-gallery {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.proud-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.proud-gallery img {
+    flex: none;
+    height: 260px;
+    width: auto;
+    border-radius: 8px;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+    .proud-gallery img {
+        height: 220px;
+    }
+
+    .proud-image--portrait {
+        max-height: 340px;
+    }
+}

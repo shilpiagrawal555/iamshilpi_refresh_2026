@@ -497,8 +497,11 @@ const bragPage = {
             text: "1:1 calls on Topmate, rated 4.8/5.",
             parts: [
                 {
-                    title: "Book a call",
-                    image: "content/brag/media/topmate-card.png",
+                    title: "4 years on Topmate",
+                    text: "13 bookings and 4 kind words since Nov 2022.",
+                    image: "content/brag/media/topmate-4-years.jpg",
+                    imageUrl: "https://topmate.io/shilpi",
+                    portrait: true,
                     links: [{ label: "topmate.io/shilpi", url: "https://topmate.io/shilpi" }]
                 },
                 {
@@ -509,9 +512,16 @@ const bragPage = {
                 },
                 {
                     title: "Another negotiated 26% more",
-                    quote: "I really wish I had turned to this earlier in my negotiation process. Shilpi was incredibly supportive during discussions with HR, who can sometimes seem daunting. Her frameworks and guidance made navigating negotiations smoother, and thanks to her advice, I managed to secure a 26% increase on my initial offer. Highly recommend it without a doubt!",
-                    quoteBy: "A mentee on Topmate, Feb 2024",
+                    text: "\"Thanks to her advice, I managed to secure a 26% increase on my initial offer.\"",
+                    image: "content/brag/media/topmate-review-26.jpg",
+                    imageUrl: "https://topmate.io/shilpi",
+                    portrait: true,
                     links: [{ label: "Read on Topmate", url: "https://topmate.io/shilpi" }]
+                },
+                {
+                    title: "Kind words from mentees",
+                    gallery: ["content/brag/media/topmate-review-interviews.jpg", "content/brag/media/topmate-review-knowledge.jpg", "content/brag/media/topmate-review-sleeba.jpg"],
+                    links: [{ label: "All reviews on Topmate", url: "https://topmate.io/shilpi" }]
                 }
             ]
         },
