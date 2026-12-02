@@ -4530,3 +4530,21 @@ a.recognition-card:focus-visible .recognition-title,
     color: #666;
     font-weight: 500;
 }
+
+/* Phones (one column): photo, then all 8 section tiles, then the featured projects.
+   The left column's wrappers step aside so their pieces can be reordered. */
+@media (max-width: 768px) {
+    .main-content:not(.content-view) .sidebar-left,
+    .main-content:not(.content-view) .home-work {
+        display: contents;
+    }
+
+    .main-content:not(.content-view) .home-build-tile { order: 2; }
+    .main-content:not(.content-view) .sidebar-right   { order: 3; }
+    .main-content:not(.content-view) .home-work-heading { order: 4; display: block; margin: 24px 0 0; }
+    .main-content:not(.content-view) .home-work-list  { order: 5; display: flex; flex-direction: column; gap: var(--tile-gap); }
+}
+
+.home-work-heading {
+    display: none;
+}
