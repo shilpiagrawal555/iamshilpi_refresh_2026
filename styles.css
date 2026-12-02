@@ -5576,3 +5576,46 @@ a.recognition-card:focus-visible .recognition-title,
         max-width: 1400px;
     }
 }
+
+/* the startup pass 2: calmer picture sizes - detailed pictures medium, simple ones small; click any to zoom */
+.item-full-content .image-group--tall img {
+    width: min(100%, 460px);
+}
+
+.item-full-content .image-group--single img {
+    width: min(100%, 260px);
+}
+
+.item-full-content .image-group--narrow .image-group-row {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.item-full-content .image-group--pair .image-group-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.item-full-content .image-group--pair img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+.item-full-content .image-carousel-item img {
+    height: 340px;
+}
+
+.item-full-content .image-carousel-item--wide {
+    width: min(80%, 520px);
+}
+
+@media (max-width: 768px) {
+    .item-full-content .image-carousel-item img {
+        height: 260px;
+    }
+}
