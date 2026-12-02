@@ -474,6 +474,12 @@ const bragPage = {
                     href: "#write/data-versus-gut"
                 },
                 {
+                    kicker: "BITS Pilani",
+                    title: "Introducing Kiran Bedi",
+                    text: "Introduced Kiran Bedi, India's first woman IPS officer and later Lieutenant Governor of Puducherry, to an audience of 200+ in the BITS Pilani auditorium.",
+                    image: "content/brag/media/kiran-bedi-intro.jpg"
+                },
+                {
                     kicker: "gradCapital · 2021",
                     title: "Building an MVP",
                     text: "A talk to women founders at gradCapital.",
