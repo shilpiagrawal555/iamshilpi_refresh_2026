@@ -4299,3 +4299,63 @@ a.recognition-card:focus-visible .recognition-title,
     display: block;
     object-fit: contain;
 }
+
+
+/* ==== I write: Collection of My Tweets ==== */
+.item-full-content .tweet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.item-full-content .tweet {
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px solid #e8e8e8;
+    border-radius: var(--tile-radius);
+    background: #fff;
+}
+
+.item-full-content .tweet blockquote {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.item-full-content .tweet img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 360px;
+    margin-top: 12px;
+    border-radius: 6px;
+}
+
+.item-full-content .tweet figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.item-full-content .tweet figcaption a {
+    color: #888;
+    text-decoration: none;
+}
+
+.item-full-content .tweet figcaption a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.item-full-content .tweet blockquote {
+    padding: 0;
+    border: 0;
+    font-style: normal;
+}
+
+.item-full-content .tweet blockquote::before,
+.item-full-content .tweet blockquote::after {
+    content: none;
+}

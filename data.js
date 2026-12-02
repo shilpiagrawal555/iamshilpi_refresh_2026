@@ -39,6 +39,16 @@ const contentData = {
     write: [
         {
             featured: false,
+            tag: "Tweets",
+            title: "Collection of My Tweets",
+            date: "2020 – 2026",
+            source: "X",
+            description: "A few of my tweets over the years, mostly me noticing product and UX things in everyday apps.",
+            slug: "tweets",
+            file: "content/write/tweets.html"
+        },
+        {
+            featured: false,
             tag: "Talk notes",
             title: "Data \"versus\" Gut",
             date: "1 Mar 2026",
