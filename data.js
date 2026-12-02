@@ -318,3 +318,35 @@ const contentData = {
         }
     ]
 };
+
+// I paint page: the paintings, in order (from "Website Content (1).docx").
+// No cards - each painting shows large with its caption underneath.
+//   progress: in-progress photos (sketch to finish); the finished painting is added at the end
+//   extra:    a second, smaller photo shown with that painting
+// Leave caption "" to show a painting without one.
+const paintings = [
+    { image: "painting-01.jpg", caption: "I made this for a cousin sister who has 2 cats, Friday and Jarvis" },
+    { image: "painting-02.jpg", caption: "I find painting landscapes with clouds beautiful. Probably one of my fastest paintings, might be under 30 min." },
+    { image: "painting-03.jpg", caption: "Made this for two friends who got engaged on this day" },
+    { image: "painting-04.jpg", caption: "Harry Potter painting, made for a Potterhead friend who had her baby shower" },
+    { image: "painting-05.jpg", caption: "Made as a parting gift for EPIC World. I gave the named ones to the team, and the unnamed ones were grabbed from the cafeteria, first come, first served 🙂",
+      extra: { image: "painting-17.jpg", caption: "Up close: six of the tiny canvases from the EPIC World set." } },
+    { image: "painting-06.jpg", caption: "My first painting when I restarted proper painting as an adult" },
+    { image: "painting-07.jpg", caption: "Diwali: a diya on a lotus, with lights." },
+    { image: "painting-08.jpg", caption: "Painted Amsterdam after visiting Copenhagen and being smitten by its beauty.",
+      progress: ["progress-08-1.jpg", "progress-08-2.jpg", "progress-08-3.jpg"] },
+    { image: "painting-09.jpg", caption: "Four black cats on yellow." },
+    { image: "painting-10.jpg", caption: "A woman with sunglasses and a black cat.",
+      progress: ["progress-10-1.jpg"],
+      extra: { image: "painting-18.jpg", caption: "Me with the finished painting." } },
+    { image: "painting-11.jpg", caption: "Ganesha, painted on the Ganesha Chaturthi festival." },
+    { image: "painting-12.jpg", caption: "Coit Tower, San Francisco. Painted with watercolour at an Airbnb Experience workshop in SF." },
+    { image: "painting-13.jpg", caption: "Could not help but paint the beautiful Bengaluru pink season, primarily pink trumpet trees (Tabebuia rosea), often nicknamed Bengaluru's cherry blossoms",
+      extra: { image: "painting-19.jpg", caption: "Me with my pink Bengaluru auto rickshaw painting." } },
+    { image: "painting-14.jpg", caption: "Struggling with human paintings, but we’ll get there",
+      progress: ["progress-14-1.jpg"] },
+    { image: "painting-15.jpg", caption: "Work in progress: the Telugu wedding tradition at the auspicious muhuratam." },
+    { image: "painting-16.jpg", caption: "This one is close to me because I painted them randomly while at a resort, doing some activity, and it reignited my love for painting, lost in childhood." }
+];
+const paintingsFolder = "content/paint/media/";
+

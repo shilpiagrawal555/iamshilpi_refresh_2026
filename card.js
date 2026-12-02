@@ -193,6 +193,7 @@ function featuredFirst(entries) {
 // then ONE list of tiles - featured first, drafts skipped. "★ Featured" only
 // shows when the section has both featured and non-featured items.
 function sectionCardsHTML(category, items) {
+    if (category === 'paint' && typeof paintings !== 'undefined') return paintingsHTML();
     const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
     const featuredCount = entries.filter(({ item }) => item.featured).length;
     const showBadge = featuredCount > 0 && featuredCount < entries.length;
@@ -210,5 +211,62 @@ function sectionCardsHTML(category, items) {
 
 // How many items a section shows (drafts don't count)
 function visibleCount(category) {
+    if (category === 'paint' && typeof paintings !== 'undefined') return paintings.length;
     return (contentData[category] || []).filter(isVisibleItem).length;
 }
+
+
+// I paint page: no cards, nothing to click except the progress thumbnails.
+// Each painting whole (never cropped) in a white frame, caption underneath;
+// an optional "From sketch to finish" row; an optional smaller extra photo.
+// 2 columns on desktop, 1 on phones (styles.css).
+function paintingsHTML() {
+    const src = name => paintingsFolder + name;
+    const thumb = name => paintingsFolder + name.replace(/\.jpg$/, '-thumb.jpg');
+    const caption = text => (text || '').trim();
+    const figure = (name, text, cls) => `
+        <figure class="${cls}">
+            <img src="${src(name)}" alt="${escapeAttr(caption(text) || 'A painting by Shilpi')}" loading="lazy">
+            ${caption(text) ? `<figcaption>${caption(text)}</figcaption>` : ''}
+        </figure>`;
+    const progressHTML = p => {
+        if (!p.progress || !p.progress.length) return '';
+        const steps = [...p.progress, p.image];
+        return `
+            <div class="painting-progress">
+                <span class="painting-progress-label">From sketch to finish</span>
+                <div class="painting-progress-row">${steps.map((name, i) => `
+                    <button type="button" class="painting-progress-thumb" data-full="${src(name)}"
+                        aria-label="${i === steps.length - 1 ? 'Finished painting' : `Step ${i + 1}`}: enlarge">
+                        <img src="${thumb(name)}" alt="" loading="lazy">
+                    </button>`).join('')}
+                </div>
+            </div>`;
+    };
+    return `<div class="paintings">${paintings.map(p => `
+        <div class="painting">
+            ${figure(p.image, p.caption, 'painting-main')}
+            ${progressHTML(p)}
+            ${p.extra ? figure(p.extra.image, p.extra.caption, 'painting-extra') : ''}
+        </div>`).join('')}
+    </div>`;
+}
+
+// Enlarge a progress thumbnail (the only clickable thing on the I paint page)
+document.addEventListener('click', e => {
+    const btn = e.target.closest('.painting-progress-thumb');
+    if (!btn) return;
+    let dlg = document.getElementById('paintingZoom');
+    if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.id = 'paintingZoom';
+        dlg.className = 'painting-zoom';
+        dlg.innerHTML = '<img alt=""><button type="button" class="painting-zoom-close" aria-label="Close">×</button>';
+        dlg.addEventListener('click', () => dlg.close()); // click anywhere (or Esc) closes
+        document.body.appendChild(dlg);
+    }
+    const img = dlg.querySelector('img');
+    img.src = btn.dataset.full;
+    img.alt = btn.getAttribute('aria-label').replace(/: enlarge$/, '');
+    dlg.showModal();
+});
