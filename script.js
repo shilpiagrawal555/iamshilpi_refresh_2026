@@ -545,6 +545,7 @@ function renderContent(category, afterRender) {
         contentArea.classList.add('has-content', 'section-list');
         hydrateThumbnails(contentArea);
         mainContent.classList.add('content-view');
+        addInsideFooter();
         // Scroll entire page to top after layout has updated
         requestAnimationFrame(() => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -620,6 +621,7 @@ function renderContent(category, afterRender) {
         contentArea.classList.add('has-content', 'section-list');
         hydrateThumbnails(contentArea);
         mainContent.classList.add('content-view');
+        addInsideFooter();
 
         // Scroll entire page to top after layout has updated (so it sticks)
         requestAnimationFrame(() => {
@@ -733,6 +735,7 @@ async function showItemContent(item, category) {
     const swapIn = () => {
         contentArea.innerHTML = contentHTML;
         contentArea.classList.add('section-list'); // same grey frame; the article itself is a white tile
+        addInsideFooter();
         setUpArticlePin();
     };
 
@@ -884,8 +887,11 @@ function showToast(message) {
 }
 
 // Email icons (header and footer) copy the address
-document.querySelectorAll('.email-copy').forEach(emailLink => {
-    emailLink.addEventListener('click', () => {
+// (delegated, so the footer copy at the bottom of inside pages works too)
+document.addEventListener('click', e => {
+    const emailLink = e.target.closest('.email-copy');
+    if (!emailLink) return;
+    {
         const email = emailLink.getAttribute('href').replace('mailto:', '');
         const copied = () => showToast(`Email copied: ${email}`);
         if (navigator.clipboard && window.isSecureContext) {
@@ -898,15 +904,27 @@ document.querySelectorAll('.email-copy').forEach(emailLink => {
             ta.style.opacity = '0';
             document.body.appendChild(ta);
             ta.select();
-            try { document.execCommand('copy'); copied(); } catch (e) { showToast(email); }
+            try { document.execCommand('copy'); copied(); } catch (err) { showToast(email); }
             ta.remove();
         }
-    });
+    }
 });
 
 // Keep the footer copyright year current
 const copyrightYear = document.getElementById('copyrightYear');
 if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
+// Inside pages (sections and articles) scroll in their own panel, so the
+// page footer can't be reached there - put the same footer at the bottom of
+// the panel instead.
+function addInsideFooter() {
+    const footer = document.querySelector('.container > .site-footer');
+    if (!footer || contentArea.querySelector('.site-footer--inside')) return;
+    const copy = footer.cloneNode(true);
+    copy.classList.add('site-footer--inside');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    contentArea.appendChild(copy);
+}
 
 // ---- Home overview: built only from `featured: true` items in data.js ----
 // Blocks hide themselves when nothing in them is featured.
