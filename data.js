@@ -400,11 +400,11 @@ const paintingsFolder = "content/paint/media/";
 const travel = [
     { place: "Hong Kong", when: "Dec 2025", photos: ["hong-kong-1", "hong-kong-2", "hong-kong-3", "hong-kong-4"] },
     { place: "San Francisco", when: "Dec 2025", photos: ["san-francisco-1", "san-francisco-2", "san-francisco-3", "san-francisco-4"] },
-    { place: "Gran Canaria, Spain", when: "", photos: ["gran-canaria-1", "gran-canaria-2", "gran-canaria-3", "gran-canaria-4"] },
-    { place: "Seville, Spain", when: "", photos: ["seville-1", "seville-2"] },
-    { place: "Belgium", when: "", photos: ["belgium-1", "belgium-2", "belgium-3", "belgium-4"] },
-    { place: "Copenhagen, Denmark", when: "", photos: ["copenhagen-1", "copenhagen-2", "copenhagen-3"] },
-    { place: "Vietnam", when: "", photos: ["vietnam-1", "vietnam-2", "vietnam-3", "vietnam-4"] },
+    { place: "Gran Canaria, Spain", when: "Dec 2025", photos: ["gran-canaria-1", "gran-canaria-2", "gran-canaria-3", "gran-canaria-4"] },
+    { place: "Seville, Spain", when: "Dec 2025", photos: ["seville-1", "seville-2"] },
+    { place: "Belgium", when: "Aug 2025", photos: ["belgium-1", "belgium-2", "belgium-3", "belgium-4"] },
+    { place: "Copenhagen, Denmark", when: "Aug 2025", photos: ["copenhagen-1", "copenhagen-2", "copenhagen-3"] },
+    { place: "Vietnam", when: "Jul 2025", photos: ["vietnam-1", "vietnam-2", "vietnam-3", "vietnam-4"] },
     { place: "Gokarna, Karnataka", when: "Jan 2020", photos: ["gokarna-1", "gokarna-2"] },
     { place: "Kudremukh, Karnataka", when: "Jun 2019", photos: ["kudremukh-1", "kudremukh-2"] },
     { place: "Malaysia", when: "Dec 2018", line: "My first international trip.", photos: ["malaysia-1", "malaysia-2"] }
