@@ -136,12 +136,13 @@ const contentData = {
         },
         {
             featured: true,
-            title: "Helping a clinic chain pick where to open",
+            title: "Where should we grow next?",
             company: "EPIC World",
-            years: "2024–2025",
-            outcome: "Used Google reviews to spot where clinics were needed. The chain picked 4 of our 5 locations.",
-            thumbnail: "",   // TODO image
-            description: "TODO: a short write-up of the clinic chain work."
+            years: "Feb 2024 – Oct 2025",
+            outcome: "Built EPIC Intelligence from scratch: location data that helps businesses decide where to open branches, place relationship managers and price products in India's smaller towns.",
+            slug: "epic",
+            file: "content/build/epic.html",
+            thumbnail: "content/build/media/epic-intelligence-hero.png"   // the hero image; card picture on the I build stuff page
         },
         {
             featured: true,

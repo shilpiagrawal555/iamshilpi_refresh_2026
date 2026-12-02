@@ -1,0 +1,46 @@
+<!-- content/build/epic.html (from "EPIC-wesbiote.docx") -->
+
+<p class="item-subtitle">Lead Product Manager (first and only PM) · Bengaluru · Feb 2024 – Oct 2025</p>
+<p class="item-link-line"><a href="https://www.epicworld.com/intelligence" target="_blank" rel="noopener">epicworld.com/intelligence</a></p>
+
+<figure class="item-hero"><img src="content/build/media/epic-intelligence-hero.png" alt="EPIC Intelligence on three screens: an India map by district, a state map with growth charts, and a village-level map"></figure>
+
+<p>EPIC World builds for India's Entrepreneurial Households: families, often in smaller towns, who run on several sources of income and are still misunderstood by most companies and investors. It grew out of Elevar Equity, which has spent 20 years backing businesses that serve them.</p>
+<p>EPIC Intelligence, its location intelligence product, helps businesses like banks, insurers and healthcare chains decide where to grow in India's Tier 3–6 markets: 700+ districts that are data-dark, where most data stops at the PIN code and expansion runs on field visits and guesswork.</p>
+<p>I joined as the first and only PM, before product-market fit, when we were still figuring out what our users needed. Until we hired a designer, I did both product and design. We built it with a team of about 20: engineers, data engineers and scientists, QA, a data analyst, sales, solution delivery and a designer, along with two external development partners whose delivery I managed.</p>
+
+<h2>The problem</h2>
+<p>One of our five beta customers was a clinic chain with 150+ branches in rural Odisha. They had just raised funding and wanted to expand into Jharkhand.</p>
+<p>A lot of the data they needed existed, but it was scattered: government surveys, census data, state websites. Some was from 2019, some from 2021; some covered 680 districts, some 740; for some states, there was nothing.</p>
+
+<h2>The prototype</h2>
+<p><strong>What we did:</strong> I designed the algorithm to pull points of interest (schools, clinics, hospitals, pharmacies, grocery shops) from the Google Maps Places API and sort them into categories that mattered to our users. We combined them with the government data.</p>
+<p><strong>A small trick:</strong> the Places API has no date for when a place opened, so I used each place's first Google review as a stand-in, which worked for about a third of places. That became growth charts: where pharmacies grew fast but clinics didn't, there might be unmet demand for a clinic.</p>
+<p><strong>Prototype first:</strong> before building anything into the product, I built a map-based dashboard in Looker on BigQuery, comparing population with hospitals, clinics, pharmacies and insurance, from districts down to PIN codes and villages. We shared it with beta users, and their feedback shaped the MVP.</p>
+<p><strong>Outcome:</strong> of the five locations we recommended, the clinic chain chose four. It led to our first paying contract.</p>
+<p><strong>What I learned:</strong> we weren't designing a dashboard. We were designing a way for leaders to decide where to go and where to grow.</p>
+
+<h2>The product</h2>
+<p>From that prototype, we shipped 8 major releases (50+ features) in 12 months, covering 2.5M+ points of interest across 767 districts.</p>
+
+<h3>From 1.0 to 3.0</h3>
+<ul>
+    <li><strong>1.0 (Sept 2024):</strong> three separate pieces stitched together in Looker Studio. A bubble map, 4 categories, state boundaries only, no sub-districts, no growth graphs and no insights.</li>
+    <li><strong>2.0 (Feb 2025):</strong> a new design and one product instead of three. District and state boundaries, 8 categories with 50 sub-categories, sub-districts, map labels, growth graphs and insights.</li>
+    <li><strong>2.1 to 2.9 (Apr to Sept 2025):</strong> businesses' own branches on our map, filters, comparisons between regions, PIN code support, a dark map mode, downloadable tables and faster maps.</li>
+    <li><strong>3.0 (Oct 2025):</strong> villages across the whole product.</li>
+</ul>
+
+<h3>Free zoom or fixed levels</h3>
+<p>A big decision was whether users could zoom freely across the map or move between fixed geographic levels (district and below). I laid out the pros, cons and implications for users and the business. We grew from district level to a 5-level geographic hierarchy, which opened up 3x more use cases.</p>
+
+<h3>A business's own data on our map</h3>
+<p>Businesses could see their own locations over our data, with different shapes for different types (branch, relationship manager), colour for profitability, and filters.</p>
+
+<h3>Wireframes before code</h3>
+<p>I introduced wireframing and prototyping on Balsamiq. We later bought a licence, and our designer adopted it too. I also did a lot of wireframing on Excalidraw.</p>
+
+<h2>Photos</h2>
+<div class="photo-gallery">
+    <figure><img src="content/build/media/epic-booth.jpg" alt="The EPIC Intelligence booth, with Gadag, Karnataka on screen" loading="lazy"><figcaption>EPIC Intelligence at our booth: Gadag, Karnataka on screen, where mobility was the fastest-growing category.</figcaption></figure>
+</div>
