@@ -523,7 +523,7 @@ function renderContent(category, afterRender) {
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
-                    <div class="mobile-section-title"><a class="section-back" href="#" onclick="goTo(''); return false;" aria-label="Back to home">←</a><span>${categoryTitle}</span></div>
+                    <div class="mobile-section-title"><a class="section-back smart-back" href="#" data-fallback="" aria-label="${escapeAttr(backLabel(''))}">←</a><span>${categoryTitle}</span></div>
                 ${emptySectionHTML(category)}
             `;
         } else {
@@ -531,7 +531,7 @@ function renderContent(category, afterRender) {
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
-                    <div class="mobile-section-title"><a class="section-back" href="#" onclick="goTo(''); return false;" aria-label="Back to home">←</a><span>${categoryTitle}</span></div>
+                    <div class="mobile-section-title"><a class="section-back smart-back" href="#" data-fallback="" aria-label="${escapeAttr(backLabel(''))}">←</a><span>${categoryTitle}</span></div>
                 <div class="content-items">
             `;
 
@@ -708,11 +708,11 @@ async function showItemContent(item, category) {
     // Detail page: "← All <section>" above the title, the article in one white tile
     const contentHTML = `
         <div class="content-viewer">
-            <a class="back-link" href="#${category}">← All ${getCategoryName(category)}</a>
+            <a class="back-link smart-back" href="#${category}" data-fallback="${category}">← ${backLabel(category, 'All ' + getCategoryName(category))}</a>
             <article class="article-tile">
                 <div class="article-pin">
                     <div class="article-pin-bar">
-                        <a class="article-pin-back" href="#${category}">← ${getCategoryName(category)}</a>
+                        <a class="article-pin-back smart-back" href="#${category}" data-fallback="${category}">← ${backLabel(category)}</a>
                         <button type="button" class="article-pin-title" title="Back to top">${item.title || item.alt || item.name || ''}</button>
                     </div>
                 </div>
@@ -816,12 +816,50 @@ function scrollToSoon(y) {
 }
 let lastView = '';
 
+// The pages visited on this site, newest last, so "←" can go back to
+// wherever you actually came from (e.g. I brag -> an I write article ->
+// "← I brag"), and lands where you were on that page.
+const trail = [];
+const pageScroll = {};
+let wentBack = false;
+
+function pageName(view) {
+    if (!view) return 'Home';
+    const [cat, slug] = view.split('/');
+    if (slug) return 'Back';
+    return getCategoryName(cat);
+}
+
+// Label for a "←" link: the page you came from, or (opened from a shared
+// link, nothing to go back to) the given fallback
+function backLabel(fallbackView, fallbackLabel) {
+    if (trail.length > 1) return pageName(trail[trail.length - 2]);
+    return fallbackLabel || pageName(fallbackView);
+}
+
+document.addEventListener('click', e => {
+    const a = e.target.closest('a.smart-back');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (trail.length > 1) history.back();
+    else goTo(a.dataset.fallback || '');
+});
+
 function route() {
     const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
     const [lastCategory, lastSlug] = lastView.split('/');
     if (lastCategory && !lastSlug) listScroll[lastCategory] = window.scrollY;
     if (!lastCategory) homeScroll = window.scrollY;
-    lastView = decodeURIComponent(location.hash.slice(1));
+    pageScroll[lastView] = window.scrollY;
+    const view = decodeURIComponent(location.hash.slice(1));
+    lastView = view;
+    if (trail.length > 1 && trail[trail.length - 2] === view) {
+        trail.pop();
+        wentBack = true;
+    } else if (trail[trail.length - 1] !== view) {
+        trail.push(view);
+        wentBack = false;
+    }
 
     if (!category || !categoryData[category]) {
         document.title = SITE_TITLE;
@@ -853,7 +891,7 @@ function route() {
     }
     if (!openItem) {
         // back from one of this section's articles -> where you were; otherwise the top
-        const y = lastCategory === category && lastSlug ? (listScroll[category] || 0) : 0;
+        const y = wentBack ? (pageScroll[view] || 0) : 0;
         scrollToSoon(y);
     }
 }
