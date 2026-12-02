@@ -494,36 +494,17 @@ const bragPage = {
         {
             kicker: "Mentoring",
             title: "Mentoring aspiring PMs",
-            text: "1:1 calls on Topmate, rated 4.8/5.",
-            parts: [
-                {
-                    title: "4 years on Topmate",
-                    text: "13 bookings and 4 kind words since Nov 2022.",
-                    image: "content/brag/media/topmate-4-years.jpg",
-                    imageUrl: "https://topmate.io/shilpi",
-                    portrait: true,
-                    links: [{ label: "topmate.io/shilpi", url: "https://topmate.io/shilpi" }]
-                },
-                {
-                    title: "A mentee won a product teardown",
-                    embed: "https://www.linkedin.com/embed/feed/update/urn:li:activity:6864790000219803648",
-                    embedTall: true,
-                    links: [{ label: "See the post", url: "https://www.linkedin.com/feed/update/urn:li:activity:6864790000219803648/" }]
-                },
-                {
-                    title: "Another negotiated 26% more",
-                    text: "\"Thanks to her advice, I managed to secure a 26% increase on my initial offer.\"",
-                    image: "content/brag/media/topmate-review-26.jpg",
-                    imageUrl: "https://topmate.io/shilpi",
-                    portrait: true,
-                    links: [{ label: "Read on Topmate", url: "https://topmate.io/shilpi" }]
-                },
-                {
-                    title: "Kind words from mentees",
-                    gallery: ["content/brag/media/topmate-review-interviews.jpg", "content/brag/media/topmate-review-knowledge.jpg", "content/brag/media/topmate-review-sleeba.jpg"],
-                    links: [{ label: "All reviews on Topmate", url: "https://topmate.io/shilpi" }]
-                }
-            ]
+            text: "1:1 calls on Topmate since Nov 2022, rated 4.8/5. One mentee won a product teardown; another negotiated 26% more on their offer.",
+            // a row of picture cards, each with a caption; each opens its source
+            cards: [
+                { image: "content/brag/media/topmate-4-years.jpg", caption: "4 years on Topmate", url: "https://topmate.io/shilpi" },
+                { image: "content/brag/media/topmate-review-26.jpg", caption: "Negotiated a 26% raise", url: "https://topmate.io/shilpi" },
+                { image: "content/brag/media/teardown-post.jpg", caption: "Won a product teardown", url: "https://www.linkedin.com/feed/update/urn:li:activity:6864790000219803648/" },
+                { image: "content/brag/media/topmate-review-interviews.jpg", caption: "On PM interviews", url: "https://topmate.io/shilpi" },
+                { image: "content/brag/media/topmate-review-knowledge.jpg", caption: "On clear thinking", url: "https://topmate.io/shilpi" },
+                { image: "content/brag/media/topmate-review-sleeba.jpg", caption: "On being a good listener", url: "https://topmate.io/shilpi" }
+            ],
+            links: [{ label: "topmate.io/shilpi", url: "https://topmate.io/shilpi" }]
         },
         {
             kicker: "Community",

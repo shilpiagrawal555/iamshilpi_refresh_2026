@@ -444,6 +444,12 @@ function proudTileHTML(t, isPart = false) {
     ].join('');
     const links = (t.links || []).map(l =>
         `<a class="recognition-ext" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('');
+    const cards = (t.cards || []).length
+        ? `<div class="proud-cards">${t.cards.map(c => `
+            <a class="proud-card" href="${escapeAttr(c.url)}" target="_blank" rel="noopener">
+                <span class="proud-card-pic"><img src="${c.image}" alt="" loading="lazy"></span>
+                <span class="proud-card-caption">${c.caption} <span aria-hidden="true">↗</span></span>
+            </a>`).join('')}</div>` : '';
     const parts = (t.parts || []).length
         ? `<div class="proud-parts proud-parts--${t.parts.length}">${t.parts.map(p => proudTileHTML(p, true)).join('')}</div>` : '';
     const body = `
@@ -455,6 +461,7 @@ function proudTileHTML(t, isPart = false) {
             ${t.quote ? `<blockquote class="proud-quote">“${t.quote}”${t.quoteBy ? `<cite>${t.quoteBy}</cite>` : ''}</blockquote>` : ''}
             ${links ? `<div class="proud-links">${links}</div>` : ''}
         </div>
+        ${cards}
         ${parts}`;
     const cls = `${isPart ? 'proud-part' : 'proud-tile'}${isPart && (t.image || t.youtube || t.embed) ? ' has-media' : ''}${t.href ? ' proud-link' : ''}${(t.image || t.youtube || t.embed) && !parts ? ' has-media' : ''}`;
     return t.href

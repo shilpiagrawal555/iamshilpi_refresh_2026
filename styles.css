@@ -5187,3 +5187,84 @@ a.recognition-card:focus-visible .recognition-title,
         max-height: 340px;
     }
 }
+
+/* Mentoring: a row of picture cards with captions - a grid on desktop,
+   a swipeable row on phones. Pictures sit whole on a soft background. */
+.proud-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.proud-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #333;
+    text-decoration: none;
+}
+
+.proud-card-pic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 5;
+    padding: 10px;
+    background-color: #f5f3ee;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease;
+}
+
+.proud-card-pic img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+}
+
+.proud-card-caption {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.proud-card-caption span {
+    color: #999;
+}
+
+@media (hover: hover) {
+    .proud-card:hover .proud-card-pic {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .proud-card:hover .proud-card-caption,
+    .proud-card:hover .proud-card-caption span {
+        color: var(--accent);
+    }
+}
+
+.proud-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .proud-cards {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .proud-cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .proud-card {
+        flex: 0 0 70%;
+        scroll-snap-align: start;
+    }
+}
