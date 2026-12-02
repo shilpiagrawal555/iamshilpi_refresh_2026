@@ -5268,3 +5268,21 @@ a.recognition-card:focus-visible .recognition-title,
         scroll-snap-align: start;
     }
 }
+
+/* photo cards (not posters): fill the frame */
+.proud-card-pic--photo,
+.proud-card-pic:has(img[src*="nirmaan"]),
+.proud-card-pic:has(img[src*="evidyaloka"]) {
+    padding: 0;
+    aspect-ratio: 4 / 3;
+}
+
+.proud-card-pic:has(img[src*="nirmaan"]) img,
+.proud-card-pic:has(img[src*="evidyaloka"]) img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 0;
+}

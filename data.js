@@ -474,7 +474,7 @@ const bragPage = {
                     href: "#write/data-versus-gut"
                 },
                 {
-                    kicker: "BITS Pilani",
+                    kicker: "BITS Pilani · 2016",
                     title: "Introducing Kiran Bedi",
                     text: "Introduced Kiran Bedi, India's first woman IPS officer and later Lieutenant Governor of Puducherry, to an audience of 200+ in the BITS Pilani auditorium.",
                     image: "content/brag/media/kiran-bedi-intro.jpg"
@@ -518,13 +518,15 @@ const bragPage = {
             text: "A Slack community at Intercom for Indians relocating to Dublin."
         },
         {
-            kicker: "Volunteering · 2026",
-            title: "Teaching English in a government school, online",
+            kicker: "Volunteering",
+            title: "Teaching, in college and now online",
             text: "I taught English to Class 7 students of a government school in rural Uttar Pradesh through eVidyaloka. I went to a government school myself and learnt English from books sneaked out of the library, so this felt like closing a loop. Before that I taught science and math with Nirmaan at BITS Pilani, and I help on Be My Eyes.",
             quote: "Somewhere along the way, I started knowing the names of these kids. And I could see them start to try to form correct sentences and fail and try again. That gave me so much joy I can't explain.",
-            image: "content/brag/media/evidyaloka.jpg",
-            portrait: true,   // square photo: show it whole, not in a wide frame
-            imageUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7521253762372427776/",
+            cards: [
+                { image: "content/brag/media/evidyaloka.jpg", caption: "eVidyaloka: teaching online, 2026", url: "https://www.linkedin.com/feed/update/urn:li:activity:7521253762372427776/" },
+                { image: "content/brag/media/nirmaan-1.jpg", caption: "Nirmaan, BITS Pilani: after a class" },
+                { image: "content/brag/media/nirmaan-2.jpg", caption: "Nirmaan, BITS Pilani: with the kids and the team" }
+            ],
             links: [{ label: "Read the post", url: "https://www.linkedin.com/feed/update/urn:li:activity:7521253762372427776/" }]
         }
     ]
