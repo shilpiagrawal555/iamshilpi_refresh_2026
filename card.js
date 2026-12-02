@@ -439,7 +439,6 @@ function bragHTML() {
         <section class="rw-section brag-award">
             ${r.images ? photoStripHTML(r.images, 'recognition-strip recognition-strip--large') : ''}
             <div class="brag-award-row">
-            <span class="brag-award-icon" aria-hidden="true">🏆</span>
             <div class="brag-award-body">
                 <span class="brag-award-label">Recognition</span>
                 <h2 class="brag-award-title">${r.title}</h2>
