@@ -162,6 +162,16 @@ const contentData = {
             slug: "intercom",
             file: "content/build/intercom.html",
             thumbnail: "content/build/media/intercom-surveys-hero.png"   // the hero image; card picture on the I build stuff page
+        },
+        {
+            featured: false,
+            title: "Smart Career Center",
+            company: "VMock",
+            years: "Sep 2017 – Mar 2019",
+            outcome: "My first product job: helping a career platform used by 200+ universities",
+            slug: "vmock",
+            file: "content/build/vmock.html",
+            thumbnail: ""   // no hero image in the content file
         }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.
