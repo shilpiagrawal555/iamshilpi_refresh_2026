@@ -5086,3 +5086,52 @@ a.recognition-card:focus-visible .recognition-title,
         gap: 24px;
     }
 }
+
+/* Cards inside a tile (Speaking, Mentoring): one per row, picture left and
+   text right on desktop - big enough to read */
+.proud-parts,
+.proud-parts--2,
+.proud-parts--3 {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 769px) {
+    .proud-part.has-media {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+        padding: 16px;
+    }
+
+    .proud-part .proud-title {
+        font-size: 17px;
+    }
+}
+
+.proud-image-link {
+    display: block;
+    border-radius: 6px;
+}
+
+.proud-image-link .proud-image {
+    border: 1px solid #eee;
+    transition: box-shadow 0.15s ease;
+}
+
+@media (hover: hover) {
+    .proud-image-link:hover .proud-image {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+}
+
+.proud-image-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* slides and event cards: show the whole image, not a crop */
+.proud-image-link .proud-image {
+    object-fit: contain;
+    background-color: #fff;
+}

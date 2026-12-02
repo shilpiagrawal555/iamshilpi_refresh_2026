@@ -475,14 +475,18 @@ const bragPage = {
                 },
                 {
                     kicker: "gradCapital · 2021",
-                    title: "To women founders",
-                    embed: "https://drive.google.com/file/d/1U_M2Xo1xymng9OHHFZP9FD-rQe2RR_JZ/preview",
+                    title: "Building an MVP",
+                    text: "A talk to women founders at gradCapital.",
+                    image: "content/brag/media/gradcapital-deck.png",
+                    imageUrl: "https://docs.google.com/presentation/d/1U_M2Xo1xymng9OHHFZP9FD-rQe2RR_JZ/edit?usp=sharing",
                     links: [{ label: "Open the deck", url: "https://docs.google.com/presentation/d/1U_M2Xo1xymng9OHHFZP9FD-rQe2RR_JZ/edit?usp=sharing" }]
                 },
                 {
                     kicker: "Women in Product Marketing × Clueso · 2026",
                     title: "Make Product Make Sense",
+                    text: "A women-only session on making products people understand.",
                     image: "content/brag/media/wipm-luma.jpg",
+                    imageUrl: "https://luma.com/04at5jb5",
                     links: [{ label: "See the event", url: "https://luma.com/04at5jb5" }]
                 }
             ]
