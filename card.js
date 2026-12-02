@@ -114,8 +114,13 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
         const name = item.link
             ? `<a href="${item.link}" target="_blank" rel="noopener">${item.name || ''}</a>`
             : (item.name || '');
+        // On home the card opens the "What people say" part of I brag
+        // (script.js handles the click; data-scroll = where to land)
+        const linkAttrs = category === 'brag'
+            ? ` class="quote-card quote-card--link" data-href="#brag" data-scroll=".brag-quotes-block" role="link" tabindex="0" aria-label="${escapeAttr(`${item.name || ''}: read in I brag`)}"`
+            : ' class="quote-card"';
         return `
-            <figure class="quote-card">
+            <figure${linkAttrs}>
                 <blockquote>${item.quote || ''}</blockquote>
                 <figcaption>
                     <span class="quote-name">${name}</span>
@@ -440,7 +445,7 @@ function bragHTML() {
                 <h2 class="brag-award-title">${r.title}</h2>
                 ${r.meta ? `<span class="brag-award-meta">${r.meta}</span>` : ''}
                 ${r.note ? `<p class="recognition-note">“${r.note}”</p>` : ''}
-                ${r.link ? `<a class="standup-more" href="${escapeAttr(r.link)}" target="_blank" rel="noopener">See the list ↗</a>` : ''}
+                ${r.link ? `<a class="recognition-ext" href="${escapeAttr(r.link)}" target="_blank" rel="noopener">Read the Inc42 article ↗</a>` : ''}
             </div>
             </div>
         </section>` : '';
@@ -461,7 +466,7 @@ function bragHTML() {
             <section class="brag-quotes-block">
                 <h2 class="brag-block-heading">What people say</h2>
                 <div class="brag-quotes">${quotes}</div>
-                ${b.quotesLink ? `<a class="standup-more" href="${escapeAttr(b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
+                ${b.quotesLink ? `<a class="recognition-ext" href="${escapeAttr(b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
             </section>` : ''}
             ${proud.length ? `
             <section class="rw-section">

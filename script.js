@@ -944,7 +944,7 @@ function renderHomeBelow() {
     if (quotes.length) {
         blocks.push(`
             <section class="home-block" aria-labelledby="homeQuotesHeading">
-                <div class="home-block-head"><h2 class="home-block-heading" id="homeQuotesHeading">What people say</h2><a class="home-block-more" href="#brag">More in I brag →</a></div>
+                <h2 class="home-block-heading" id="homeQuotesHeading">What people say</h2>
                 <div class="quote-grid quote-grid--${quotes.length}">${quotes.map(({ item, index }) =>
                     cardHTML(item, { category: 'brag', index, variant: 'quote' })).join('')}</div>
             </section>
@@ -993,16 +993,26 @@ renderCurrently();
 
 // Home Recognition card: clicking anywhere on it opens I brag; its own
 // "Read the … article ↗" link (a real link) opens the article in a new tab.
-document.getElementById('homeBelow')?.addEventListener('click', e => {
-    const card = e.target.closest('.recognition-card--link');
-    if (!card || e.target.closest('a')) return;
+// Same for the "What people say" cards, which land on that part of I brag.
+function openHomeCard(card) {
+    const target = card.dataset.scroll;
+    if (target) {
+        // after the section has rendered (and been put at its top), go to the part
+        window.addEventListener('hashchange', () => requestAnimationFrame(() =>
+            contentArea.querySelector(target)?.scrollIntoView({ block: 'start' })), { once: true });
+    }
     goTo(card.dataset.href.slice(1));
+}
+document.getElementById('homeBelow')?.addEventListener('click', e => {
+    const card = e.target.closest('[data-href]');
+    if (!card || e.target.closest('a')) return;
+    openHomeCard(card);
 });
 document.getElementById('homeBelow')?.addEventListener('keydown', e => {
-    const card = e.target.closest('.recognition-card--link');
+    const card = e.target.closest('[data-href]');
     if (!card || e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
     e.preventDefault();
-    goTo(card.dataset.href.slice(1));
+    openHomeCard(card);
 });
 
 // Keyboard users: the face also looks toward whatever card or tile has focus
