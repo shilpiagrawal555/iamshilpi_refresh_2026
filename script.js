@@ -816,6 +816,12 @@ function scrollToSoon(y) {
 }
 let lastView = '';
 
+// A refresh (or opening the site again) starts at the top. Browsers would
+// otherwise put you back where you were, which on phones lands mid-page
+// with no context. Back/Forward inside the site keep their own positions.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
 // The pages visited on this site, newest last, so "←" can go back to
 // wherever you actually came from (e.g. I brag -> an I write article ->
 // "← I brag"), and lands where you were on that page.
