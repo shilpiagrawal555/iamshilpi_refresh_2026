@@ -150,8 +150,9 @@ const contentData = {
             company: "Side project",
             years: "2026",
             outcome: "Helps couples work through fights with relationship research, not an AI that takes sides.",
-            thumbnail: "",   // TODO image
-            description: "TODO: a short write-up of ArguMend."
+            slug: "argumend",
+            file: "content/build/argumend.html",
+            thumbnail: "content/build/media/argumend-login.png"   // the hero image; card picture on the I build stuff page
         },
         {
             featured: false,

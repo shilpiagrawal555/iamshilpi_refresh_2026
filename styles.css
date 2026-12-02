@@ -4097,3 +4097,8 @@ a.recognition-card:focus-visible .recognition-title,
         gap: 12px;
     }
 }
+
+/* a single wide screenshot (e.g. a desktop app view): more room than a phone screenshot */
+.item-full-content .image-group--wide .image-group-row {
+    max-width: 600px;
+}
