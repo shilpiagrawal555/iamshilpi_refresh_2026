@@ -4200,3 +4200,52 @@ a.recognition-card:focus-visible .recognition-title,
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* Quote marks: one big opening mark top-left and a matching closing mark
+   bottom-right (no small inline marks on top of them) */
+.quote-card blockquote::before,
+.quote-card blockquote::after,
+.brag-quote-text::before,
+.brag-quote-text::after {
+    content: none;
+}
+
+.quote-card::after,
+.brag-quote::after {
+    content: "”";
+    position: absolute;
+    right: 16px;
+    bottom: -34px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 88px;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+/* closing mark sits at the end of the quote text, not over the attribution */
+.quote-card::after,
+.brag-quote::after {
+    content: none;
+}
+
+.quote-card blockquote,
+.brag-quote-text {
+    padding-bottom: 34px;
+}
+
+.quote-card blockquote::after,
+.brag-quote-text::after {
+    content: "”";
+    position: absolute;
+    right: 0;
+    bottom: -22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 88px;
+    font-style: normal;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.14;
+    pointer-events: none;
+}
