@@ -4615,9 +4615,6 @@ a.recognition-card:focus-visible .recognition-title,
     height: 220px;
 }
 
-.brag-award .recognition-strip {
-    margin-bottom: 20px;
-}
 
 /* medium screens: pictures above the text so the text isn't squeezed */
 @media (max-width: 1024px) {
@@ -4631,6 +4628,24 @@ a.recognition-card:focus-visible .recognition-title,
 @media (max-width: 768px) {
     .recognition-strip img,
     .recognition-strip--large img {
-        height: 200px;
+        height: 170px;
+    }
+
+    /* I brag on phones: the pictures already say "award", so no trophy
+       circle - the text gets the full width */
+    .brag-award {
+        gap: 14px;
+    }
+
+    .brag-award-icon {
+        display: none;
+    }
+
+    .brag-award-title {
+        font-size: 18px;
+    }
+
+    .brag-award .recognition-note {
+        margin: 4px 0 0;
     }
 }
