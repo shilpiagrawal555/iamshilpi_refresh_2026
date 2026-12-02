@@ -6153,3 +6153,86 @@ a.recognition-card:focus-visible .recognition-title,
     outline: 2px solid var(--accent);
     outline-offset: -3px;
 }
+
+/* ==== I build stuff revisions (3 Dec 2026) ==== */
+/* one medium-size picture, centred */
+.item-full-content .image-group--medium .image-group-row {
+    display: flex;
+    justify-content: center;
+}
+
+.item-full-content .image-group--medium img {
+    width: min(100%, 360px);
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+/* a phone screen recording, shown tall and centred */
+.item-full-content .image-group--phone-video .image-group-row {
+    display: flex;
+    justify-content: center;
+}
+
+.item-full-content .image-group--phone-video video {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+    border-radius: 22px;
+    border: 6px solid #1d1d1f;
+    background: #000;
+}
+
+/* photo carousel (e.g. ShareChat photos): equal-height photos, captions under */
+.item-full-content .image-carousel--photos .image-carousel-item {
+    width: 320px;
+}
+
+.item-full-content .image-carousel--photos .image-carousel-item img {
+    height: 260px;
+    object-fit: cover;
+    background: #f3f3f3;
+    border: 0;
+}
+
+.item-full-content .image-carousel figcaption {
+    margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+    .item-full-content .image-carousel--photos .image-carousel-item {
+        width: 80%;
+    }
+
+    .item-full-content .image-carousel--photos .image-carousel-item img {
+        height: 220px;
+    }
+}
+
+/* long sideways rows never widen the article (phones) */
+.content-viewer,
+.article-tile,
+.item-content,
+.item-full-content,
+.item-full-content figure {
+    min-width: 0;
+}
+
+.item-full-content .image-carousel-row {
+    max-width: 100%;
+}
+
+/* the content column may never grow wider than the screen because of a long row inside */
+.main-content.content-view {
+    grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.main-content.content-view .content-area {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .main-content.content-view {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

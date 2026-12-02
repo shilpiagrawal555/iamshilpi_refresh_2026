@@ -11,6 +11,12 @@
 <h2>A billion push notifications a day</h2>
 <p>A lot of the projects below were built with Android, iOS and backend developers and QA, sometimes with data scientists, designers, product analyst, APM, and in a lot of them, the Content Operations team.</p>
 <p><strong>The core funnel:</strong> notification triggered → delivered → clicked → value &amp; retention</p>
+<figure class="image-group image-group--full">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/sharechat-notification-funnel.png" alt="The journey of a push notification: triggered, delivered, clicked, value and retention, with the main levers at each step" loading="lazy">
+    </div>
+    <figcaption>the notification funnel: triggered → delivered → clicked → value &amp; retention, with the main levers at each step</figcaption>
+</figure>
 <p><strong>The challenges at each step of the funnel:</strong></p>
 <ul>
     <li><strong>Trigger:</strong> how many notifications to send to which users (inactive users, active users, creators and other cohorts), at what time of day, and with what content, personalising all of it.</li>
@@ -22,7 +28,7 @@
 <h3>Project: Trending News notifications</h3>
 <p><strong>The hunch:</strong> We analysed the whole funnel and concluded that CTR was the real bottleneck. Most of our users didn’t get news from newspapers or Google News, so a notification that brought them the news would actually be relevant to them, and probably increase CTR.</p>
 <p><strong>Start simple:</strong> instead of building anything new, we took the trending tags already curated on the home page and sent the top 4, as they were, in place of a low-performing notification. We ran the A/B test at 5%. Once the novelty wore off, CTR held more than 1pp higher, so we rolled it out from 5% to 10%, 20% and then 100%.</p>
-<p><strong>Then personalise:</strong> Time to double down on this new type of notification. We wrote the requirements for a personalised version: rank stories by how big they were (trend score, if it is absolute breaking news, it will have a very high trend score, for example, demonetisation), and how relevant they were to each user (if a user is interested in sports, they might get FIFA news, vs being interested in entertainment might get them the TV shows they like), cap news notifications per day, never repeat a tag the user had already seen, and send in the user’s language. Engineers and ML scientists built it on these two signals: trend score and tag affinity. We tested 4 weightings, then the UI, send times, and a sticky version.</p>
+<p><strong>Then personalise:</strong> we wrote the requirements for a personalised version, ranked on two signals: how big a story was (trend score; breaking news like demonetisation scores very high) and how relevant it was to each user (tag affinity: a sports fan gets FIFA news, an entertainment fan gets their TV shows). We capped news notifications per day, never repeated a tag and sent them in the user’s language. Engineers and ML scientists built it, and we tested 4 weightings, the UI, send times and a sticky version.</p>
 <figure class="image-group image-group--3">
     <div class="image-group-row">
         <img src="content/build/media/sharechat-trending-news-notification.png" alt="The Trending Now on ShareChat notification design" loading="lazy">
@@ -40,10 +46,13 @@
 <p><strong>The problem</strong>: if notifications annoyed you, the only real option was to turn them all off, and in-app notifications were hard to find once you had seen them.</p>
 <p><strong>Why it was a hard sell:</strong> only about 1% of users ever open settings and &lt;10% visit the notification bell icon within the app, so it would never move DAU. We built it anyway, because a system built for a metric doesn’t work unless it makes room for the few who don’t contribute to it.</p>
 <p><strong>What we did:</strong> rebuilt the in-app notification window and the settings, so people could mute, turn off or find notifications selectively. We also added a way to give feedback on each notification directly from that screen.</p>
-<div class="article-gallery gallery-screens">
-    <img src="content/build/media/sharechat-notification-settings.jpg" alt="ShareChat's Notification Settings screen: mute, plus separate switches for likes, shares, saves, views, followers, comments, mentions and chat" loading="lazy">
-    <img src="content/build/media/sharechat-notification-window.jpg" alt="ShareChat's Notifications window with tabs for All, News, Interactions, Comments and Followers" loading="lazy">
-</div>
+<figure class="image-group image-group--2">
+    <div class="image-group-row">
+        <img src="content/build/media/sharechat-notification-settings.jpg" alt="ShareChat's Notification Settings screen: mute, plus separate switches for likes, shares, saves, views, followers, comments, mentions and chat" loading="lazy">
+        <img src="content/build/media/sharechat-notification-window.jpg" alt="ShareChat's Notifications window with tabs for All, News, Interactions, Comments and Followers" loading="lazy">
+    </div>
+    <figcaption>notification settings, where people can mute or turn off each type; the rebuilt in-app notification window</figcaption>
+</figure>
 <p><strong>A tough scoping call:</strong> while redesigning the notification bell and settings screen, we had to decide whether to do what Instagram and Facebook do: club multiple notifications of the same type together, and keep notifications after logging out and back in. So far, we had been populating this screen with cached data. This would mean a network call and storing a number of notifications for every user in a database. We kept it out of scope based on:</p>
 <ul>
     <li>data on the number of users who re-logged in and visited the bell icon</li>
@@ -62,7 +71,7 @@
 </figure>
 
 <h3>Project: Bringing scheduled notifications in-house</h3>
-<p><strong>The problem:</strong> our content operations team of 50+ scheduled targeted notifications through an expensive third-party tool.</p>
+<p><strong>The problem:</strong> our content operations team scheduled targeted notifications through an expensive third-party tool.</p>
 <p><strong>What we did:</strong> we built the same scheduling into an internal webhook tool, and I trained the content operations team to use it.</p>
 <p><strong>Outcome:</strong> a big yearly saving, and full control over our own notifications. Separately, I made the case for adopting a delivery vendor’s APIs, which improved delivery rates.</p>
 
@@ -90,12 +99,35 @@
 <p><strong>Dashboards leadership relied on</strong>: a “healthy tags” dashboard tracking the depth and breadth of content, which the cofounder checked daily, and an OCR-based dashboard that found sales posts on the platform, used when ShareChat was evaluating an acquisition.</p>
 
 <h2>Photos</h2>
-<div class="photo-gallery">
-    <figure><img src="content/build/media/sharechat-with-team.jpg" alt="With fellow BITSians at ShareChat, 2019" loading="lazy"><figcaption>With fellow BITSians at ShareChat, 2019.</figcaption></figure>
-    <figure><img src="content/build/media/sharechat-meetup-auto-frame.jpg" alt="At the ShareChat creator meetup in Hyderabad, Feb 2020" loading="lazy"><figcaption>At our creator meetup in Hyderabad, Feb 2020. We called these creators Champions.</figcaption></figure>
-    <figure><img src="content/build/media/sharechat-creator-meetup-feb2020.jpg" alt="Group photo with the Champions at the creator meetup" loading="lazy"><figcaption>With the Champions at the same meetup.</figcaption></figure>
-    <figure><img src="content/build/media/sharechat-event-booth.jpeg" alt="At the ShareChat booth at a Future of Work event in Bengaluru" loading="lazy"><figcaption>Manning the ShareChat booth at a Future of Work event in Bengaluru.</figcaption></figure>
-    <figure><img src="content/build/media/sharechat-cake-aug2021.jpg" alt="Birthday cake from the ShareChat team, Aug 2021" loading="lazy"><figcaption>My birthday cake from the ShareChat team, Aug 2021.</figcaption></figure>
-    <figure><img src="content/build/media/sharechat-jack-dorsey-townhall.jpg" alt="ShareChat's virtual town hall with Jack Dorsey" loading="lazy"><figcaption>When Jack Dorsey joined our virtual town hall after Twitter invested in ShareChat, I asked him what he thought social media does to mental health. As I remember it, he said it was still early to know.</figcaption></figure>
-    <figure><img src="content/build/media/moj-madhouse.jpg" alt="At the Moj Madhouse, spring 2021" loading="lazy"><figcaption>At the Moj Madhouse, spring 2021.</figcaption></figure>
-</div>
+<figure class="image-group image-carousel image-carousel--photos">
+    <div class="image-carousel-row" tabindex="0" aria-label="Photos: scroll sideways">
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/sharechat-with-team.jpg" alt="With fellow BITSians at ShareChat, 2019" loading="lazy">
+            <span class="image-carousel-caption">With fellow BITSians at ShareChat, 2019.</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/sharechat-meetup-auto-frame.jpg" alt="At the ShareChat creator meetup in Hyderabad, Feb 2020" loading="lazy">
+            <span class="image-carousel-caption">At our creator meetup in Hyderabad, Feb 2020. We called these creators Champions.</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/sharechat-creator-meetup-feb2020.jpg" alt="Group photo with the Champions at the creator meetup" loading="lazy">
+            <span class="image-carousel-caption">With the Champions at the same meetup.</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/sharechat-event-booth.jpeg" alt="At the ShareChat booth at a Future of Work event in Bengaluru" loading="lazy">
+            <span class="image-carousel-caption">Manning the ShareChat booth at a Future of Work event in Bengaluru.</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/sharechat-cake-aug2021.jpg" alt="Birthday cake from the ShareChat team, Aug 2021" loading="lazy">
+            <span class="image-carousel-caption">My birthday cake from the ShareChat team, Aug 2021.</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/sharechat-jack-dorsey-townhall.jpg" alt="ShareChat's virtual town hall with Jack Dorsey" loading="lazy">
+            <span class="image-carousel-caption">When Jack Dorsey joined our virtual town hall after Twitter invested in ShareChat, I asked him what he thought social media does to mental health. As I remember it, he said it was still early to know.</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/moj-madhouse.jpg" alt="At the Moj Madhouse, spring 2021" loading="lazy">
+            <span class="image-carousel-caption">At the Moj Madhouse, spring 2021.</span>
+        </div>
+    </div>
+</figure>

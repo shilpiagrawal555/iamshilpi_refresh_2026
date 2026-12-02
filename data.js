@@ -195,7 +195,7 @@ const contentData = {
             outcome: "My first product job: helping a career platform used by 200+ universities",
             slug: "vmock",
             file: "content/build/vmock.html",
-            thumbnail: ""   // no hero image in the content file
+            thumbnail: "content/build/media/vmock-career-center-1.png"   // the hero image; card picture on the I build stuff list
         },
         {
             featured: false,
@@ -216,6 +216,16 @@ const contentData = {
             slug: "wall-of-appreciation",
             file: "content/build/wall-of-appreciation.html",
             thumbnail: "content/build/media/woa-home.jpg"
+        },
+        {
+            featured: false,
+            title: "CraveCheck",
+            company: "Side project",
+            years: "2026",
+            outcome: "A pause before you order food on impulse: open Swiggy and first see a dish you could make at home.",
+            slug: "cravecheck",
+            file: "content/build/cravecheck.html",
+            thumbnail: "content/build/media/cravecheck-card.jpg"   // a still of the barrier screen from the demo video
         }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.

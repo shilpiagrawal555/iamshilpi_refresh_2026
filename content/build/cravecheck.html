@@ -1,0 +1,32 @@
+<!-- content/build/cravecheck.html (from the "I build stuff - revise here" Google Doc, 3 Dec 2026) -->
+
+<p class="item-subtitle">Designer and builder · 2026 · in development</p>
+
+<p>An iPhone app that puts a short pause in front of Swiggy. Before the app opens, you see a dish you could cook at home, how long it takes and how to make it, and then you decide.</p>
+<p><strong>The problem:</strong> ordering food is one tap away, and often it’s a craving, not hunger. I wanted a barrier like the app one sec, but one that shows you something better to do: a meal you could make yourself.</p>
+
+<h3>How it works</h3>
+<p>Set it up once with a ready-made Shortcut. When you open Swiggy, it asks “Are you ordering food?”, and “No” lets you straight through to groceries. An optional check asks how you feel: hungry, stressed or bored. Then comes the barrier: swipeable dish cards with a photo, cooking time, ingredients and steps. “Open Swiggy” counts down from 10 seconds, and after that the barrier stays off for 5 minutes.</p>
+<figure class="image-group image-group--phone-video">
+    <div class="image-group-row">
+        <video src="content/build/media/cravecheck-demo.mp4" poster="content/build/media/cravecheck-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: 'Are you ordering food in Swiggy?', then 'What's driving this order?', then the Pause barrier with an avocado toast card and a countdown"></video>
+    </div>
+    <figcaption>the current version: “Are you ordering food?”, then the emotion check, then the barrier with dish cards and the countdown</figcaption>
+</figure>
+
+<h3>Small decisions</h3>
+<p><strong>One setup step:</strong> Apple doesn’t let apps install automations, so I got setup down to one “Run Shortcut” step. My first Shortcut, with If/Else steps, was too complicated, and one sec is much easier.</p>
+<p><strong>Ask first:</strong> Swiggy is a super app, so one question lets people through to groceries without a lecture.</p>
+<p><strong>Photos first, familiar dishes:</strong> a big, good photo is the centre of each card, and only well-known dishes, not ones people have to look up.</p>
+<p><strong>A way out:</strong> in the first version, tapping Continue reopened the barrier, in a loop. A 5-minute skip window fixed it.</p>
+
+<h3>From first build to now</h3>
+<p>I built the first version in Cursor in April 2026, then moved to Claude Code. Five dish cards became one swipe card, then a carousel with search and nutrition. Photos that didn’t match the dish (an “avocado toast” card showing French toast) taught me to pick them myself.</p>
+<figure class="image-group image-group--pair">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/cravecheck-first-barrier.jpg" alt="The first barrier, April 2026: an 'Avocado smash toast' card showing a photo of French toast" loading="lazy">
+        <img class="zoomable" src="content/build/media/cravecheck-early-layout.jpg" alt="An early barrier layout where the card ran off the screen" loading="lazy">
+    </div>
+    <figcaption>the first barrier, April 2026: an “avocado smash toast” card showing French toast; an early layout that broke</figcaption>
+</figure>
+<p><strong>Status:</strong> in development, not on the App Store yet. Android is next.</p>
