@@ -944,7 +944,7 @@ function renderHomeBelow() {
     if (quotes.length) {
         blocks.push(`
             <section class="home-block" aria-labelledby="homeQuotesHeading">
-                <h2 class="home-block-heading" id="homeQuotesHeading">What people say <a class="home-block-more" href="#brag">· see all →</a></h2>
+                <div class="home-block-head"><h2 class="home-block-heading" id="homeQuotesHeading">What people say</h2><a class="home-block-more" href="#brag">More in I brag →</a></div>
                 <div class="quote-grid quote-grid--${quotes.length}">${quotes.map(({ item, index }) =>
                     cardHTML(item, { category: 'brag', index, variant: 'quote' })).join('')}</div>
             </section>

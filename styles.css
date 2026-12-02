@@ -4720,3 +4720,56 @@ a.recognition-card:focus-visible .recognition-title,
         font-size: 21px;
     }
 }
+
+/* ==== Home: quieter links (no repeated "see all") ====
+   Off the clock: the whole photo card is the link, so its caption is just
+   "🎨 I paint" with a small arrow on the right.
+   What people say: one "More in I brag →" link, right-aligned on the heading row. */
+.photo-strip .photo-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+}
+
+.photo-label {
+    min-width: 0;
+}
+
+.photo-arrow {
+    flex-shrink: 0;
+    color: #999;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .photo-strip .photo-card:hover .photo-arrow {
+        color: var(--accent);
+        transform: translateX(3px);
+    }
+}
+
+.photo-strip .photo-card:focus-visible .photo-arrow {
+    color: var(--accent);
+}
+
+.home-block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 20px;
+}
+
+.home-block-head .home-block-heading {
+    margin: 0;
+}
+
+.home-block-head .home-block-more {
+    margin-left: 0;
+    font-size: 14px;
+    font-weight: 500;
+}

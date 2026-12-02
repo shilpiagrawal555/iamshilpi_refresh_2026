@@ -134,7 +134,7 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
             return `
             <a class="photo-card" href="#${category}">
                 ${img}
-                <span class="photo-caption">${label} · <span class="photo-see-all">see all →</span></span>
+                <span class="photo-caption"><span class="photo-label">${label}</span><span class="photo-arrow" aria-hidden="true">→</span></span>
                 ${item.description ? `<span class="photo-description">${item.description}</span>` : ''}
             </a>`;
         }
