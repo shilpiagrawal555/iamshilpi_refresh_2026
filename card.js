@@ -196,6 +196,7 @@ function sectionCardsHTML(category, items) {
     if (category === 'paint' && typeof paintings !== 'undefined') return paintingsHTML();
     if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatchHTML();
     if (category === 'comedy' && typeof standup !== 'undefined') return standupHTML();
+    if (category === 'dance' && typeof dance !== 'undefined') return danceHTML();
     const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
     const featuredCount = entries.filter(({ item }) => item.featured).length;
     const showBadge = featuredCount > 0 && featuredCount < entries.length;
@@ -216,6 +217,7 @@ function visibleCount(category) {
     if (category === 'paint' && typeof paintings !== 'undefined') return paintings.length;
     if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatch.sections.length;
     if (category === 'comedy' && typeof standup !== 'undefined') return 1;
+    if (category === 'dance' && typeof dance !== 'undefined') return 1;
     return (contentData[category] || []).filter(isVisibleItem).length;
 }
 
@@ -357,3 +359,37 @@ document.addEventListener('click', e => {
     img.alt = btn.querySelector('img')?.alt || '';
     dlg.showModal();
 });
+
+
+// I dance page: YouTube performances (first one large, the rest side by
+// side), then the reels as a grid of portrait videos that play on the page.
+function danceHTML() {
+    const yt = (dance.youtube || []).filter(v => v.id);
+    const reels = dance.reels || [];
+    const ytHTML = yt.map(v => `
+        <figure class="dance-video">
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${escapeAttr(v.caption || 'Shilpi dancing')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+            ${v.caption ? `<figcaption>${v.caption}</figcaption>` : ''}
+        </figure>`).join('');
+    const reelHTML = reels.map(name => `
+        <video class="dance-reel" src="${danceFolder}${name}.mp4" poster="${danceFolder}${name}.jpg" controls playsinline preload="none" aria-label="Dance reel"></video>`).join('');
+    return `
+        <div class="standup">
+            ${yt.length ? `
+            <section class="rw-section">
+                <h2 class="rw-heading">On stage</h2>
+                <div class="dance-videos">${ytHTML}</div>
+            </section>` : ''}
+            ${reels.length ? `
+            <section class="rw-section">
+                <h2 class="rw-heading">Reels</h2>
+                <div class="dance-reels">${reelHTML}</div>
+            </section>` : ''}
+        </div>`;
+}
+
+// Only one reel plays at a time
+document.addEventListener('play', e => {
+    if (!e.target.matches || !e.target.matches('video.dance-reel')) return;
+    document.querySelectorAll('video.dance-reel').forEach(v => { if (v !== e.target) v.pause(); });
+}, true);

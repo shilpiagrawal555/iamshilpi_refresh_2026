@@ -3841,3 +3841,51 @@ a.recognition-card:focus-visible .recognition-title,
         transform: none;
     }
 }
+
+
+/* ==== I dance: YouTube performances, then reels ==== */
+.dance-videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px var(--tile-gap);
+}
+
+.dance-video {
+    margin: 0;
+}
+
+.dance-video:first-child {
+    grid-column: 1 / -1;          /* the first performance large */
+}
+
+.dance-video figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #666;
+}
+
+.dance-reels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.dance-reel {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #111;
+}
+
+@media (max-width: 768px) {
+    .dance-videos {
+        grid-template-columns: 1fr;
+    }
+
+    .dance-reels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

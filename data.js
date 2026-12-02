@@ -351,6 +351,32 @@ const paintings = [
 const paintingsFolder = "content/paint/media/";
 
 
+// I dance page: YouTube performances on top, then the reels (from the
+// "Instagram Reels" Google Photos album), played on the page. No cards.
+// youtube: video ID + caption. reels: file names in content/dance/media/
+// (each has a .mp4 and a .jpg poster).
+const dance = {
+    youtube: [
+        { id: "LN49Ify5CYw", caption: "Inbloom 2014, BITS Pilani: Pehla Pehla Pyaar" },
+        { id: "YUSnTb7psQw", caption: "Marudhara Nite 2014, BITS Pilani: Nache Gori and Rangilo Chang Rasiya" },
+        { id: "o-eAR6rYEqU", caption: "Rajasthani folk dance to Chaudhary by Mame Khan" }
+    ],
+    reels: [
+        "dance-reel-01",
+        "dance-reel-02",
+        "dance-reel-03",
+        "dance-reel-04",
+        "dance-reel-05",
+        "dance-reel-06",
+        "dance-reel-07",
+        "dance-reel-08",
+        "dance-reel-09",
+        "dance-reel-10",
+        "dance-reel-11"
+    ]
+};
+const danceFolder = "content/dance/media/";
+
 // I do standup comedy page (from "standup.docx"): intro, video with a photo
 // strip under it, the story, then a link to the LinkedIn post. No cards.
 // Leave a video "" to hide it; captions "" are skipped.
