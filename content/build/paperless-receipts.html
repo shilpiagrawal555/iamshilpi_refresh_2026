@@ -1,0 +1,153 @@
+<!-- content/build/paperless-receipts.html (revised by Shilpi in the "I build stuff - revise here" Google Doc, 2 Dec 2026; client name kept out)
+     Pictures marked class="zoomable" open full size on click. Layouts:
+     image-group--full  = one picture, full width
+     image-group--stack = pictures one under the other, each full width
+     image-scroll       = a tall screen shown big in a frame you can scroll
+     image-carousel     = a sideways-scrolling row (swipe / ‹ › buttons) -->
+
+<p class="item-subtitle item-subtitle--strong">Product Manager (freelance) · 2023</p>
+
+<h3>Business Context</h3>
+<p>The startup is a Dubai-based fintech that replaces paper receipts with e-receipts. Not only is this good for the environment and in alignment with Dubai’s goal to go completely paperless, this also adds value to customers and merchants. It provides an app for customers where they can track their spendings and patterns in it. Also valuable for merchants to see patterns, offer discounts to repeat customers, and identify their spending patterns.</p>
+<p>I freelanced as a product manager for the MVP. I wrote the product requirements for both sides, the consumer app and the merchant portal, with wireframes for each screen and PRD.</p>
+
+<h3>Status Quo : Offline papered workflow</h3>
+<p>Currently the POS machines have a workflow : When the customer carries transactions, the receipt is printed on a paper. Merchants have POS software, for example Oracle MICROS, LS Retail or Foodics. So the merchants have a copy of this receipt on their software. The flow looks like below :</p>
+<figure class="image-group image-group--full">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-pos-flow.png" alt="What happens at the point of sale today: the customer pays, the POS software prints a paper receipt, and the merchant keeps a copy" loading="lazy">
+    </div>
+    <figcaption>flow of what happens at the point of sales or POS</figcaption>
+</figure>
+
+<h3>New paperless workflow</h3>
+<p>When you pay at a store, you get an option to go paperless. If you choose that option, the receipt reaches you on WhatsApp (or SMS or both), and each such receipt is in the app, where you can find it again, track warranties and see when a return window is closing. The app MVP also enables some analytics of spending habits and patterns.</p>
+
+<h3>High-level Screens / Scope for Customer App</h3>
+<figure class="image-group image-carousel">
+    <div class="image-carousel-row" tabindex="0" aria-label="MVP scope diagrams: scroll sideways">
+        <div class="image-carousel-item image-carousel-item--wide">
+            <img class="zoomable" src="content/build/media/receipts-scope-web.png" alt="Scope of the consumer web app: onboarding, home screen, individual receipt screen, notifications, profile and settings" loading="lazy">
+            <span class="image-carousel-caption">consumer web app</span>
+        </div>
+        <div class="image-carousel-item image-carousel-item--wide">
+            <img class="zoomable" src="content/build/media/receipts-scope-mobile.png" alt="Scope of the consumer Android and iOS app: the same screens plus spend analysis" loading="lazy">
+            <span class="image-carousel-caption">consumer Android and iOS app</span>
+        </div>
+    </div>
+</figure>
+
+<h3>Customer App - Selected Details</h3>
+<p><strong>Defined Customer Touchpoints</strong>: As soon as a customer transacts, they get a WhatsApp message, falling back to SMS, so nobody has to download anything to get their receipt. Each message has 2 links: one to see and download the receipt, and one to download the app. The WhatsApp message also shows the date, total and bill number.</p>
+<figure class="image-group image-group--stack image-group--narrow">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-sms.png" alt="The SMS a shopper gets, with a link to the receipt and a link to download the app" loading="lazy">
+        <img class="zoomable" src="content/build/media/receipts-whatsapp.png" alt="The WhatsApp message a shopper gets, with the date, total, bill number, a link to the receipt and a link to the app" loading="lazy">
+    </div>
+    <figcaption>For SMS, For WhatsApp</figcaption>
+</figure>
+
+<h4>Customer Onboarding <span class="h-note">(same for Web/Android/iOS)</span></h4>
+<figure class="image-group image-group--tall">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-onboarding-flow.png" alt="The customer onboarding journey: phone number, OTP, details, with the normal case and edge cases" loading="lazy">
+    </div>
+    <figcaption>Onboarding journey, flows, screens, normal case and edge case</figcaption>
+</figure>
+
+<h4>Customer Home Screen <span class="h-note">(same for Web/Android/iOS)</span></h4>
+<p>Defined the top delight element (congrats for contributing positively to environment - how many trees you saved), clickable tiles, download option for receipts, defined sorting fields and recommended algorithm: <em>All warranties, returns , etc., higher in order. Also, desc sorted by price of item/bill total. Second level sort by date.</em>, keyword search on which fields, filter tabs that stay visible even when empty (Active warranty, Exchange/Return window open, Free Services Available, 100 AED+), and filters for category, bill price range, item price range, purchase timeline and number of items.</p>
+<figure class="image-group image-group--tall">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-home-screen.png" alt="Consumer home screen: 'you've saved trees' delight banner, search, sorting, filter tabs and receipt tiles with warranty and return badges" loading="lazy">
+    </div>
+    <figcaption>Home screen: delight banner, receipt tiles, sorting, search, filter tabs and filters</figcaption>
+</figure>
+
+<h4>Customer Individual Receipt Screen <span class="h-note">(same for Web/Android/iOS)</span></h4>
+<p>Defined the receipt screen around the information merchants already print on their bills, so it can evolve as we onboard more merchants. Used existing e-bill pages from large UAE retail groups as inspiration for web.</p>
+<figure class="image-group image-group--tall">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-receipt-screen.png" alt="Individual receipt screen wireframe, with notes on what each part shows: merchant details, items, totals, warranty and return windows" loading="lazy">
+    </div>
+    <figcaption>Individual receipt screen, with notes on what each part shows</figcaption>
+</figure>
+
+<h4>Customer Profile &amp; Settings <span class="h-note">(same for Web/Android/iOS)</span></h4>
+<p>Defined the profile and settings screens. Settings, like terms &amp; conditions and the delight link, open in web view.</p>
+<figure class="image-group image-group--pair">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-profile.png" alt="Profile screen: photo upload, name, phone number, date of birth, gender and location" loading="lazy">
+        <img class="zoomable" src="content/build/media/receipts-settings-screen.png" alt="Settings screen: notification settings, privacy and security, about the app" loading="lazy">
+    </div>
+    <figcaption>Profile; Settings</figcaption>
+</figure>
+
+<h4>Notifications <span class="h-note">(same for Web/Android/iOS)</span></h4>
+<p>Defined the two notifications to start with, both redirecting to the individual receipt screen: when a new e-receipt is published (<em>“You’ve a new e-receipt from &lt;Store&gt;. Check to see”</em>), and when many products on a receipt reach the end of their exchange/return window within a day (<em>“Your &lt;Store&gt; exchange/return window is closing soon. Check to see”</em>). Plus a screen to show all notifications.</p>
+<figure class="image-group image-group--single">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-notifications-screen.png" alt="All notifications screen with the two notification types" loading="lazy">
+    </div>
+    <figcaption>All notifications screen</figcaption>
+</figure>
+
+<h4>Spend Analysis <span class="h-note">(Android and iOS only)</span></h4>
+<p>Kept it to a category-level pie chart for the MVP. Actionable insights for consumers went on the 2024 roadmap.</p>
+<figure class="image-group image-group--single">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-spend-pie.png" alt="Spend analysis: a pie chart of spending by category, by week, month or year" loading="lazy">
+    </div>
+    <figcaption>Category-level spend pie chart</figcaption>
+</figure>
+
+<h3>Merchant Portal - Selected Details</h3>
+<h4>Merchant Onboarding</h4>
+<p>Defined sign-up and login, and the edge case where the same business license has already been used with a different email or phone number.</p>
+<figure class="image-group image-carousel">
+    <div class="image-carousel-row" tabindex="0" aria-label="Merchant onboarding screens: scroll sideways">
+        <div class="image-carousel-item image-carousel-item--wide">
+            <img class="zoomable" src="content/build/media/receipts-merchant-signup.png" alt="Merchant sign-up and login flow, including OTP and Google sign-in" loading="lazy">
+            <span class="image-carousel-caption">Sign-up and login flow, including OTP and Google sign-in</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/receipts-merchant-license.png" alt="What a merchant sees if their business license is already registered: ask admin for access, or forgot email, phone number or password" loading="lazy">
+            <span class="image-carousel-caption">what a merchant sees if their business license is already registered</span>
+        </div>
+    </div>
+</figure>
+
+<h4>Merchant Home - Workspaces</h4>
+<p><strong>A dashboard before the data:</strong> a new merchant can’t see much until their POS is integrated and a week of data has come in. So the portal opens on a sample (demo) workspace with realistic data, with a red dot on the “workspaces” icon until their own data is ready. Merchants can switch between the sample and their own workspace, and if their own one has no data yet, a popup tells them why and what to do.</p>
+<figure class="image-group image-carousel">
+    <div class="image-carousel-row" tabindex="0" aria-label="Merchant workspace screens: scroll sideways">
+        <div class="image-carousel-item image-carousel-item--wide">
+            <img class="zoomable" src="content/build/media/receipts-merchant-dashboard.jpg" alt="The merchant dashboard on the sample workspace, with a red dot on the workspaces icon" loading="lazy">
+            <span class="image-carousel-caption">Sample workspace opens by default, with a red dot on the workspaces icon</span>
+        </div>
+        <div class="image-carousel-item image-carousel-item--wide">
+            <img class="zoomable" src="content/build/media/receipts-merchant-sample-banner.png" alt="A banner on the dashboard: you're viewing a sample workspace, click here to see your own" loading="lazy">
+            <span class="image-carousel-caption">banner saying you’re viewing the sample workspace</span>
+        </div>
+        <div class="image-carousel-item">
+            <img class="zoomable" src="content/build/media/receipts-merchant-switch.png" alt="Switching from the sample workspace to your own workspace" loading="lazy">
+            <span class="image-carousel-caption">switching to your own workspace</span>
+        </div>
+        <div class="image-carousel-item image-carousel-item--wide">
+            <img class="zoomable" src="content/build/media/receipts-merchant-empty.jpg" alt="The popup a merchant sees when their own workspace has no data yet" loading="lazy">
+            <span class="image-carousel-caption">popup when your own workspace has no data yet</span>
+        </div>
+    </div>
+</figure>
+
+<h4>Merchant Settings &amp; Permissions</h4>
+<p>Defined merchant settings. For the MVP, only the startup can approve merchant details; all merchant users are “Admin” and can request a change of details.</p>
+<figure class="image-group image-group--tall">
+    <div class="image-group-row">
+        <img class="zoomable" src="content/build/media/receipts-merchant-settings.png" alt="Merchant settings: your details, business details, return and exchange policies, team members and the invite popup" loading="lazy">
+    </div>
+    <figcaption>Merchant settings: your details, business details, return and exchange policies, team members and the invite popup</figcaption>
+</figure>
+
+<h3>The hard part: getting merchants on board</h3>
+<p>E-receipts only work if merchants switch them on at the till, and that means a POS integration and a change in how their staff check people out. Even with merchants interested, there was a lot of inertia. That is why so much of the MVP was about making the first step easy: no app download for shoppers, and a sample workspace so merchants could see the value before their own data arrived. Next on the roadmap were offers and discounts, and actionable insights for shoppers and merchants. The company’s website is no longer up, so I don’t know where it went from there.</p>

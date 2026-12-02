@@ -142,9 +142,9 @@ const contentData = {
             company: "FinTech Startup",
             years: "2023",
             outcome: "Designed MVP and wireframes for a Dubai based fintech startup consolidating receipts digitally and merchant portal.",
-            slug: "the startup",
-            file: "content/build/the startup.html",
-            thumbnail: "content/build/media/the startup-home.jpg"
+            slug: "paperless-receipts",
+            file: "content/build/paperless-receipts.html",
+            thumbnail: "content/build/media/receipts-home.jpg"
         },
         {
             featured: true,
