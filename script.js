@@ -921,8 +921,10 @@ window.addEventListener('resize', () => {
 sidebarButtons.forEach(button => {
     button.addEventListener('click', () => {
         const category = button.getAttribute('data-category');
-        // Toggle: clicking the currently active category goes back home
-        goTo(currentCategory === category ? '' : category);
+        // Always opens that section's list. Already on that list -> back to its top.
+        const onList = location.hash.slice(1) === category;
+        if (onList) window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        else goTo(category);
     });
 });
 
@@ -1101,10 +1103,18 @@ function renderHomeBelow() {
 function renderHomeWork() {
     const list = document.getElementById('homeWorkList');
     if (!list) return;
-    list.innerHTML = featuredIn('build').slice(0, 3).map(({ item, index }) =>
+    list.innerHTML = featuredFirst(featuredIn('build')).slice(0, 3).map(({ item, index }) =>
         cardHTML(item, { category: 'build', index, variant: 'tile', showBadge: false, compact: true })).join('');
     hydrateThumbnails(list);
     renderFeatureCarousel();
+}
+
+// Featured projects in the order they should lead on home (strongest first);
+// anything not listed keeps its data.js order after these
+const FEATURED_ORDER = ['sharechat', 'wall-of-appreciation', 'paperless-receipts'];
+function featuredFirst(list) {
+    const rank = f => { const i = FEATURED_ORDER.indexOf(f.item.slug); return i < 0 ? 99 : i; };
+    return [...list].sort((a, b) => rank(a) - rank(b));
 }
 
 // Desktop home, left column: one card with the featured projects, hero
@@ -1112,13 +1122,13 @@ function renderHomeWork() {
 function renderFeatureCarousel() {
     const box = document.getElementById('homeFeatureCarousel');
     if (!box) return;
-    const items = featuredIn('build').slice(0, 5);
+    const items = featuredFirst(featuredIn('build')).slice(0, 5);
     if (!items.length) return;
     box.innerHTML = `
         <h2 class="feature-head">Featured work</h2>
         <div class="feature-track" tabindex="0" aria-label="Featured work: scroll sideways">${items.map(({ item, index }) => `
             <a class="feature-slide" href="${itemHref(item, index, 'build')}">
-                <span class="feature-pic"><img src="${thumbnailOf(item)}" alt="" loading="lazy"></span>
+                <span class="feature-pic"><img src="${item.featureImage || thumbnailOf(item)}" alt="" loading="lazy"></span>
                 <span class="feature-text">
                     <span class="feature-title">${item.title}</span>
                     <span class="feature-meta">${[item.company, item.years].filter(Boolean).join(' · ')}</span>
@@ -1128,12 +1138,13 @@ function renderFeatureCarousel() {
         </div>
         <button type="button" class="feature-btn feature-prev" aria-label="Previous project">‹</button>
         <button type="button" class="feature-btn feature-next" aria-label="Next project">›</button>
-        <div class="feature-dots">${items.map((_, i) => `<button type="button" class="feature-dot" data-i="${i}" aria-label="Project ${i + 1}"></button>`).join('')}</div>`;
+        <div class="feature-dots">${items.map((_, i) => `<button type="button" class="feature-dot" data-i="${i}" aria-label="Project ${i + 1}"></button>`).join('')}<span class="feature-count" aria-hidden="true">1 / ${items.length}</span></div>`;
     box.hidden = false;
     const track = box.querySelector('.feature-track');
     const update = () => {
         const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
         box.querySelectorAll('.feature-dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
+        box.querySelector('.feature-count').textContent = `${i + 1} / ${items.length}`;
         box.querySelector('.feature-prev').disabled = i <= 0;
         box.querySelector('.feature-next').disabled = i >= items.length - 1;
     };

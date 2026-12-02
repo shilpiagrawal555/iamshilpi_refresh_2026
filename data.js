@@ -143,6 +143,7 @@ const contentData = {
             years: "2023",
             outcome: "Designed MVP and wireframes for a Dubai based fintech startup consolidating receipts digitally and merchant portal.",
             slug: "paperless-receipts",
+            featureImage: "content/build/media/receipts-onboarding-flow.png",   // picture in the home "Featured work" card (cleaner than the thumbnail there)
             file: "content/build/paperless-receipts.html",
             thumbnail: "content/build/media/receipts-home.jpg"
         },
