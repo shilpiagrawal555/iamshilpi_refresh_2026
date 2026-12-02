@@ -273,7 +273,9 @@ let hintSwapTimer = null;
 // Progress is kept in memory only: survives going into sections and back,
 // but any reload / revisit starts the little game again.
 let hintStep = 0;
-let hintPos = 'pos-bottom';
+// first hint sits at the TOP: scrolling already makes the face look down,
+// so a tap at the bottom wouldn't visibly change anything
+let hintPos = 'pos-top';
 function faceHintStep() { return hintStep; }
 function faceHintPos() { return hintPos; }
 

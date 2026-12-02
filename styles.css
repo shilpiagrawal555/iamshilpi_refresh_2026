@@ -887,6 +887,7 @@ body {
 
 /* Where the pill sits - it hops between these (corners keep the face clear) */
 .face-hint.pos-bottom { left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; }
+.face-hint.pos-top { left: 50%; top: 12px; transform: translateX(-50%); width: max-content; white-space: nowrap; }
 .face-hint.pos-tl { top: 12px; left: 12px; }
 .face-hint.pos-tr { top: 12px; right: 12px; }
 .face-hint.pos-bl { bottom: 14px; left: 12px; }
