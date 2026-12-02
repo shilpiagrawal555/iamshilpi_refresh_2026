@@ -42,7 +42,7 @@ const categoryData = {
     readwatch: {
         name: "I read/watch",
         image: "images/readwatch.jpg",
-        focus: "50% 25%"
+        focus: "50% 8%"    // keep the "Shilpi" handwriting at the top in view
     },
     brag: {
         name: "I brag",
