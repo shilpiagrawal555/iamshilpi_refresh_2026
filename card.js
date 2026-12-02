@@ -264,7 +264,7 @@ function paintingsHTML() {
         }
         const shots = [
             { name: p.image, label: steps.length ? 'Finished' : '', alt: caption },
-            ...steps.map((name, i) => ({ name, label: steps.length > 1 ? `Step ${i + 1}` : 'In progress', alt: `${caption} (in progress)` })),
+            ...steps.map((name, i) => ({ name, label: 'Work in progress', alt: `${caption} (in progress)` })),
             ...(p.extra ? [{ name: p.extra.image, label: clean(p.extra.caption), alt: clean(p.extra.caption) }] : [])
         ];
         return `
