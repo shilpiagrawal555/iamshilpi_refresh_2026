@@ -4473,3 +4473,60 @@ a.recognition-card:focus-visible .recognition-title,
     margin-left: 0;
     margin-right: 0;
 }
+
+/* Recognition: Shilpi's own line about the award, in italics under the title */
+.recognition-note {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Phones: "←" on the pinned section title goes back home (big enough to tap) */
+.section-back {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .main-content.content-view .mobile-section-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .section-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-left: -8px;
+        flex-shrink: 0;
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--accent);
+        text-decoration: none;
+        border-radius: 50%;
+    }
+
+    .section-back:active {
+        background-color: rgba(0, 0, 0, 0.06);
+    }
+}
+
+/* Pinned article bar: "← I build stuff" is a proper back button, the title sits after it */
+.article-pin-back {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 8px 10px 8px 0;
+    margin: -8px 0;
+    border-right: 1px solid #e5e5e5;
+}
+
+.article-pin-title {
+    color: #666;
+    font-weight: 500;
+}

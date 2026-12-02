@@ -146,6 +146,7 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
         const text = `
                 ${item.source ? `<span class="recognition-source">${item.source}</span>` : ''}
                 <span class="recognition-title">${item.title || ''}</span>
+                ${item.note ? `<span class="recognition-note">“${item.note}”</span>` : ''}
                 ${year || external ? `<span class="recognition-year">${year}${external ? `${year ? ' ' : ''}↗` : ''}</span>` : ''}`;
         // with an image: picture beside the text (stacked on phones)
         const body = item.image
@@ -419,6 +420,7 @@ function bragHTML() {
                 <span class="brag-award-label">Recognition</span>
                 <h2 class="brag-award-title">${r.title}</h2>
                 ${r.meta ? `<span class="brag-award-meta">${r.meta}</span>` : ''}
+                ${r.note ? `<p class="recognition-note">“${r.note}”</p>` : ''}
                 ${r.link ? `<a class="standup-more" href="${escapeAttr(r.link)}" target="_blank" rel="noopener">See the list ↗</a>` : ''}
             </div>
             </div>

@@ -521,7 +521,7 @@ function renderContent(category, afterRender) {
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
-                    <div class="mobile-section-title">${categoryTitle}</div>
+                    <div class="mobile-section-title"><a class="section-back" href="#" onclick="goTo(''); return false;" aria-label="Back to home">←</a><span>${categoryTitle}</span></div>
                 ${emptySectionHTML(category)}
             `;
         } else {
@@ -529,7 +529,7 @@ function renderContent(category, afterRender) {
                     <div class="mobile-section-hero">
                         <img src="${categoryImage}" alt="${categoryName}" class="mobile-section-image" style="object-position: ${categoryFocus}" onerror="this.src='${defaultImage}'; this.alt='Profile Picture';">
                     </div>
-                    <div class="mobile-section-title">${categoryTitle}</div>
+                    <div class="mobile-section-title"><a class="section-back" href="#" onclick="goTo(''); return false;" aria-label="Back to home">←</a><span>${categoryTitle}</span></div>
                 <div class="content-items">
             `;
 
@@ -627,12 +627,7 @@ function renderContent(category, afterRender) {
         if (afterRender) afterRender();
     };
 
-    if (contentArea.scrollTop > 0) {
-        contentArea.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(finishRender, 300);
-    } else {
-        finishRender();
-    }
+    finishRender();
 }
 
 // Function to show individual item content
@@ -715,7 +710,7 @@ async function showItemContent(item, category) {
             <article class="article-tile">
                 <div class="article-pin">
                     <div class="article-pin-bar">
-                        <a class="article-pin-back" href="#${category}" aria-label="All ${getCategoryName(category)}">←</a>
+                        <a class="article-pin-back" href="#${category}">← ${getCategoryName(category)}</a>
                         <button type="button" class="article-pin-title" title="Back to top">${item.title || item.alt || item.name || ''}</button>
                     </div>
                 </div>
@@ -739,14 +734,8 @@ async function showItemContent(item, category) {
         setUpArticlePin();
     };
 
-    // If the panel is currently scrolled (browsing a long list), smooth-scroll
-    // it to top first so that motion is visible, then swap in the article.
-    if (contentArea.scrollTop > 0) {
-        contentArea.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(swapIn, 300);
-    } else {
-        swapIn();
-    }
+    swapIn();
+    contentArea.scrollTop = 0; // an article always opens at its top
 }
 
 // Pinned article title: once the big title has scrolled up out of the panel,
@@ -804,8 +793,16 @@ window.goTo = goTo;
 
 const SITE_TITLE = document.title;
 
+// Where you were in each section list, so coming back from an article
+// lands on the same spot instead of the top (or a random middle).
+const listScroll = {};
+let lastView = '';
+
 function route() {
     const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [lastCategory, lastSlug] = lastView.split('/');
+    if (lastCategory && !lastSlug) listScroll[lastCategory] = contentArea.scrollTop;
+    lastView = decodeURIComponent(location.hash.slice(1));
 
     if (!category || !categoryData[category]) {
         document.title = SITE_TITLE;
@@ -832,6 +829,14 @@ function route() {
         openItem();
     } else {
         renderContent(category);
+    }
+    if (!openItem) {
+        // back from one of this section's articles -> where you were; otherwise the top
+        const y = lastCategory === category && lastSlug ? (listScroll[category] || 0) : 0;
+        contentArea.scrollTop = y;
+        window.scrollTo(0, 0);
+        // pictures may still be loading; nudge again once the list is tall enough
+        if (y) setTimeout(() => { if (contentArea.scrollTop < y - 2) contentArea.scrollTop = y; }, 300);
     }
 }
 

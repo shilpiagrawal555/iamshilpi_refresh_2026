@@ -340,7 +340,8 @@ const contentData = {
             source: "Inc42",
             description: "Named among Inc42's 50 Coolest Women in India's Product Ecosystem.",
             url: "https://inc42.com/features/the-50-coolest-women-in-indias-product-ecosystem/",
-            image: "content/brag/media/inc42-coolest-women.jpg"   // shown on the home Recognition card
+            image: "content/brag/media/inc42-shilpi.jpg",   // shown on the home Recognition card
+            note: "For a moment, I had imposter syndrome. Then I thought: I am cool. I am a woman. And I am a Product Manager who loves building products."
         },
         {
             featured: false,
@@ -419,7 +420,8 @@ const bragPage = {
         title: "The 50 Coolest Women in India's Product Ecosystem",
         meta: "Inc42 Media · March 2021",
         link: "https://inc42.com/features/the-50-coolest-women-in-indias-product-ecosystem/",
-        image: "content/brag/media/inc42-coolest-women.jpg"
+        image: "content/brag/media/inc42-coolest-women.jpg",
+        note: "For a moment, I had imposter syndrome. Then I thought: I am cool. I am a woman. And I am a Product Manager who loves building products."
     },
     quotes: [
         {
