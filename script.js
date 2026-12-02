@@ -1156,7 +1156,7 @@ function renderFeatureCarousel() {
     const items = featuredFirst(featuredIn('build')).slice(0, 5);
     if (!items.length) return;
     box.innerHTML = `
-        <h2 class="feature-head">Featured work</h2>
+        <a class="feature-head" href="#build"><span>Featured work</span><span class="feature-head-all">See all →</span></a>
         <div class="feature-track" tabindex="0" aria-label="Featured work: scroll sideways">${items.map(({ item, index }) => `
             <a class="feature-slide" href="${itemHref(item, index, 'build')}">
                 <span class="feature-pic"><img src="${item.featureImage || thumbnailOf(item)}" alt="" loading="lazy"></span>

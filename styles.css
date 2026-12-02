@@ -6103,3 +6103,39 @@ a.recognition-card:focus-visible .recognition-title,
         display: none;   /* phones: the bar keeps just back + title; the link sits above the article */
     }
 }
+
+/* the card's top row is a link too: "Featured work · See all →" opens I build stuff */
+@media (max-width: 9999px) {
+    .feature-head {
+        display: none;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        color: #333;
+        text-decoration: none;
+    }
+}
+
+@media (min-width: 0px) {
+    .feature-carousel .feature-head {
+        display: flex;
+    }
+}
+
+.feature-head-all {
+    font-family: var(--font-body, inherit);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+@media (hover: hover) {
+    .feature-head:hover .feature-head-all {
+        text-decoration: underline;
+    }
+}
+
+.feature-head:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
