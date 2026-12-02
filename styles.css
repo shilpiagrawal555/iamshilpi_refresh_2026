@@ -4168,3 +4168,35 @@ a.recognition-card:focus-visible .recognition-title,
     font-size: 13px;
     color: #999;
 }
+
+
+/* ==== I travel: a tile per place, photos in an even grid ==== */
+.travel-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.travel-when {
+    font-size: 13px;
+    font-weight: 400;
+    color: #888;
+}
+
+.travel-photos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.travel-place .rw-text + .travel-photos {
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .travel-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

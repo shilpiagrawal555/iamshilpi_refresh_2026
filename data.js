@@ -352,6 +352,18 @@ const paintings = [
 const paintingsFolder = "content/paint/media/";
 
 
+// I travel page: one block per place (heading, when, optional line), then its
+// photos. Photos are in content/travel/media/. Captions can be added later
+// as caption: "" on a photo.
+const travel = [
+    { place: "Hong Kong", when: "Dec 2025", photos: ["hong-kong-1", "hong-kong-2", "hong-kong-3", "hong-kong-4"] },
+    { place: "San Francisco", when: "Dec 2025", photos: ["san-francisco-1", "san-francisco-2", "san-francisco-3", "san-francisco-4"] },
+    { place: "Gokarna, Karnataka", when: "Jan 2020", photos: ["gokarna-1", "gokarna-2"] },
+    { place: "Kudremukh, Karnataka", when: "Jun 2019", photos: ["kudremukh-1", "kudremukh-2"] },
+    { place: "Malaysia", when: "Dec 2018", line: "My first international trip.", photos: ["malaysia-1", "malaysia-2"] }
+];
+const travelFolder = "content/travel/media/";
+
 // I brag page (from the "Website Content" Google Doc, LinkedIn and the resume):
 // a recognition card, recommendations, then a list. Text in \`proud\` may use
 // simple HTML (links).

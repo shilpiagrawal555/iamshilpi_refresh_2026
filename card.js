@@ -204,6 +204,7 @@ function sectionCardsHTML(category, items) {
     if (category === 'comedy' && typeof standup !== 'undefined') return standupHTML();
     if (category === 'dance' && typeof dance !== 'undefined') return danceHTML();
     if (category === 'brag' && typeof bragPage !== 'undefined') return bragHTML();
+    if (category === 'travel' && typeof travel !== 'undefined') return travelHTML();
     const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
     const featuredCount = entries.filter(({ item }) => item.featured).length;
     const showBadge = featuredCount > 0 && featuredCount < entries.length;
@@ -226,6 +227,7 @@ function visibleCount(category) {
     if (category === 'comedy' && typeof standup !== 'undefined') return 1;
     if (category === 'dance' && typeof dance !== 'undefined') return 1;
     if (category === 'brag' && typeof bragPage !== 'undefined') return 1;
+    if (category === 'travel' && typeof travel !== 'undefined') return travel.length;
     return (contentData[category] || []).filter(isVisibleItem).length;
 }
 
@@ -446,4 +448,28 @@ function bragHTML() {
                 <ul class="brag-list">${proud.map(t => `<li>${t}</li>`).join('')}</ul>
             </section>` : ''}
         </div>`;
+}
+
+
+// I travel page: a white tile per place - heading, when, optional line - and
+// its photos in an even grid (click to enlarge).
+function travelHTML() {
+    return `<div class="standup">${travel.map(t => `
+        <section class="rw-section travel-place">
+            <h2 class="rw-heading travel-heading">${t.place}${t.when ? ` <span class="travel-when">${t.when}</span>` : ''}</h2>
+            ${t.line ? `<p class="rw-text">${t.line}</p>` : ''}
+            <div class="travel-photos">${(t.photos || []).map(p => {
+                const name = typeof p === 'string' ? p : p.image;
+                const cap = typeof p === 'string' ? '' : (p.caption || '').trim();
+                return `
+                <figure class="standup-photo">
+                    <button type="button" class="photo-zoom-btn" data-full="${travelFolder}${name}.jpg" aria-label="Enlarge photo: ${escapeAttr(cap || t.place)}">
+                        <img src="${travelFolder}${name}.jpg" alt="${escapeAttr(cap || `Shilpi in ${t.place}`)}" loading="lazy">
+                    </button>
+                    ${cap ? `<figcaption>${cap}</figcaption>` : ''}
+                </figure>`;
+            }).join('')}
+            </div>
+        </section>`).join('')}
+    </div>`;
 }
