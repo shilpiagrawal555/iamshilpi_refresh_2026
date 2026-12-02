@@ -456,6 +456,7 @@ function bragHTML() {
                 <span class="brag-quote-name">${q.name}</span>
                 ${q.role ? `<span class="brag-quote-role">${q.role}</span>` : ''}
                 ${q.context ? `<span class="brag-quote-context">${q.context}</span>` : ''}
+                ${q.link || b.quotesLink ? `<a class="recognition-ext" href="${escapeAttr(q.link || b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
             </figcaption>
         </figure>`).join('');
     const proud = (b.proud || []).filter(t => t && t.trim());
@@ -466,7 +467,6 @@ function bragHTML() {
             <section class="brag-quotes-block">
                 <h2 class="brag-block-heading">What people say</h2>
                 <div class="brag-quotes">${quotes}</div>
-                ${b.quotesLink ? `<a class="recognition-ext" href="${escapeAttr(b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
             </section>` : ''}
             ${proud.length ? `
             <section class="rw-section">
