@@ -445,7 +445,7 @@ function proudTileHTML(t, isPart = false) {
     const links = (t.links || []).map(l =>
         `<a class="recognition-ext" href="${escapeAttr(l.url)}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('');
     const cards = (t.cards || []).length
-        ? `${t.carousel ? '<div class="proud-carousel">' : ''}<div class="proud-cards${t.carousel ? ' proud-cards--carousel' : ''}">${t.cards.map(c => `
+        ? `${t.carousel ? '<div class="proud-carousel">' : ''}<div class="proud-cards${t.carousel ? ' proud-cards--carousel' : ''}${t.carousel === 'small' ? ' proud-cards--small' : ''}">${t.cards.map(c => `
             ${c.url ? `<a class="proud-card" href="${escapeAttr(c.url)}" target="_blank" rel="noopener">` : '<div class="proud-card">'}
                 <span class="proud-card-pic"><img src="${c.image}" alt="" loading="lazy"></span>
                 <span class="proud-card-caption">${c.caption}${c.url ? ' <span aria-hidden="true">↗</span>' : ''}</span>
@@ -457,13 +457,13 @@ function proudTileHTML(t, isPart = false) {
         ? `<div class="proud-parts proud-parts--${t.parts.length}">${t.parts.map(p => proudTileHTML(p, true)).join('')}</div>` : '';
     const body = `
         ${media && !parts ? media : ''}
-        <div class="proud-text">
+        ${t.kicker || t.title || t.text || t.quote || links ? `<div class="proud-text">
             ${t.kicker ? `<span class="proud-kicker">${t.kicker}</span>` : ''}
-            <${tag} class="proud-title">${t.title}${t.href ? ' <span class="proud-arrow" aria-hidden="true">→</span>' : ''}</${tag}>
+            ${t.title ? `<${tag} class="proud-title">${t.title}${t.href ? ' <span class="proud-arrow" aria-hidden="true">→</span>' : ''}</${tag}>` : ''}
             ${t.text ? `<p class="proud-desc">${t.text}</p>` : ''}
             ${t.quote ? `<blockquote class="proud-quote">“${t.quote}”${t.quoteBy ? `<cite>${t.quoteBy}</cite>` : ''}</blockquote>` : ''}
             ${links ? `<div class="proud-links">${links}</div>` : ''}
-        </div>
+        </div>` : ''}
         ${cards}
         ${parts}`;
     const cls = `${isPart ? 'proud-part' : 'proud-tile'}${isPart && (t.image || t.youtube || t.embed) ? ' has-media' : ''}${t.href ? ' proud-link' : ''}${(t.image || t.youtube || t.embed) && !parts ? ' has-media' : ''}`;
@@ -512,10 +512,11 @@ function bragHTML() {
                 <div class="brag-quotes">${quotes}</div>
             </section>` : ''}
             ${proud.length ? `
+            ${proud.map(t => `
             <section class="proud-block">
-                <h2 class="brag-block-heading">More things I'm proud of</h2>
-                <div class="proud-tiles">${proud.map(t => proudTileHTML(t)).join('')}</div>
-            </section>` : ''}
+                ${t.heading ? `<h2 class="brag-block-heading">${t.heading}</h2>` : ''}
+                <div class="proud-tiles">${proudTileHTML(t)}</div>
+            </section>`).join('')}` : ''}
         </div>`;
 }
 

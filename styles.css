@@ -5368,3 +5368,27 @@ a.recognition-card:focus-visible .recognition-title,
         display: none;
     }
 }
+
+/* a tile that's only a group of cards (Speaking) needs no empty text area */
+.proud-text:empty {
+    display: none;
+}
+
+/* Mentoring: posters and review cards in one row, three at a time */
+.proud-cards--carousel.proud-cards--small .proud-card {
+    flex: 0 0 calc((100% - 32px) / 3);
+}
+
+.proud-cards--carousel.proud-cards--small .proud-card-pic {
+    aspect-ratio: 4 / 5;
+}
+
+.proud-cards--small ~ .carousel-btn {
+    top: calc(50% - 24px);
+}
+
+@media (max-width: 768px) {
+    .proud-cards--carousel.proud-cards--small .proud-card {
+        flex: 0 0 72%;
+    }
+}

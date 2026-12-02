@@ -450,7 +450,8 @@ const bragPage = {
     //   parts  - smaller cards inside one tile (same fields)
     proudTiles: [
         {
-            kicker: "Research · 2017",
+            heading: "Research",
+            kicker: "Zinnov · 2017",
             title: "Sized a market nobody believed in",
             text: "Co-authored a Zinnov study on online resellers with Meesho (then pre-Series A, now public). The numbers were so big people were sceptical, and the Times of India covered it.",
             image: "content/build/media/zinnov-summary.jpg",
@@ -458,14 +459,13 @@ const bragPage = {
             links: [{ label: "Times of India", url: "https://timesofindia.indiatimes.com/business/startups/trend-tracking/indian-homemakers-generate-8-9-billion-in-sales-through-whatsapp-facebook-report/articleshow/58937782.cms" }]
         },
         {
-            kicker: "Webinar · 2022",
-            title: "Guest speaker at Product School",
-            youtube: "FmRivfGmAuU"
-        },
-        {
-            kicker: "Talks",
-            title: "Speaking",
+            heading: "Speaking",
             parts: [
+                {
+                    kicker: "Product School · 2022",
+                    title: "Guest webinar: What is product management?",
+                    youtube: "FmRivfGmAuU"
+                },
                 {
                     kicker: "eChai Ventures · 2026",
                     title: "Data \"versus\" Gut",
@@ -498,10 +498,11 @@ const bragPage = {
             ]
         },
         {
-            kicker: "Mentoring",
+            heading: "Mentoring",
             title: "Mentoring aspiring PMs",
             text: "1:1 calls on Topmate since Nov 2022, rated 4.8/5. One mentee won a product teardown; another negotiated 26% more on their offer.",
             // a row of picture cards, each with a caption; each opens its source
+            carousel: "small",   // one row, three at a time, with ‹ › buttons
             cards: [
                 { image: "content/brag/media/topmate-4-years.jpg", caption: "4 years on Topmate", url: "https://topmate.io/shilpi" },
                 { image: "content/brag/media/topmate-review-26.jpg", caption: "Negotiated a 26% raise", url: "https://topmate.io/shilpi" },
@@ -513,12 +514,12 @@ const bragPage = {
             links: [{ label: "topmate.io/shilpi", url: "https://topmate.io/shilpi" }]
         },
         {
-            kicker: "Community",
+            heading: "Community",
             title: "Started Interdesi",
             text: "A Slack community at Intercom for Indians relocating to Dublin."
         },
         {
-            kicker: "Volunteering",
+            heading: "Volunteering",
             title: "Teaching, in college and now online",
             text: "I taught English to Class 7 students of a government school in rural Uttar Pradesh through eVidyaloka. I went to a government school myself and learnt English from books sneaked out of the library, so this felt like closing a loop. Before that I taught science and math with Nirmaan at BITS Pilani, and I help on Be My Eyes.",
             quote: "Somewhere along the way, I started knowing the names of these kids. And I could see them start to try to form correct sentences and fail and try again. That gave me so much joy I can't explain.",
