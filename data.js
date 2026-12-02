@@ -218,7 +218,7 @@ const contentData = {
             thumbnail: "content/build/media/woa-home.jpg"
         },
         {
-            featured: false,
+            featured: true,
             title: "CraveCheck",
             company: "Side project",
             years: "2026",

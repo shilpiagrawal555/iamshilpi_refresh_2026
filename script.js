@@ -1142,7 +1142,7 @@ function renderHomeWork() {
 
 // Featured projects in the order they should lead on home (strongest first);
 // anything not listed keeps its data.js order after these
-const FEATURED_ORDER = ['sharechat', 'wall-of-appreciation', 'paperless-receipts'];
+const FEATURED_ORDER = ['sharechat', 'wall-of-appreciation', 'paperless-receipts', 'cravecheck'];
 function featuredFirst(list) {
     const rank = f => { const i = FEATURED_ORDER.indexOf(f.item.slug); return i < 0 ? 99 : i; };
     return [...list].sort((a, b) => rank(a) - rank(b));
