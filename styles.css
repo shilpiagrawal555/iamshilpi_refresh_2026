@@ -2584,6 +2584,7 @@ a.recognition-card:focus-visible {
 .home-work .project-card:focus-visible,
 .main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible,
 a.recognition-card:focus-visible,
+.recognition-card--link:focus-visible,
 .photo-strip .photo-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -2596,6 +2597,7 @@ a.recognition-card:focus-visible,
 .home-work .project-card:focus-visible .item-title,
 .main-content:not(.content-view) .sidebar-btn.home-tile:focus-visible,
 a.recognition-card:focus-visible .recognition-title,
+.recognition-card--link:focus-visible .recognition-title,
 .photo-strip .photo-card:focus-visible .photo-caption {
     color: var(--accent);
 }
@@ -2604,6 +2606,7 @@ a.recognition-card:focus-visible .recognition-title,
     .home-work .project-card:hover,
     .main-content:not(.content-view) .sidebar-btn.home-tile:hover,
     a.recognition-card:hover,
+    .recognition-card--link:hover,
     .photo-strip .photo-card:hover {
         transform: translateY(-2px);
         box-shadow: var(--tile-shadow-hover);
@@ -2614,6 +2617,7 @@ a.recognition-card:focus-visible .recognition-title,
     .home-work .project-card:hover .item-title,
     .main-content:not(.content-view) .sidebar-btn.home-tile:hover,
     a.recognition-card:hover .recognition-title,
+    .recognition-card--link:hover .recognition-title,
     .photo-strip .photo-card:hover .photo-caption {
         color: var(--accent);
     }
@@ -4648,4 +4652,31 @@ a.recognition-card:focus-visible .recognition-title,
     .brag-award .recognition-note {
         margin: 4px 0 0;
     }
+}
+
+/* Home Recognition card: the card opens I brag; this link opens the article */
+.recognition-card--link {
+    cursor: pointer;
+}
+
+.recognition-ext {
+    align-self: flex-start;
+    margin-top: 10px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+}
+
+.recognition-ext:hover {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.recognition-ext:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }

@@ -991,6 +991,20 @@ renderHomeWork();
 renderHomeBelow();
 renderCurrently();
 
+// Home Recognition card: clicking anywhere on it opens I brag; its own
+// "Read the … article ↗" link (a real link) opens the article in a new tab.
+document.getElementById('homeBelow')?.addEventListener('click', e => {
+    const card = e.target.closest('.recognition-card--link');
+    if (!card || e.target.closest('a')) return;
+    goTo(card.dataset.href.slice(1));
+});
+document.getElementById('homeBelow')?.addEventListener('keydown', e => {
+    const card = e.target.closest('.recognition-card--link');
+    if (!card || e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    goTo(card.dataset.href.slice(1));
+});
+
 // Keyboard users: the face also looks toward whatever card or tile has focus
 // (it never takes focus itself, so Tab order is untouched)
 document.addEventListener('focusin', e => {

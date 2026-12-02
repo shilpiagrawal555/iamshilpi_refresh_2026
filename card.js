@@ -147,17 +147,19 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
                 ${item.source ? `<span class="recognition-source">${item.source}</span>` : ''}
                 <span class="recognition-title">${item.title || ''}</span>
                 ${item.note ? `<span class="recognition-note">“${item.note}”</span>` : ''}
-                ${year || external ? `<span class="recognition-year">${year}${external ? `${year ? ' ' : ''}↗` : ''}</span>` : ''}`;
+                ${year ? `<span class="recognition-year">${year}</span>` : ''}
+                ${external ? `<a class="recognition-ext" href="${item.url}" target="_blank" rel="noopener">${item.linkLabel || `Read the ${item.source || ''} article`.replace('  ', ' ')} ↗</a>` : ''}`;
         // with pictures: a swipeable strip of them above the text
         const pics = item.images || (item.image ? [item.image] : []);
         const body = pics.length
             ? `${photoStripHTML(pics, 'recognition-strip')}<span class="recognition-text">${text}</span>`
             : text;
         const cls = `recognition-card${pics.length ? ' recognition-card--image' : ''}`;
-        // Links only when there's somewhere to go: a url, or a page on this site
-        return external || item.file || item.content
-            ? `<a class="${cls}" href="${itemHref(item, index, category)}"${linkAttrs(item)}>${body}</a>`
-            : `<div class="${cls}">${body}</div>`;
+        // The card itself opens the section on this site (e.g. I brag); only the
+        // "Read the … article ↗" link inside it goes out, in a new tab.
+        // (A div, not a link: the external link can't sit inside another link,
+        // and the picture strip must stay swipeable. script.js handles the click.)
+        return `<div class="${cls} recognition-card--link" data-href="#${category}" role="link" tabindex="0" aria-label="${(item.title || '').replace(/"/g, '&quot;')}: see ${getCategoryName(category)}">${body}</div>`;
     }
 
     // 'tile'
