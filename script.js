@@ -1006,6 +1006,27 @@ contentArea.addEventListener('scroll', e => {
 new MutationObserver(() => contentArea.querySelectorAll('.proud-cards--carousel').forEach(updateCarousel))
     .observe(contentArea, { childList: true });
 
+// Sideways rows (photo strips, carousels) always start at their first picture.
+// While pictures load, a snapping row can re-snap to the 2nd one - so hold it
+// at the start until the visitor scrolls it themselves.
+const SIDE_ROWS = '.recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
+function holdRowsAtStart(root = document) {
+    root.querySelectorAll(SIDE_ROWS).forEach(row => {
+        if (row.dataset.held) return;
+        row.dataset.held = '1';
+        let touched = false;
+        const mark = () => { touched = true; };
+        ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => row.addEventListener(ev, mark, { passive: true, once: true }));
+        row.closest('.proud-carousel')?.addEventListener('click', mark, { once: true });
+        const reset = () => { if (!touched && row.scrollLeft) row.scrollLeft = 0; };
+        row.querySelectorAll('img').forEach(img => img.complete || img.addEventListener('load', reset, { once: true }));
+        [0, 300, 1000, 2500].forEach(t => setTimeout(reset, t));
+    });
+}
+new MutationObserver(() => holdRowsAtStart()).observe(document.body, { childList: true, subtree: true });
+window.addEventListener('load', () => holdRowsAtStart());
+holdRowsAtStart();
+
 // Sticky bars sit right under the fixed header, whose height differs by
 // screen size - keep --header-h in step with it.
 function syncHeaderHeight() {

@@ -5680,3 +5680,9 @@ a.recognition-card:focus-visible .recognition-title,
 .item-full-content .item-link-line + h3 {
     margin-top: 18px;
 }
+
+/* Picture strips: each picture takes its real width before it has loaded,
+   so the row doesn't jump (and re-snap to the 2nd picture) as pictures arrive */
+.recognition-strip img {
+    aspect-ratio: var(--ar);
+}
