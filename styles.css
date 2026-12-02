@@ -4684,3 +4684,39 @@ a.recognition-card:focus-visible .recognition-title,
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
+
+/* Phones, section pages: the pinned "← I write" bar sits right under the top
+   header (no grey gap) and is more compact, so together they take less room. */
+@media (max-width: 768px) {
+    .main-content.content-view {
+        padding-top: 0;
+    }
+
+    /* the phone header is 55px tall, not 70 */
+    .container:has(.main-content.content-view) {
+        padding-top: 55px;
+    }
+
+    .main-content.content-view {
+        flex: 0 0 calc(100vh - 55px);
+        max-height: calc(100vh - 55px);
+        flex: 0 0 calc(100dvh - 55px);
+        max-height: calc(100dvh - 55px);
+    }
+
+    .main-content.content-view .section-list .mobile-section-hero {
+        margin-top: 12px;
+    }
+
+    .main-content.content-view .section-list .mobile-section-title {
+        font-size: 22px;
+        padding: 6px 0;
+        margin-bottom: 12px;
+    }
+
+    .section-back {
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+    }
+}
