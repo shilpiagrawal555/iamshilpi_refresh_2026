@@ -183,6 +183,16 @@ const contentData = {
             slug: "zinnov",
             file: "content/build/zinnov.html",
             thumbnail: "content/build/media/zinnov-summary.jpg"   // card picture: the study summary
+        },
+        {
+            featured: false,
+            title: "Wall of Appreciation",
+            company: "Side project",
+            years: "beta",
+            outcome: "A home for the gratitude you give and receive, like LinkedIn recommendations but far less formal.",
+            slug: "wall-of-appreciation",
+            file: "content/build/wall-of-appreciation.html",
+            thumbnail: "content/build/media/woa-home.jpg"
         }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.
