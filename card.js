@@ -475,17 +475,19 @@ function bragHTML() {
     const b = bragPage;
     const r = b.recognition;
     const recHTML = r ? `
-        <section class="rw-section brag-award">
+        <section class="brag-award-block">
+        <h2 class="brag-block-heading">Recognition</h2>
+        <div class="rw-section brag-award">
             ${r.images ? photoStripHTML(r.images, 'recognition-strip recognition-strip--large') : ''}
             <div class="brag-award-row">
             <div class="brag-award-body">
-                <span class="brag-award-label">Recognition</span>
                 <h2 class="brag-award-title">${r.title}</h2>
                 ${r.meta ? `<span class="brag-award-meta">${r.meta}</span>` : ''}
                 ${r.note ? `<p class="recognition-note">“${r.note}”</p>` : ''}
                 ${r.link ? `<a class="recognition-ext" href="${escapeAttr(r.link)}" target="_blank" rel="noopener">Read the Inc42 article ↗</a>` : ''}
             </div>
             </div>
+        </div>
         </section>` : '';
     const quotes = (b.quotes || []).map(q => `
         <figure class="brag-quote">

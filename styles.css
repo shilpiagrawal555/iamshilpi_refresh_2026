@@ -5286,3 +5286,10 @@ a.recognition-card:focus-visible .recognition-title,
     object-fit: cover;
     border-radius: 0;
 }
+
+/* I brag: "Recognition" heading above the award tile, like the other blocks */
+.brag-award-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
