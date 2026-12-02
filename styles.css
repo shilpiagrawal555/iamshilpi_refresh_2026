@@ -4807,10 +4807,75 @@ a.recognition-card:focus-visible .recognition-title,
     display: inline-block;
 }
 
-/* Footer at the bottom of inside pages (inside the scrolling panel) */
-.site-footer.site-footer--inside {
+
+/* ==== Inside pages scroll as one normal page ====
+   Section and article pages used to scroll inside their own panel; now the
+   whole page scrolls (like home), so the footer spans the full width at the
+   very bottom. The left menu (desktop) and the "← I write" / article bars
+   stay pinned under the header. */
+:root {
+    --header-h: 70px;   /* script.js keeps this equal to the real header height */
+}
+
+.main-content.content-view {
+    flex: 1 0 auto;
+    max-height: none;
+    min-height: 0;
+    grid-template-rows: auto;
+    align-items: start;
+}
+
+.content-area.has-content {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+}
+
+.main-content.content-view ~ .site-footer {
     display: flex;
-    width: 100%;
-    margin: 48px 0 0;
-    padding: 24px 0 24px;
+}
+
+/* desktop: the left menu stays in view while the page scrolls */
+@media (min-width: 769px) {
+    .main-content.content-view .sidebar-left {
+        position: sticky;
+        top: calc(var(--header-h) + 16px);
+        height: auto;
+        max-height: calc(100vh - var(--header-h) - 32px);
+        max-height: calc(100dvh - var(--header-h) - 32px);
+        overflow-y: auto;
+        align-self: start;
+    }
+
+    .article-pin {
+        top: var(--header-h);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content.content-view {
+        flex: 1 0 auto;
+        max-height: none;
+    }
+
+    .main-content.content-view .mobile-section-title,
+    .main-content.content-view .section-list .mobile-section-title {
+        top: var(--header-h);
+    }
+
+    .article-pin {
+        top: var(--header-h);
+    }
+}
+
+/* landing spot from a home card: clear the header (and the pinned title on phones) */
+.brag-quotes-block {
+    scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+@media (max-width: 768px) {
+    .brag-quotes-block {
+        scroll-margin-top: calc(var(--header-h) + 56px);
+    }
 }

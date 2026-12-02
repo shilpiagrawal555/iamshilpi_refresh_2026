@@ -545,7 +545,6 @@ function renderContent(category, afterRender) {
         contentArea.classList.add('has-content', 'section-list');
         hydrateThumbnails(contentArea);
         mainContent.classList.add('content-view');
-        addInsideFooter();
         // Scroll entire page to top after layout has updated
         requestAnimationFrame(() => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -621,7 +620,6 @@ function renderContent(category, afterRender) {
         contentArea.classList.add('has-content', 'section-list');
         hydrateThumbnails(contentArea);
         mainContent.classList.add('content-view');
-        addInsideFooter();
 
         // Scroll entire page to top after layout has updated (so it sticks)
         requestAnimationFrame(() => {
@@ -735,12 +733,11 @@ async function showItemContent(item, category) {
     const swapIn = () => {
         contentArea.innerHTML = contentHTML;
         contentArea.classList.add('section-list'); // same grey frame; the article itself is a white tile
-        addInsideFooter();
         setUpArticlePin();
     };
 
     swapIn();
-    contentArea.scrollTop = 0; // an article always opens at its top
+    window.scrollTo(0, 0); // an article always opens at its top
 }
 
 // Pinned article title: once the big title has scrolled up out of the panel,
@@ -759,18 +756,18 @@ function setUpArticlePin() {
         if (!pin || !title) return;
         // Show once the big title's bottom has gone up under the bar
         const bar = pin.firstElementChild.offsetHeight || 44;
-        const gone = title.getBoundingClientRect().bottom < contentArea.getBoundingClientRect().top + bar;
+        const gone = title.getBoundingClientRect().bottom < document.querySelector('.header').getBoundingClientRect().bottom + bar;
         pin.classList.toggle('is-visible', gone);
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     const onClick = (e) => {
-        if (e.target.closest('.article-pin-title')) contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+        if (e.target.closest('.article-pin-title')) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    contentArea.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     contentArea.addEventListener('click', onClick);
     window.addEventListener('resize', onScroll);
     articlePinCleanup = () => {
-        contentArea.removeEventListener('scroll', onScroll);
+        window.removeEventListener('scroll', onScroll);
         contentArea.removeEventListener('click', onClick);
         window.removeEventListener('resize', onScroll);
     };
@@ -785,7 +782,11 @@ window.renderContent = renderContent;
 //   #write/confirmation-bias -> one article
 // so the browser Back/Forward buttons work and links can be shared.
 
-function goTo(path) {
+// toTop: the header's house icon always opens home at the top; every other
+// way back home (Back, the "←" on a section) returns to where you were.
+let homeToTop = false;
+function goTo(path, toTop = false) {
+    homeToTop = toTop;
     if (path) {
         location.hash = path; // fires hashchange -> route()
     } else {
@@ -801,17 +802,32 @@ const SITE_TITLE = document.title;
 // Where you were in each section list, so coming back from an article
 // lands on the same spot instead of the top (or a random middle).
 const listScroll = {};
+let homeScroll = 0;
+
+// Scroll to y now, and again a few times while pictures load and the page
+// grows tall enough to reach it (stops as soon as the visitor scrolls).
+function scrollToSoon(y) {
+    window.scrollTo(0, y);
+    if (!y) return;
+    const view = location.hash;
+    [100, 300, 700, 1200].forEach(t => setTimeout(() => {
+        if (location.hash === view && Math.abs(window.scrollY - y) > 2 && window.scrollY < y) window.scrollTo(0, y);
+    }, t));
+}
 let lastView = '';
 
 function route() {
     const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
     const [lastCategory, lastSlug] = lastView.split('/');
-    if (lastCategory && !lastSlug) listScroll[lastCategory] = contentArea.scrollTop;
+    if (lastCategory && !lastSlug) listScroll[lastCategory] = window.scrollY;
+    if (!lastCategory) homeScroll = window.scrollY;
     lastView = decodeURIComponent(location.hash.slice(1));
 
     if (!category || !categoryData[category]) {
         document.title = SITE_TITLE;
         showProfile();
+        scrollToSoon(homeToTop ? 0 : homeScroll);
+        homeToTop = false;
         return;
     }
 
@@ -838,10 +854,7 @@ function route() {
     if (!openItem) {
         // back from one of this section's articles -> where you were; otherwise the top
         const y = lastCategory === category && lastSlug ? (listScroll[category] || 0) : 0;
-        contentArea.scrollTop = y;
-        window.scrollTo(0, 0);
-        // pictures may still be loading; nudge again once the list is tall enough
-        if (y) setTimeout(() => { if (contentArea.scrollTop < y - 2) contentArea.scrollTop = y; }, 300);
+        scrollToSoon(y);
     }
 }
 
@@ -914,17 +927,14 @@ document.addEventListener('click', e => {
 const copyrightYear = document.getElementById('copyrightYear');
 if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
-// Inside pages (sections and articles) scroll in their own panel, so the
-// page footer can't be reached there - put the same footer at the bottom of
-// the panel instead.
-function addInsideFooter() {
-    const footer = document.querySelector('.container > .site-footer');
-    if (!footer || contentArea.querySelector('.site-footer--inside')) return;
-    const copy = footer.cloneNode(true);
-    copy.classList.add('site-footer--inside');
-    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-    contentArea.appendChild(copy);
+// Sticky bars sit right under the fixed header, whose height differs by
+// screen size - keep --header-h in step with it.
+function syncHeaderHeight() {
+    const h = document.querySelector('.header')?.offsetHeight;
+    if (h) document.documentElement.style.setProperty('--header-h', h + 'px');
 }
+syncHeaderHeight();
+window.addEventListener('resize', syncHeaderHeight);
 
 // ---- Home overview: built only from `featured: true` items in data.js ----
 // Blocks hide themselves when nothing in them is featured.
