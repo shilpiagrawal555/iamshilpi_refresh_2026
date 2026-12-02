@@ -122,10 +122,13 @@ function cardHTML(item, { category, index, variant = 'tile', showBadge = true, c
         return `
             <figure${linkAttrs}>
                 <blockquote>${item.quote || ''}</blockquote>
-                <figcaption>
+                <figcaption class="quote-person">
+                    ${quotePhoto(item.name)}
+                    <span class="quote-who">
                     <span class="quote-name">${name}</span>
                     ${item.role ? `<span class="quote-role">${item.role}</span>` : ''}
                     ${item.context ? `<span class="quote-context">${item.context}</span>` : ''}
+                    </span>
                 </figcaption>
             </figure>
         `;
@@ -472,6 +475,16 @@ function proudTileHTML(t, isPart = false) {
         : `<div class="${cls}">${body}</div>`;
 }
 
+// Small round profile photo next to a recommender's name (from LinkedIn)
+const QUOTE_PHOTOS = {
+    'Kunal Jain': 'content/brag/media/kunal-jain.jpg',
+    'Nikhil Dixit': 'content/brag/media/nikhil-dixit.jpg'
+};
+function quotePhoto(name) {
+    const src = QUOTE_PHOTOS[(name || '').trim()];
+    return src ? `<img class="quote-photo" src="${src}" alt="" width="44" height="44" loading="lazy">` : '';
+}
+
 // I brag page: recognition card, recommendations (2 side by side, stacked on
 // phones), then "More things I'm proud of".
 function bragHTML() {
@@ -496,9 +509,14 @@ function bragHTML() {
         <figure class="brag-quote">
             <blockquote class="brag-quote-text">${q.full || q.highlight || ''}</blockquote>
             <figcaption>
+                <span class="quote-person">
+                ${quotePhoto(q.name)}
+                <span class="quote-who">
                 <span class="brag-quote-name">${q.name}</span>
                 ${q.role ? `<span class="brag-quote-role">${q.role}</span>` : ''}
                 ${q.context ? `<span class="brag-quote-context">${q.context}</span>` : ''}
+                </span>
+                </span>
                 ${q.link || b.quotesLink ? `<a class="recognition-ext" href="${escapeAttr(q.link || b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
             </figcaption>
         </figure>`).join('');
