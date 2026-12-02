@@ -272,24 +272,21 @@ const contentData = {
         }
     ],
     brag: [
-        // Testimonials (type: "testimonial"). Ask people before using their words.
-        // Placeholders - replace with real quotes, then set featured: true.
+        // Used on the HOME page (Recognition + What people say). The I brag
+        // page itself is built from \`bragPage\` below.
         {
             type: "testimonial",
-            draft: true,   // placeholder
-            featured: false,
-            quote: "Placeholder: paste a recommendation here.",
-            name: "Person Name",
-            role: "Their role, Company",
-            link: "https://www.linkedin.com/in/their-profile"
+            featured: true,
+            quote: "Incredibly data-driven, with sharp product instincts.",
+            name: "Nikhil Dixit",
+            role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence"
         },
         {
             type: "testimonial",
-            draft: true,   // placeholder
-            featured: false,
-            quote: "Placeholder: a second quote.",
-            name: "Another Person",
-            role: "Their role, Company"
+            featured: true,
+            quote: "Her capabilities as a person owning and driving a project early in the career stood out to me.",
+            name: "Kunal Jain",
+            role: "Deep Learning Engineer at NVIDIA"
         },
         {
             featured: true,
@@ -297,7 +294,8 @@ const contentData = {
             title: "50 Coolest Women in India's Product Ecosystem",
             date: "2021",
             source: "Inc42",
-            description: "TODO: one line, and add url: to the Inc42 article."
+            description: "Named among Inc42's 50 Coolest Women in India's Product Ecosystem.",
+            url: "https://inc42.com/?p=244784"
         },
         {
             featured: true,
@@ -311,10 +309,10 @@ const contentData = {
         {
             featured: true,
             tag: "Talk",
-            title: "Speaker, What is Product Management",
+            title: "Guest webinar speaker",
             date: "2022",
             source: "Product School",
-            description: "TODO: one line, and url: to the recording."
+            description: "Guest webinar speaker at Product School."
         }
     ]
 };
@@ -350,6 +348,44 @@ const paintings = [
 ];
 const paintingsFolder = "content/paint/media/";
 
+
+// I brag page (from the "Website Content" Google Doc, LinkedIn and the resume):
+// a recognition card, recommendations, then a list. Text in \`proud\` may use
+// simple HTML (links).
+const bragPage = {
+    recognition: {
+        title: "The 50 Coolest Women in India's Product Ecosystem",
+        meta: "Inc42 Media · March 2021",
+        link: "https://inc42.com/?p=244784"
+    },
+    quotes: [
+        {
+            highlight: "Incredibly data-driven, with sharp product instincts.",
+            full: "Shilpi is an incredibly data-driven person, with sharp product instincts. Driven, focused, and thoughtful. A super fun person to work with, and a delight to have on the team.",
+            name: "Nikhil Dixit",
+            role: "Chief of Staff and Lead Solution Deployment, EPIC Intelligence",
+            context: "Worked with me on the same team, 2026"
+        },
+        {
+            highlight: "Her capabilities as a person owning and driving a project early in the career stood out to me.",
+            full: "I worked with Shilpi on a couple of projects during my time at VMock. Her optimistic attitude often contributed to positive energy within the team, particularly while tackling tough problems. She seldom runs out of ideas on how to go about getting to better than the current solutions. Despite not having a CS background, it was amazingly easy to discuss and brainstorm the technical aspects of the projects with her. Her capabilities as a person owning and driving a project early in the career stood out to me. She'd be a great asset to any product team.",
+            name: "Kunal Jain",
+            role: "Deep Learning Engineer at NVIDIA",
+            context: "Worked with me on the same team at VMock, 2020"
+        }
+    ],
+    quotesLink: "https://www.linkedin.com/in/shilpi-agrawal/details/recommendations/",
+    proud: [
+        "I have given talks at an eChai Ventures event (2026), to women founders at gradCapital (2021) and to women in product marketing (2026), including the WIPM panel \"Make Product Make Sense\". I was also a guest webinar speaker at Product School (2022).",
+        "I mentor people, especially women, who want to move into product (<a href=\"https://topmate.io/shilpi\" target=\"_blank\" rel=\"noopener\">topmate.io/shilpi</a>, rated 4.8/5). One mentee won a product teardown competition; another negotiated 26% higher pay.",
+        "I co-authored a Zinnov study on online resellers with Meesho (then pre-Series A, now public), covered in the Times of India (2017).",
+        "At Intercom, there was no community for Indians relocating like me, so I started Interdesi as a Slack channel. Initially, it was just me posting into a void, but slowly, others joined in.",
+        "At ShareChat, I went from Product Analyst to APM to PM, and replaced CleverTap with an internal tool, saving about $1.2M a year.",
+        "I volunteer on Be My Eyes, an app that lets blind and low-vision people borrow a sighted volunteer's eyes over live video.",
+        "I taught children through Nirmaan, an NGO, in college, and recently taught English online to government school students with eVidyaloka.",
+        "Course topper in Workshop, first year at BITS Pilani."
+    ]
+};
 
 // I dance page: YouTube performances on top, then the reels (from the
 // "Instagram Reels" Google Photos album), played on the page. No cards.

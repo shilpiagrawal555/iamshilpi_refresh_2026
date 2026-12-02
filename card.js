@@ -197,6 +197,7 @@ function sectionCardsHTML(category, items) {
     if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatchHTML();
     if (category === 'comedy' && typeof standup !== 'undefined') return standupHTML();
     if (category === 'dance' && typeof dance !== 'undefined') return danceHTML();
+    if (category === 'brag' && typeof bragPage !== 'undefined') return bragHTML();
     const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
     const featuredCount = entries.filter(({ item }) => item.featured).length;
     const showBadge = featuredCount > 0 && featuredCount < entries.length;
@@ -218,6 +219,7 @@ function visibleCount(category) {
     if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatch.sections.length;
     if (category === 'comedy' && typeof standup !== 'undefined') return 1;
     if (category === 'dance' && typeof dance !== 'undefined') return 1;
+    if (category === 'brag' && typeof bragPage !== 'undefined') return 1;
     return (contentData[category] || []).filter(isVisibleItem).length;
 }
 
@@ -393,3 +395,49 @@ document.addEventListener('play', e => {
     if (!e.target.matches || !e.target.matches('video.dance-reel')) return;
     document.querySelectorAll('video.dance-reel').forEach(v => { if (v !== e.target) v.pause(); });
 }, true);
+
+
+// I brag page: recognition card, recommendations (2 side by side, stacked on
+// phones), then "More things I'm proud of".
+function bragHTML() {
+    const b = bragPage;
+    const r = b.recognition;
+    const recHTML = r ? `
+        <section class="rw-section brag-award">
+            <span class="brag-award-icon" aria-hidden="true">🏆</span>
+            <div class="brag-award-body">
+                <span class="brag-award-label">Recognition</span>
+                <h2 class="brag-award-title">${r.title}</h2>
+                ${r.meta ? `<span class="brag-award-meta">${r.meta}</span>` : ''}
+                ${r.link ? `<a class="standup-more" href="${escapeAttr(r.link)}" target="_blank" rel="noopener">See the list ↗</a>` : ''}
+            </div>
+        </section>` : '';
+    const quotes = (b.quotes || []).map(q => `
+        <figure class="brag-quote">
+            <blockquote>
+                <p class="brag-quote-highlight">“${q.highlight}”</p>
+                ${q.full ? `<p class="brag-quote-full">${q.full}</p>` : ''}
+            </blockquote>
+            <figcaption>
+                <span class="brag-quote-name">${q.name}</span>
+                ${q.role ? `<span class="brag-quote-role">${q.role}</span>` : ''}
+                ${q.context ? `<span class="brag-quote-context">${q.context}</span>` : ''}
+            </figcaption>
+        </figure>`).join('');
+    const proud = (b.proud || []).filter(t => t && t.trim());
+    return `
+        <div class="standup">
+            ${recHTML}
+            ${quotes ? `
+            <section class="brag-quotes-block">
+                <h2 class="brag-block-heading">What people say</h2>
+                <div class="brag-quotes">${quotes}</div>
+                ${b.quotesLink ? `<a class="standup-more" href="${escapeAttr(b.quotesLink)}" target="_blank" rel="noopener">Read on LinkedIn ↗</a>` : ''}
+            </section>` : ''}
+            ${proud.length ? `
+            <section class="rw-section">
+                <h2 class="rw-heading">More things I'm proud of</h2>
+                <ul class="brag-list">${proud.map(t => `<li>${t}</li>`).join('')}</ul>
+            </section>` : ''}
+        </div>`;
+}
