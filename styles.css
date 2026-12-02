@@ -4299,3 +4299,9 @@ a.recognition-card:focus-visible .recognition-title,
     display: block;
     object-fit: contain;
 }
+
+/* detailed diagrams: one per row, full width of the article */
+.item-full-content .image-group--full .image-group-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
