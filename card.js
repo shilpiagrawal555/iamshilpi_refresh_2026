@@ -194,6 +194,7 @@ function featuredFirst(entries) {
 // shows when the section has both featured and non-featured items.
 function sectionCardsHTML(category, items) {
     if (category === 'paint' && typeof paintings !== 'undefined') return paintingsHTML();
+    if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatchHTML();
     const entries = featuredFirst(items.map((item, index) => ({ item, index })).filter(({ item }) => isVisibleItem(item)));
     const featuredCount = entries.filter(({ item }) => item.featured).length;
     const showBadge = featuredCount > 0 && featuredCount < entries.length;
@@ -212,6 +213,7 @@ function sectionCardsHTML(category, items) {
 // How many items a section shows (drafts don't count)
 function visibleCount(category) {
     if (category === 'paint' && typeof paintings !== 'undefined') return paintings.length;
+    if (category === 'readwatch' && typeof readWatch !== 'undefined') return readWatch.sections.length;
     return (contentData[category] || []).filter(isVisibleItem).length;
 }
 
@@ -254,4 +256,33 @@ function paintingsHTML() {
             </figure>`;
     }).join('')}
     </div>`;
+}
+
+
+// I read/watch page: one white tile per section (heading + paragraphs and/or
+// a list of books), then the Goodreads / IMDb buttons - the only links here.
+function readWatchHTML() {
+    const stars = n => n ? `<span class="book-stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="book-stars-empty">${'★'.repeat(5 - n)}</span></span>` : '';
+    const book = b => `
+        <li class="book">
+            ${b.cover ? `<img class="book-cover" src="${readWatchCovers}${b.cover}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            <div class="book-body">
+                <span class="book-title">${b.title}</span>
+                <span class="book-author">${b.author}</span>
+                ${stars(b.stars)}
+                ${b.note ? `<span class="book-note">${b.note}</span>` : ''}
+            </div>
+        </li>`;
+    const sections = readWatch.sections.map(sec => `
+        <section class="rw-section">
+            <h2 class="rw-heading">${sec.heading}</h2>
+            ${(sec.text || []).map(t => `<p class="rw-text">${t}</p>`).join('')}
+            ${sec.books && sec.books.length ? `<ul class="book-list">${sec.books.map(book).join('')}</ul>` : ''}
+        </section>`).join('');
+    const links = [
+        ['All my reviews on Goodreads', readWatch.links.goodreads],
+        ['Everything I have rated on IMDb', readWatch.links.imdb]
+    ].filter(([, url]) => url && url.trim())
+     .map(([label, url]) => `<a class="rw-button" href="${escapeAttr(url)}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
+    return `<div class="readwatch">${sections}${links ? `<div class="rw-links">${links}</div>` : ''}</div>`;
 }

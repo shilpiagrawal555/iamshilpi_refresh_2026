@@ -3466,3 +3466,150 @@ a.recognition-card:focus-visible .recognition-title,
         max-width: none;
     }
 }
+
+
+/* ==== I read/watch: grouped sections (no cards) ==== */
+.readwatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tile-gap);
+}
+
+.rw-section {
+    padding: 24px;
+    background-color: var(--tile-bg);
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+}
+
+.rw-heading {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.rw-text {
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.rw-text:last-child {
+    margin-bottom: 0;
+}
+
+.book-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.book {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.book:first-child {
+    padding-top: 4px;
+    border-top: 0;
+}
+
+.book:last-child {
+    padding-bottom: 0;
+}
+
+.book-cover {
+    flex-shrink: 0;
+    width: 56px;
+    height: auto;
+    border-radius: 3px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.book-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.book-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+}
+
+.book-author {
+    font-size: 13px;
+    color: #666;
+}
+
+.book-stars {
+    margin-top: 2px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #E0A100;
+}
+
+.book-stars-empty {
+    color: #ddd;
+}
+
+.book-note {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #444;
+}
+
+.rw-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.rw-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #333;
+    border-radius: var(--tile-radius);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.rw-button:hover {
+    background-color: #555;
+}
+
+.rw-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .rw-section {
+        padding: 16px;
+    }
+
+    .book-cover {
+        width: 48px;
+    }
+
+    .rw-button {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}

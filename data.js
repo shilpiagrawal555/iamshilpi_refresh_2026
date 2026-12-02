@@ -350,3 +350,60 @@ const paintings = [
 ];
 const paintingsFolder = "content/paint/media/";
 
+
+// I read/watch page (from "Website Content (2).docx"): grouped sections, not cards.
+// A section has paragraphs (text) and/or a list of books. Each book: title,
+// author, stars (1-5, or 0 for none), note, cover (file in content/readwatch/covers/,
+// "" for none). The only links are the two buttons at the end; leave a link ""
+// to hide its button.
+const readWatch = {
+    sections: [
+        { heading: "Books that shaped how I work", text: [
+            "Donella Meadows's Thinking in Systems gave me words for something I had always felt: a system behaves the way it does because of how it is designed.",
+            "John Gottman's research on relationships is what ArguMend is built on."
+        ] },
+        { heading: "Read lately", books: [
+            { title: "The Handmaid's Tale", author: "Margaret Atwood", stars: 5, cover: "handmaids-tale.jpg",
+              note: "Written in 1985 and still terrifying. It made me grateful for small freedoms, like a warm cup of coffee." },
+            { title: "The Testaments", author: "Margaret Atwood", stars: 5, cover: "testaments.jpg",
+              note: "I loved it even more than The Handmaid's Tale. The show tells a completely different story; I think of the book as canon and the show as brilliant fan fiction." },
+            { title: "Dark Matter", author: "Blake Crouch", stars: 5, cover: "dark-matter.jpg",
+              note: "Mind-bending multiverse fiction. Do all the Jasons have the same fingerprint? I need to know." },
+            { title: "Ready Player One", author: "Ernest Cline", stars: 4, cover: "ready-player-one.jpg",
+              note: "Binged the second half in a day. A bittersweet look at where always-online life is heading." },
+            { title: "The Lincoln Lawyer series (books 1 to 6)", author: "Michael Connelly", stars: 4, cover: "lincoln-lawyer.jpg",
+              note: "Six books in about two months. I am officially addicted to Mickey Haller, a hero who is refreshingly money-first." }
+        ] },
+        { heading: "From screen to page", text: [
+            "Lately TV shows have been sending me to books, not the other way round: The Lincoln Lawyer, The Handmaid's Tale, The Testaments and Dark Matter all started as shows for me. Comparing what the book does and what the screen changes has become half the fun."
+        ] },
+        { heading: "All-time favourites", books: [
+            { title: "The Mom Test", author: "Rob Fitzpatrick", stars: 5, cover: "mom-test.jpg",
+              note: "The most practical book on asking good questions. Ask for context and specifics, not opinions." },
+            { title: "Atomic Habits", author: "James Clear", stars: 5, cover: "atomic-habits.jpg",
+              note: "The first non-fiction book that clicked for me. I have meditated in the shower for over a year because of it." },
+            { title: "Harry Potter and the Philosopher's Stone", author: "J.K. Rowling", stars: 5, cover: "harry-potter-1.jpg", note: "" },
+            { title: "Calvin and Hobbes", author: "Bill Watterson", stars: 5, cover: "calvin-and-hobbes.jpg", note: "" },
+            { title: "The Adventures of Tom Sawyer", author: "Mark Twain", stars: 5, cover: "tom-sawyer.jpg", note: "" }
+        ] },
+        { heading: "A contrarian take", books: [
+            { title: "Project Hail Mary", author: "Andy Weir", stars: 3, cover: "project-hail-mary.jpg",
+              note: "Everyone loves it. I loved The Martian, but found this one stretched and repetitive and gave up around 40%." }
+        ] },
+        { heading: "On my nightstand", books: [
+            { title: "Designing Your Life", author: "Bill Burnett and Dave Evans (yes, from the Stanford d.school)", stars: 0, cover: "designing-your-life.jpg", note: "" },
+            { title: "Recursion", author: "Blake Crouch", stars: 0, cover: "recursion.jpg", note: "" },
+            { title: "A Time to Kill", author: "John Grisham", stars: 0, cover: "a-time-to-kill.jpg", note: "" }
+        ] },
+        { heading: "Watch", text: [
+            "I rate everything I watch on IMDb, from crime dramas to dystopias."
+            // TODO (Shilpi): 3 to 5 favourite shows or films, with one line each
+        ] }
+    ],
+    links: {
+        goodreads: "",   // TODO (Shilpi): your Goodreads profile link
+        imdb: "https://www.imdb.com/user/p.kevgszy37s6xza7v2ri26b3rai/ratings/"
+    }
+};
+const readWatchCovers = "content/readwatch/covers/";
+
