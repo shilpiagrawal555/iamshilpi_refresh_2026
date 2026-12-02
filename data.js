@@ -127,6 +127,16 @@ const contentData = {
     build: [
         {
             featured: true,
+            title: "Receipts without the paper",
+            company: "the startup",
+            years: "2023",
+            outcome: "Wrote the MVP requirements and wireframes for a Dubai fintech's e-receipt app and merchant portal.",
+            slug: "the startup",
+            file: "content/build/the startup.html",
+            thumbnail: "content/build/media/the startup-home.jpg"
+        },
+        {
+            featured: true,
             title: "Building for Bharat",
             company: "ShareChat & Moj",
             years: "Mar 2019 – Oct 2021",
@@ -146,17 +156,7 @@ const contentData = {
             thumbnail: "content/build/media/epic-intelligence-hero.png"   // the hero image; card picture on the I build stuff page
         },
         {
-            featured: true,
-            title: "Receipts without the paper",
-            company: "the startup",
-            years: "2023",
-            outcome: "Wrote the MVP requirements and wireframes for a Dubai fintech's e-receipt app and merchant portal.",
-            slug: "the startup",
-            file: "content/build/the startup.html",
-            thumbnail: "content/build/media/the startup-home.jpg"
-        },
-        {
-            featured: true,
+            featured: false,
             title: "ArguMend",
             company: "Side project",
             years: "2026",
