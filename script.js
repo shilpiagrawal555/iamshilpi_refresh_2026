@@ -1194,7 +1194,7 @@ function renderHomeBelow() {
                         <span class="air-band-kicker">In the air · logged on Flighty since 2025</span>
                         <span class="air-band-stats"><b>38</b> flights · <b>16</b> countries · <b>1,11,821</b> km · <b>2.8×</b> around the Earth</span>
                     </span>
-                    <span class="air-band-go">My travels →</span>
+                    <span class="air-band-go"><span aria-hidden="true">✈️</span> I travel →</span>
                 </a>
             </section>
         `);
