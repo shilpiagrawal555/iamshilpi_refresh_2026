@@ -1156,9 +1156,12 @@ function renderHomeBelow() {
         `);
     }
 
-    const photos = ['paint', 'dance', 'comedy', 'travel']
+    // travel has its own "In the air" band below, so the 4th card is I read/watch
+    // (its section photo, since it has no photo items of its own)
+    const photos = ['paint', 'dance', 'comedy']
         .flatMap(category => featuredIn(category, 'photo').map(f => ({ ...f, category })))
-        .slice(0, 4);
+        .slice(0, 3)
+        .concat([{ item: { title: 'I read/watch', alt: 'Shilpi with her books', thumbnail: categoryData.readwatch.image, focus: categoryData.readwatch.focus }, index: 0, category: 'readwatch' }]);
     if (photos.length) {
         blocks.push(`
             <section class="home-block" aria-labelledby="homeOffClockHeading">
