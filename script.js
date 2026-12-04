@@ -882,7 +882,24 @@ document.addEventListener('click', e => {
     else goTo(a.dataset.fallback || '');
 });
 
+// Analytics (Umami): one page view per section/project, e.g. /build/sharechat.
+// Never throws, never waits; if the script hasn't loaded (or is blocked) nothing happens.
+let lastTracked = null;
+function trackView() {
+    const path = '/' + decodeURIComponent(location.hash.slice(1));
+    if (path === lastTracked) return;
+    try {
+        if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track(props => ({ ...props, url: path, title: document.title }));
+            lastTracked = path;
+        }
+    } catch (e) { /* analytics must never break the site */ }
+}
+// the first view: the analytics script loads after ours, so count once it's ready
+window.addEventListener('load', () => setTimeout(trackView, 0));
+
 function route() {
+    setTimeout(trackView, 0); // after the title is updated below
     const [category, slug] = decodeURIComponent(location.hash.slice(1)).split('/');
     const [lastCategory, lastSlug] = lastView.split('/');
     if (lastCategory && !lastSlug) listScroll[lastCategory] = window.scrollY;
