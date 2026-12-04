@@ -412,9 +412,9 @@ const paintingsFolder = "content/paint/media/";
 // as caption: "" on a photo.
 const travel = [
     { place: "Hong Kong", when: "Dec 2025", photos: ["hong-kong-1", "hong-kong-2", "hong-kong-3", "hong-kong-4"] },
-    { place: "San Francisco", when: "Dec 2025", photos: ["san-francisco-1", "san-francisco-2", "san-francisco-3", "san-francisco-4"] },
-    { place: "Gran Canaria, Spain", when: "Dec 2025", photos: ["gran-canaria-1", "gran-canaria-2", "gran-canaria-3", "gran-canaria-4"] },
-    { place: "Seville, Spain", when: "Dec 2025", photos: ["seville-1", "seville-2"] },
+    { place: "San Francisco", when: "Nov 2025", photos: ["san-francisco-1", "san-francisco-2", "san-francisco-3", "san-francisco-4"] },
+    { place: "Gran Canaria, Spain", when: "Nov 2025", photos: ["gran-canaria-1", "gran-canaria-2", "gran-canaria-3", "gran-canaria-4"] },
+    { place: "Seville, Spain", when: "Nov 2025", photos: ["seville-1", "seville-2"] },
     { place: "Belgium", when: "Aug 2025", photos: ["belgium-1", "belgium-2", "belgium-3", "belgium-4"] },
     { place: "Copenhagen, Denmark", when: "Aug 2025", photos: ["copenhagen-1", "copenhagen-2", "copenhagen-3"] },
     { place: "Vietnam", when: "Jul 2025", photos: ["vietnam-1", "vietnam-2", "vietnam-3", "vietnam-4"] },
