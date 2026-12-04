@@ -6587,3 +6587,30 @@ a.recognition-card:focus-visible .recognition-title,
         font-size: 13px;
     }
 }
+
+/* "In the air" band in the site's own style: white tile, green accent
+   (the passport thumbnail carries the colour) */
+.air-band {
+    background: var(--tile-bg);
+    color: #333;
+}
+
+.air-band-kicker {
+    color: var(--accent);
+}
+
+.air-band-stats {
+    color: #555;
+}
+
+.air-band-stats b {
+    color: #333;
+}
+
+.air-band-go {
+    color: var(--accent);
+}
+
+.air-band-pass {
+    box-shadow: 0 2px 8px rgba(40, 20, 90, 0.25);
+}
