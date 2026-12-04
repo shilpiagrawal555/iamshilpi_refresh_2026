@@ -6621,3 +6621,8 @@ a.recognition-card:focus-visible .recognition-title,
     font-weight: 500;
     color: #333;
 }
+
+.air-band-stats b {
+    font-weight: 400;
+    color: inherit;
+}

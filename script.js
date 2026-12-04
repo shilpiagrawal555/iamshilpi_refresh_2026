@@ -1172,7 +1172,7 @@ function renderHomeBelow() {
                 <a class="air-band" href="#travel">
                     <img class="air-band-pass" src="content/travel/media/flighty-passport.jpg" alt="" loading="lazy">
                     <span class="air-band-text">
-                        <span class="air-band-kicker">In the air · tracked on Flighty</span>
+                        <span class="air-band-kicker">In the air · logged on Flighty since 2025</span>
                         <span class="air-band-stats"><b>38</b> flights · <b>16</b> countries · <b>1,11,821</b> km · <b>2.8×</b> around the Earth</span>
                     </span>
                     <span class="air-band-go">My travels →</span>
