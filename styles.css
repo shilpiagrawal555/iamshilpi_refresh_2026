@@ -6614,3 +6614,10 @@ a.recognition-card:focus-visible .recognition-title,
 .air-band-pass {
     box-shadow: 0 2px 8px rgba(40, 20, 90, 0.25);
 }
+
+/* no bold numbers: one calm line, like the card captions above */
+.air-band-stats b {
+    font-size: inherit;
+    font-weight: 500;
+    color: #333;
+}
