@@ -1166,6 +1166,14 @@ function renderHomeBelow() {
                 <div class="photo-grid photo-strip">${photos.map(({ item, index, category }) =>
                     cardHTML(item, { category, index, variant: 'photo',
                         label: `${buttonEmoji[category] ? buttonEmoji[category] + ' ' : ''}${categoryData[category].name}` })).join('')}</div>
+                <a class="air-band" href="#travel">
+                    <img class="air-band-pass" src="content/travel/media/flighty-passport.jpg" alt="" loading="lazy">
+                    <span class="air-band-text">
+                        <span class="air-band-kicker">In the air, since 2025</span>
+                        <span class="air-band-stats"><b>38</b> flights · <b>16</b> countries · <b>1,11,821</b> km · <b>2.8×</b> around the Earth</span>
+                    </span>
+                    <span class="air-band-go">My travels →</span>
+                </a>
             </section>
         `);
     }

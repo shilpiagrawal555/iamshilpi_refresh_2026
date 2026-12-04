@@ -6495,3 +6495,95 @@ a.recognition-card:focus-visible .recognition-title,
         width: 62%;
     }
 }
+
+/* Home, under Off the clock: a slim "In the air" band (Flighty stats) -> I travel */
+.air-band {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: var(--tile-gap);
+    padding: 12px 18px 12px 12px;
+    border-radius: var(--tile-radius);
+    background: linear-gradient(100deg, #2a1659 0%, #3f2386 60%, #5631b8 100%);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--tile-shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.air-band-pass {
+    flex: none;
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+}
+
+.air-band-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.air-band-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #c9b8ff;
+}
+
+.air-band-stats {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #f1ecff;
+}
+
+.air-band-stats b {
+    font-size: 17px;
+    color: #fff;
+}
+
+.air-band-go {
+    flex: none;
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+}
+
+@media (hover: hover) {
+    .air-band:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--tile-shadow-hover);
+    }
+}
+
+.air-band:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .air-band {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .air-band-text {
+        flex: 1 1 0;
+    }
+
+    .air-band-stats {
+        font-size: 14px;
+    }
+
+    .air-band-go {
+        flex-basis: calc(100% - 76px);
+        margin-left: 76px;
+        font-size: 13px;
+    }
+}
