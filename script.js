@@ -496,6 +496,31 @@ function emptySectionHTML(category) {
     `;
 }
 
+// Bottom of a section page: "Keep exploring" - I build stuff (unless you're on
+// it) plus the next sections in menu order, so there's never a dead end
+const MENU_ORDER = ['build', 'brag', 'write', 'paint', 'travel', 'comedy', 'dance', 'readwatch'];
+function keepExploringHTML(category) {
+    const next = [];
+    if (category !== 'build') next.push('build');
+    const i = MENU_ORDER.indexOf(category);
+    for (let k = 1; next.length < 3 && k < MENU_ORDER.length; k++) {
+        const c = MENU_ORDER[(i + k) % MENU_ORDER.length];
+        if (c !== category && !next.includes(c)) next.push(c);
+    }
+    return `
+        <section class="keep-exploring" aria-labelledby="keepExploringTitle">
+            <h2 class="keep-exploring-title" id="keepExploringTitle">Keep exploring</h2>
+            <div class="keep-exploring-list">${next.map(c => {
+                const info = categoryData[c] || {};
+                return `
+                <a class="keep-tile" href="#${c}">
+                    <span class="keep-pic"><img src="${info.image || defaultImage}" alt="" loading="lazy" style="object-position: ${info.focus || '50% 50%'}"></span>
+                    <span class="keep-label"><span aria-hidden="true">${buttonEmoji[c] || ''}</span> ${getCategoryName(c)} <span class="keep-arrow" aria-hidden="true">→</span></span>
+                </a>`;
+            }).join('')}</div>
+        </section>`;
+}
+
 // Function to render content for a category
 // afterRender (optional) runs once the list is in place - used by the router
 // to open an article straight from a shared link.
@@ -540,6 +565,7 @@ function renderContent(category, afterRender) {
             contentHTML += `</div>`;
             contentArea.innerHTML = contentHTML;
         }
+        contentArea.insertAdjacentHTML('beforeend', keepExploringHTML(category));
 
         // Expand layout for content viewing; section-list = tiles on the grey page
         contentArea.classList.add('has-content', 'section-list');
@@ -615,6 +641,7 @@ function renderContent(category, afterRender) {
             contentHTML += `</div>`;
             contentArea.innerHTML = contentHTML;
         }
+        contentArea.insertAdjacentHTML('beforeend', keepExploringHTML(category));
 
         // Expand layout for content viewing; section-list = tiles on the grey page
         contentArea.classList.add('has-content', 'section-list');
@@ -1059,7 +1086,7 @@ new MutationObserver(() => contentArea.querySelectorAll('.proud-cards--carousel'
 // Sideways rows (photo strips, carousels) always start at their first picture.
 // While pictures load, a snapping row can re-snap to the 2nd one - so hold it
 // at the start until the visitor scrolls it themselves.
-const SIDE_ROWS = '.feature-track, .recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
+const SIDE_ROWS = '.keep-exploring-list, .feature-track, .recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
 function holdRowsAtStart(root = document) {
     root.querySelectorAll(SIDE_ROWS).forEach(row => {
         if (row.dataset.held) return;
