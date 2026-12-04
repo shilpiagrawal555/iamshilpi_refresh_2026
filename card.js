@@ -613,7 +613,7 @@ function travelHTML() {
         <section class="rw-section travel-place">
             <h2 class="rw-heading travel-heading">${t.place}${t.when ? ` <span class="travel-when">${t.when}</span>` : ''}</h2>
             ${t.line ? `<p class="rw-text">${t.line}</p>` : ''}
-            <div class="travel-photos">${(t.photos || []).map(p => {
+            <div class="travel-photos travel-photos--${(t.photos || []).length}">${(t.photos || []).map(p => {
                 const name = typeof p === 'string' ? p : p.image;
                 const cap = typeof p === 'string' ? '' : (p.caption || '').trim();
                 return `

@@ -6626,3 +6626,78 @@ a.recognition-card:focus-visible .recognition-title,
     font-weight: 400;
     color: inherit;
 }
+
+/* I travel: 3 or 5 photos fill their rows (first photo wide) instead of
+   leaving a gap in the 4-across grid */
+.travel-photos--3,
+.travel-photos--5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.travel-photos--5 > :first-child,
+.travel-photos--3 > :first-child {
+    grid-column: span 1;
+}
+
+.travel-photos--5 > :first-child {
+    grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+    .travel-photos--3,
+    .travel-photos--5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .travel-photos--3 > :first-child,
+    .travel-photos--5 > :first-child {
+        grid-column: span 2;
+    }
+}
+
+.travel-photos--5 > :first-child .photo-zoom-btn img {
+    aspect-ratio: 3 / 2;
+}
+
+@media (max-width: 768px) {
+    .travel-photos--3 > :first-child .photo-zoom-btn img,
+    .travel-photos--5 > :first-child .photo-zoom-btn img {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* the wide first photo already evens the rows out */
+    .travel-photos--3 > .standup-photo:last-child:nth-child(odd),
+    .travel-photos--5 > .standup-photo:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .travel-photos--3 > .standup-photo:last-child:nth-child(odd) .photo-zoom-btn img,
+    .travel-photos--5 > .standup-photo:last-child:nth-child(odd) .photo-zoom-btn img {
+        aspect-ratio: 3 / 4;
+    }
+}
+
+/* the wide first photo matches the height of the photo beside it */
+@media (min-width: 769px) {
+    .travel-photos--5 > :first-child .photo-zoom-btn {
+        position: relative;
+        height: 100%;
+    }
+
+    .travel-photos--5 > :first-child .photo-zoom-btn img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+}
+
+/* Photos and videos: no long-press "Save image" menu, no drag-to-desktop,
+   no selection highlight. (A deterrent only: screenshots can't be blocked.) */
+img,
+video {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}

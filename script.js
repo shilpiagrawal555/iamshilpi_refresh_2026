@@ -1104,6 +1104,25 @@ new MutationObserver(() => holdRowsAtStart()).observe(document.body, { childList
 window.addEventListener('load', () => holdRowsAtStart());
 holdRowsAtStart();
 
+// Photos and videos: no right-click "Save image/video as", no dragging them
+// out, no download button or picture-in-picture on videos. A deterrent for
+// casual saving only - screenshots and screen recording can't be blocked.
+document.addEventListener('contextmenu', e => {
+    if (e.target.closest('img, video, .photo-zoom-btn')) e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+    if (e.target.closest('img, video')) e.preventDefault();
+});
+function lockVideos(root = document) {
+    root.querySelectorAll('video').forEach(v => {
+        v.setAttribute('controlslist', 'nodownload noplaybackrate noremoteplayback');
+        v.setAttribute('disablepictureinpicture', '');
+        v.disablePictureInPicture = true;
+    });
+}
+new MutationObserver(() => lockVideos()).observe(document.body, { childList: true, subtree: true });
+lockVideos();
+
 // Sticky bars sit right under the fixed header, whose height differs by
 // screen size - keep --header-h in step with it.
 function syncHeaderHeight() {

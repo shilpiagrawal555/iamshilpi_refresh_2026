@@ -411,6 +411,8 @@ const paintingsFolder = "content/paint/media/";
 // photos. Photos are in content/travel/media/. Captions can be added later
 // as caption: "" on a photo.
 const travel = [
+    { place: "Phuket, Thailand", when: "Apr 2026", photos: ["phuket-2", "phuket-3", "phuket-1"] },
+    { place: "Great Ocean Road, Australia", when: "Jan 2026", photos: ["australia-4", "australia-3", "australia-2", "australia-5", "australia-1"] },
     { place: "Hong Kong", when: "Dec 2025", photos: ["hong-kong-1", "hong-kong-2", "hong-kong-3", "hong-kong-4"] },
     { place: "San Francisco", when: "Nov 2025", photos: ["san-francisco-1", "san-francisco-2", "san-francisco-3", "san-francisco-4"] },
     { place: "Gran Canaria, Spain", when: "Nov 2025", photos: ["gran-canaria-1", "gran-canaria-2", "gran-canaria-3", "gran-canaria-4"] },
