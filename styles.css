@@ -6335,3 +6335,163 @@ a.recognition-card:focus-visible .recognition-title,
         scroll-snap-align: start;
     }
 }
+
+/* ==== I travel: "In the air" (Flighty) ==== */
+.flighty-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 14px;
+}
+
+.flighty-head .rw-heading {
+    margin: 0;
+}
+
+.flighty-sub {
+    font-size: 13px;
+    color: #888;
+}
+
+.flighty-top {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.flighty-passport {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.flighty-passport img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(40, 20, 90, 0.25);
+}
+
+.flighty-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.flighty-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+}
+
+.flighty-num {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+}
+
+.flighty-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.flighty-detail {
+    font-size: 12px;
+    color: #888;
+}
+
+.flighty-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.flighty-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    background-color: #f6f3ff;
+    border-radius: 10px;
+}
+
+.flighty-fact-k {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #6b4fd8;
+}
+
+.flighty-fact-v {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.flighty-fact-d {
+    font-size: 13px;
+    color: #777;
+}
+
+.flighty-cards {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+}
+
+.flighty-card {
+    flex: 0 0 auto;
+    width: 200px;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.flighty-card .photo-zoom-btn img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+}
+
+.flighty-card figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+    .flighty-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flighty-passport {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .flighty-facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flighty-card {
+        width: 62%;
+    }
+}

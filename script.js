@@ -1086,7 +1086,7 @@ new MutationObserver(() => contentArea.querySelectorAll('.proud-cards--carousel'
 // Sideways rows (photo strips, carousels) always start at their first picture.
 // While pictures load, a snapping row can re-snap to the 2nd one - so hold it
 // at the start until the visitor scrolls it themselves.
-const SIDE_ROWS = '.keep-exploring-list, .feature-track, .recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
+const SIDE_ROWS = '.flighty-cards, .keep-exploring-list, .feature-track, .recognition-strip, .painting-row, .proud-cards, .proud-gallery, .image-carousel-row';
 function holdRowsAtStart(root = document) {
     root.querySelectorAll(SIDE_ROWS).forEach(row => {
         if (row.dataset.held) return;

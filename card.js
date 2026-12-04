@@ -550,8 +550,66 @@ function bragHTML() {
 
 // I travel page: a white tile per place - heading, when, optional line - and
 // its photos in an even grid (click to enlarge).
+// I travel, top: "In the air" - flights logged on Flighty (since 2025), as a
+// passport card + stats in the site's own style, fun facts, and the detailed
+// Flighty cards in a swipeable row. Past flights only.
+function flightyHTML() {
+    const F = 'content/travel/media/';
+    const stats = [
+        ['✈️', '38', 'flights', '25 international'],
+        ['🌍', '16', 'countries', '7 in Asia, 6 in Europe'],
+        ['📏', '1,11,821 km', 'flown', '2.8× around the Earth'],
+        ['⏱️', '6d 15h', 'in the air', 'about 4h a flight'],
+        ['🛫', '25', 'airports', 'BLR most: 21 times'],
+        ['🏷️', '13', 'airlines', 'IndiGo most: 10 flights']
+    ];
+    const facts = [
+        ['Longest flight', 'Lisbon → San Francisco', '11h 57m'],
+        ['Shortest flight', 'Brussels → Copenhagen', '1h 18m'],
+        ['Most flights on', 'Sundays', '12 of 38']
+    ];
+    const cards = [
+        ['flighty-distance', 'distance, and the shortest and longest flights by distance'],
+        ['flighty-time', 'time in the air'],
+        ['flighty-countries', 'countries and continents'],
+        ['flighty-airports', 'most-visited airports'],
+        ['flighty-airlines', 'airlines I flew most'],
+        ['flighty-weekday', 'flights by day of the week']
+    ];
+    return `
+        <section class="rw-section flighty">
+            <div class="flighty-head">
+                <h2 class="rw-heading">In the air</h2>
+                <span class="flighty-sub">Flights I’ve logged on Flighty since 2025</span>
+            </div>
+            <div class="flighty-top">
+                <button type="button" class="photo-zoom-btn flighty-passport" data-full="${F}flighty-passport.jpg" aria-label="Enlarge my Flighty passport">
+                    <img src="${F}flighty-passport.jpg" alt="My Flighty passport: a world map of my routes, flags of 16 countries, 38 flights, 1,11,821 km" loading="lazy">
+                </button>
+                <div class="flighty-stats">${stats.map(([e, n, l, d]) => `
+                    <div class="flighty-stat">
+                        <span class="flighty-num"><span aria-hidden="true">${e}</span> ${n}</span>
+                        <span class="flighty-label">${l}</span>
+                        <span class="flighty-detail">${d}</span>
+                    </div>`).join('')}
+                </div>
+            </div>
+            <div class="flighty-facts">${facts.map(([k, v, d]) => `
+                <div class="flighty-fact"><span class="flighty-fact-k">${k}</span><span class="flighty-fact-v">${v}</span><span class="flighty-fact-d">${d}</span></div>`).join('')}
+            </div>
+            <div class="flighty-cards" tabindex="0" aria-label="More from my Flighty stats: scroll sideways">${cards.map(([f, cap]) => `
+                <figure class="flighty-card">
+                    <button type="button" class="photo-zoom-btn" data-full="${F}${f}.jpg" aria-label="Enlarge: ${cap}">
+                        <img src="${F}${f}.jpg" alt="Flighty stats: ${cap}" loading="lazy">
+                    </button>
+                    <figcaption>${cap}</figcaption>
+                </figure>`).join('')}
+            </div>
+        </section>`;
+}
+
 function travelHTML() {
-    return `<div class="standup">${travel.map(t => `
+    return `<div class="standup">${flightyHTML()}${travel.map(t => `
         <section class="rw-section travel-place">
             <h2 class="rw-heading travel-heading">${t.place}${t.when ? ` <span class="travel-when">${t.when}</span>` : ''}</h2>
             ${t.line ? `<p class="rw-text">${t.line}</p>` : ''}
