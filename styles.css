@@ -409,16 +409,19 @@ body {
 }
 
 /* Shorter windows (laptop + bookmarks bar, zoom, downloads bar): the photo
-   gets shorter first so all 8 buttons stay on screen; on very short windows
-   it goes, and only then does the column scroll. ~651px = everything in the
-   column except the photo, plus the header. */
+   gets smaller - same 16:9 crop, just less wide, centred in its frame - so all
+   8 buttons stay on screen. Once it would be tiny it goes, and only then does
+   the column scroll. ~651px = everything in the column except the photo. */
 .main-content.content-view .sidebar .profile-image,
 .main-content.content-view .sidebar .sidebar-profile-image {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
     max-height: calc(100vh - 651px);
     max-height: calc(100dvh - 651px);
 }
 
-@media (max-height: 690px) {
+@media (max-height: 740px) {
     .main-content.content-view .sidebar .profile-image-container {
         display: none;
     }
