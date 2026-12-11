@@ -138,17 +138,6 @@ const contentData = {
     build: [
         {
             featured: true,
-            title: "Go paperless with your receipts",
-            company: "FinTech Startup",
-            years: "2023",
-            outcome: "Designed MVP and wireframes for a Dubai based fintech startup consolidating receipts digitally and merchant portal.",
-            slug: "paperless-receipts",
-            featureImage: "content/build/media/receipts-onboarding-flow.png",   // picture in the home "Featured work" card (cleaner than the thumbnail there)
-            file: "content/build/paperless-receipts.html",
-            thumbnail: "content/build/media/receipts-home.jpg"
-        },
-        {
-            featured: true,
             title: "Building for Bharat",
             company: "ShareChat & Moj",
             years: "Mar 2019 – Oct 2021",
@@ -158,14 +147,46 @@ const contentData = {
             thumbnail: "content/build/media/sharechat-team-mural.jpeg"   // the hero image; card picture on the I build stuff page
         },
         {
-            featured: false,
+            featured: true,
             title: "Where should we grow next?",
             company: "EPIC World",
             years: "Feb 2024 – Oct 2025",
             outcome: "Built EPIC Intelligence from scratch: location data that helps businesses decide where to open branches, place relationship managers and price products in India's smaller towns.",
             slug: "epic",
             file: "content/build/epic.html",
-            thumbnail: "content/build/media/epic-intelligence-hero.png"   // the hero image; card picture on the I build stuff page
+            thumbnail: "content/build/media/epic-card.png"   // the hero image without its black background; card picture on home and the I build stuff page
+        },
+        {
+            featured: true,
+            title: "Wall of Appreciation",
+            company: "Side project",
+            years: "2026",
+            outcome: "A home for the gratitude you give and receive, like LinkedIn recommendations but far less formal.",
+            slug: "wall-of-appreciation",
+            file: "content/build/wall-of-appreciation.html",
+            thumbnail: "content/build/media/woa-home.jpg"
+        },
+        {
+            featured: true,
+            title: "Making Intercom feel native on mobile",
+            company: "Intercom",
+            years: "Nov 2021 – Oct 2022",
+            outcome: "Led Surveys, the Messenger redesign and rich push on Intercom's iOS and Android SDKs, used by 25K+ businesses.",
+            slug: "intercom",
+            featureImage: "content/build/media/intercom-messenger.jpeg",   // picture in the home "Featured work" card (the hero's text gets cut off there)
+            file: "content/build/intercom.html",
+            thumbnail: "content/build/media/intercom-surveys-hero.png"   // the hero image; card picture on the I build stuff page
+        },
+        {
+            featured: false,
+            title: "Go paperless with your receipts",
+            company: "FinTech Startup",
+            years: "2023",
+            outcome: "Designed MVP and wireframes for a Dubai based fintech startup consolidating receipts digitally and merchant portal.",
+            slug: "paperless-receipts",
+            featureImage: "content/build/media/receipts-onboarding-flow.png",   // picture in the home "Featured work" card (cleaner than the thumbnail there)
+            file: "content/build/paperless-receipts.html",
+            thumbnail: "content/build/media/receipts-home.jpg"
         },
         {
             featured: false,
@@ -179,6 +200,16 @@ const contentData = {
         },
         {
             featured: false,
+            title: "CraveCheck",
+            company: "Side project",
+            years: "2026",
+            outcome: "A pause before you order food on impulse: open Swiggy and first see a dish you could make at home.",
+            slug: "cravecheck",
+            file: "content/build/cravecheck.html",
+            thumbnail: "content/build/media/cravecheck-card.jpg"   // a still of the barrier screen from the demo video
+        },
+        {
+            featured: false,
             title: "Simple Exam Timer",
             company: "Side project",
             years: "2026",
@@ -186,16 +217,6 @@ const contentData = {
             slug: "simple-exam-timer",
             file: "content/build/simple-exam-timer.html",
             thumbnail: "content/build/media/examtimer-home.png"   // the hero image; card picture on the I build stuff page
-        },
-        {
-            featured: false,
-            title: "Making Intercom feel native on mobile",
-            company: "Intercom",
-            years: "Nov 2021 – Oct 2022",
-            outcome: "Led Surveys, the Messenger redesign and rich push on Intercom's iOS and Android SDKs, used by 25K+ businesses.",
-            slug: "intercom",
-            file: "content/build/intercom.html",
-            thumbnail: "content/build/media/intercom-surveys-hero.png"   // the hero image; card picture on the I build stuff page
         },
         {
             featured: false,
@@ -217,26 +238,6 @@ const contentData = {
             file: "content/build/zinnov.html",
             thumbnail: "content/build/media/zinnov-summary.jpg"   // card picture: the study summary
         },
-        {
-            featured: true,
-            title: "Wall of Appreciation",
-            company: "Side project",
-            years: "2026",
-            outcome: "A home for the gratitude you give and receive, like LinkedIn recommendations but far less formal.",
-            slug: "wall-of-appreciation",
-            file: "content/build/wall-of-appreciation.html",
-            thumbnail: "content/build/media/woa-home.jpg"
-        },
-        {
-            featured: true,
-            title: "CraveCheck",
-            company: "Side project",
-            years: "2026",
-            outcome: "A pause before you order food on impulse: open Swiggy and first see a dish you could make at home.",
-            slug: "cravecheck",
-            file: "content/build/cravecheck.html",
-            thumbnail: "content/build/media/cravecheck-card.jpg"   // a still of the barrier screen from the demo video
-        }
         // TODO (Shilpi): paste the remaining (non-featured) projects here, same fields
         // with featured: false - e.g.
         // { featured: false, title: "", company: "", years: "", outcome: "", thumbnail: "" },
