@@ -179,6 +179,16 @@ const contentData = {
         },
         {
             featured: false,
+            title: "Simple Exam Timer",
+            company: "Side project",
+            years: "2026",
+            outcome: "A free timer for exam practice that shows how long you spend on each question.",
+            slug: "simple-exam-timer",
+            file: "content/build/simple-exam-timer.html",
+            thumbnail: "content/build/media/examtimer-home.png"   // the hero image; card picture on the I build stuff page
+        },
+        {
+            featured: false,
             title: "Making Intercom feel native on mobile",
             company: "Intercom",
             years: "Nov 2021 – Oct 2022",
