@@ -1246,22 +1246,47 @@ function renderFeatureCarousel() {
         <div class="feature-dots">${items.map((_, i) => `<button type="button" class="feature-dot" data-i="${i}" aria-label="Project ${i + 1}"></button>`).join('')}<span class="feature-count" aria-hidden="true">1 / ${items.length}</span></div>`;
     box.hidden = false;
     const track = box.querySelector('.feature-track');
+    // `at` = the slide we're on or moving to, so quick clicks/swipes step one
+    // slide each instead of reading a half-scrolled position
+    let at = 0;
     const update = () => {
-        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        const i = at;
         box.querySelectorAll('.feature-dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
         box.querySelector('.feature-count').textContent = `${i + 1} / ${items.length}`;
         box.querySelector('.feature-prev').disabled = i <= 0;
         box.querySelector('.feature-next').disabled = i >= items.length - 1;
     };
-    const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    const go = i => {
+        at = Math.max(0, Math.min(items.length - 1, i));
+        track.scrollTo({ left: at * track.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        update();
+    };
     box.addEventListener('click', e => {
-        const cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-        if (e.target.closest('.feature-prev')) go(cur - 1);
-        else if (e.target.closest('.feature-next')) go(cur + 1);
+        if (e.target.closest('.feature-prev')) go(at - 1);
+        else if (e.target.closest('.feature-next')) go(at + 1);
         else if (e.target.closest('.feature-dot')) go(+e.target.closest('.feature-dot').dataset.i);
     });
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    window.addEventListener('resize', update);
+    // Trackpad / mouse: the track doesn't free-scroll (CSS); one sideways swipe
+    // = one slide, and the rest of that swipe's momentum is ignored
+    let wheelLock = null;
+    track.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // up/down: let the page scroll
+        e.preventDefault();
+        if (!wheelLock && Math.abs(e.deltaX) > 4) go(at + (e.deltaX > 0 ? 1 : -1));
+        clearTimeout(wheelLock);
+        wheelLock = setTimeout(() => { wheelLock = null; }, 300);
+    }, { passive: false });
+    track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+    });
+    // touch swipes still scroll natively and snap: pick up where they settle
+    let settle = null;
+    track.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => { at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); update(); }, 120);
+    }, { passive: true });
+    window.addEventListener('resize', () => track.scrollTo({ left: at * track.clientWidth }));
     update();
 }
 

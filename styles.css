@@ -5754,6 +5754,14 @@ a.recognition-card:focus-visible .recognition-title,
     scrollbar-width: none;
 }
 
+/* mouse / trackpad: no free sideways scrolling (it stopped between slides);
+   script.js moves one whole slide per swipe, arrow or dot. Touch keeps native swipe + snap */
+@media (hover: hover) and (pointer: fine) {
+    .feature-track {
+        overflow-x: hidden;
+    }
+}
+
 .feature-track::-webkit-scrollbar {
     display: none;
 }
