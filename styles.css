@@ -408,6 +408,22 @@ body {
     aspect-ratio: 16 / 9;
 }
 
+/* Shorter windows (laptop + bookmarks bar, zoom, downloads bar): the photo
+   gets shorter first so all 8 buttons stay on screen; on very short windows
+   it goes, and only then does the column scroll. ~651px = everything in the
+   column except the photo, plus the header. */
+.main-content.content-view .sidebar .profile-image,
+.main-content.content-view .sidebar .sidebar-profile-image {
+    max-height: calc(100vh - 651px);
+    max-height: calc(100dvh - 651px);
+}
+
+@media (max-height: 690px) {
+    .main-content.content-view .sidebar .profile-image-container {
+        display: none;
+    }
+}
+
 .main-content.content-view .category-header-sidebar {
     padding: 2px 0 12px;
     margin-bottom: 4px;
