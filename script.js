@@ -1256,10 +1256,24 @@ function renderFeatureCarousel() {
         box.querySelector('.feature-prev').disabled = i <= 0;
         box.querySelector('.feature-next').disabled = i >= items.length - 1;
     };
+    // Slide by animating scrollLeft ourselves: the browser's smooth scroll
+    // stalled part-way against scroll-snap and left the card stuck
+    let anim = 0;
     const go = i => {
         at = Math.max(0, Math.min(items.length - 1, i));
-        track.scrollTo({ left: at * track.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         update();
+        cancelAnimationFrame(anim);
+        const from = track.scrollLeft, to = at * track.clientWidth;
+        if (prefersReducedMotion || from === to) { track.scrollLeft = to; anim = 0; return; }
+        const start = performance.now(), ms = 320;
+        track.classList.add('is-sliding');   // snap off while we move it
+        const step = now => {
+            const p = Math.min(1, (now - start) / ms);
+            track.scrollLeft = from + (to - from) * (1 - Math.pow(1 - p, 3));
+            if (p < 1) anim = requestAnimationFrame(step);
+            else { anim = 0; track.classList.remove('is-sliding'); }
+        };
+        anim = requestAnimationFrame(step);
     };
     box.addEventListener('click', e => {
         if (e.target.closest('.feature-prev')) go(at - 1);
@@ -1284,9 +1298,10 @@ function renderFeatureCarousel() {
     let settle = null;
     track.addEventListener('scroll', () => {
         clearTimeout(settle);
-        settle = setTimeout(() => { at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); update(); }, 120);
+        if (anim) return;   // our own slide animation, not a finger swipe
+        settle = setTimeout(() => { if (anim) return; at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); update(); }, 150);
     }, { passive: true });
-    window.addEventListener('resize', () => track.scrollTo({ left: at * track.clientWidth }));
+    window.addEventListener('resize', () => { cancelAnimationFrame(anim); anim = 0; track.classList.remove('is-sliding'); track.scrollLeft = at * track.clientWidth; });
     update();
 }
 

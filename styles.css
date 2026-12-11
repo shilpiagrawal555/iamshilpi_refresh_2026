@@ -5759,7 +5759,12 @@ a.recognition-card:focus-visible .recognition-title,
 @media (hover: hover) and (pointer: fine) {
     .feature-track {
         overflow-x: hidden;
+        scroll-snap-type: none;
     }
+}
+
+.feature-track.is-sliding {
+    scroll-snap-type: none;
 }
 
 .feature-track::-webkit-scrollbar {
