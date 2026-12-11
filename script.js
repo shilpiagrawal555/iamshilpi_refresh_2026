@@ -1253,31 +1253,48 @@ function renderFeatureCarousel() {
         const i = at;
         box.querySelectorAll('.feature-dot').forEach((d, k) => d.classList.toggle('is-on', k === i));
         box.querySelector('.feature-count').textContent = `${i + 1} / ${items.length}`;
-        box.querySelector('.feature-prev').disabled = i <= 0;
-        box.querySelector('.feature-next').disabled = i >= items.length - 1;
+        // it loops, so ‹ › are always on (unless there's only one project)
+        box.querySelector('.feature-prev').disabled = items.length < 2;
+        box.querySelector('.feature-next').disabled = items.length < 2;
     };
     // Slide by animating scrollLeft ourselves: the browser's smooth scroll
     // stalled part-way against scroll-snap and left the card stuck
-    let anim = 0;
+    let anim = 0, fade = 0;
     const go = i => {
         at = Math.max(0, Math.min(items.length - 1, i));
         update();
         cancelAnimationFrame(anim);
+        clearTimeout(fade);
+        track.classList.remove('is-fading');
         const from = track.scrollLeft, to = at * track.clientWidth;
         if (prefersReducedMotion || from === to) { track.scrollLeft = to; anim = 0; return; }
         const start = performance.now(), ms = 320;
         track.classList.add('is-sliding');   // snap off while we move it
-        const step = now => {
+        const frame = now => {
             const p = Math.min(1, (now - start) / ms);
             track.scrollLeft = from + (to - from) * (1 - Math.pow(1 - p, 3));
-            if (p < 1) anim = requestAnimationFrame(step);
+            if (p < 1) anim = requestAnimationFrame(frame);
             else { anim = 0; track.classList.remove('is-sliding'); }
         };
-        anim = requestAnimationFrame(step);
+        anim = requestAnimationFrame(frame);
+    };
+    // ‹ › and sideways swipes loop: past the last card is the first again.
+    // That jump is a quick fade, not a slide back past every card.
+    const step = dir => {
+        const n = items.length, next = (at + dir + n) % n;
+        if (next === at + dir || prefersReducedMotion) { go(next); return; }
+        cancelAnimationFrame(anim); anim = 0;
+        at = next; update();
+        track.classList.add('is-fading');
+        clearTimeout(fade);
+        fade = setTimeout(() => {
+            track.scrollLeft = at * track.clientWidth;
+            track.classList.remove('is-fading');
+        }, 160);
     };
     box.addEventListener('click', e => {
-        if (e.target.closest('.feature-prev')) go(at - 1);
-        else if (e.target.closest('.feature-next')) go(at + 1);
+        if (e.target.closest('.feature-prev')) step(-1);
+        else if (e.target.closest('.feature-next')) step(1);
         else if (e.target.closest('.feature-dot')) go(+e.target.closest('.feature-dot').dataset.i);
     });
     // Trackpad / mouse: the track doesn't free-scroll (CSS); one sideways swipe
@@ -1286,13 +1303,13 @@ function renderFeatureCarousel() {
     track.addEventListener('wheel', e => {
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // up/down: let the page scroll
         e.preventDefault();
-        if (!wheelLock && Math.abs(e.deltaX) > 4) go(at + (e.deltaX > 0 ? 1 : -1));
+        if (!wheelLock && Math.abs(e.deltaX) > 4) step(e.deltaX > 0 ? 1 : -1);
         clearTimeout(wheelLock);
         wheelLock = setTimeout(() => { wheelLock = null; }, 300);
     }, { passive: false });
     track.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
     // touch swipes still scroll natively and snap: pick up where they settle
     let settle = null;

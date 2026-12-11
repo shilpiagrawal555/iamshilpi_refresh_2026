@@ -5767,6 +5767,15 @@ a.recognition-card:focus-visible .recognition-title,
     scroll-snap-type: none;
 }
 
+/* looping from the last card to the first (or back): fade out, jump, fade in */
+.feature-track {
+    transition: opacity 0.16s ease;
+}
+
+.feature-track.is-fading {
+    opacity: 0;
+}
+
 .feature-track::-webkit-scrollbar {
     display: none;
 }
