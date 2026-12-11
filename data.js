@@ -173,9 +173,8 @@ const contentData = {
             years: "Nov 2021 – Oct 2022",
             outcome: "Led Surveys, the Messenger redesign and rich push on Intercom's iOS and Android SDKs, used by 25K+ businesses.",
             slug: "intercom",
-            featureImage: "content/build/media/intercom-surveys-1-poster.jpg",   // picture in the home "Featured work" card: a survey on a phone (the hero's text gets cut off there)
             file: "content/build/intercom.html",
-            thumbnail: "content/build/media/intercom-surveys-hero.png"   // the hero image; card picture on the I build stuff page
+            thumbnail: "content/build/media/intercom-survey-card.jpg"   // a survey on a phone, from the Surveys demo; card picture on home and the I build stuff page
         },
         {
             featured: false,
