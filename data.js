@@ -148,18 +148,18 @@ const contentData = {
         },
         {
             featured: true,
-            title: "Where should we grow next?",
-            company: "EPIC World",
-            years: "Feb 2024 – Oct 2025",
-            outcome: "Built EPIC Intelligence from scratch: location data that helps businesses decide where to open branches, place relationship managers and price products in India's smaller towns.",
-            slug: "epic",
-            file: "content/build/epic.html",
-            thumbnail: "content/build/media/epic-card.png"   // the hero image without its black background; card picture on home and the I build stuff page
+            title: "Bringing Intercom Surveys to mobile",
+            company: "Intercom",
+            years: "Nov 2021 – Oct 2022",
+            outcome: "Led Surveys, the Messenger redesign and rich push on Intercom's iOS and Android SDKs, used by 25K+ businesses.",
+            slug: "intercom",
+            file: "content/build/intercom.html",
+            thumbnail: "content/build/media/intercom-survey-card.jpg"   // a survey on a phone, from the Surveys demo; card picture on home and the I build stuff page
         },
         {
             featured: true,
             title: "Wall of Appreciation",
-            company: "Side project",
+            company: "Independent project",
             years: "2026",
             outcome: "A home for the gratitude you give and receive, like LinkedIn recommendations but far less formal.",
             slug: "wall-of-appreciation",
@@ -168,13 +168,13 @@ const contentData = {
         },
         {
             featured: true,
-            title: "Bringing Intercom Surveys to mobile",
-            company: "Intercom",
-            years: "Nov 2021 – Oct 2022",
-            outcome: "Led Surveys, the Messenger redesign and rich push on Intercom's iOS and Android SDKs, used by 25K+ businesses.",
-            slug: "intercom",
-            file: "content/build/intercom.html",
-            thumbnail: "content/build/media/intercom-survey-card.jpg"   // a survey on a phone, from the Surveys demo; card picture on home and the I build stuff page
+            title: "Where should we grow next?",
+            company: "EPIC World",
+            years: "Feb 2024 – Oct 2025",
+            outcome: "Built EPIC Intelligence from scratch: location data that helps businesses decide where to open branches, place relationship managers and price products in India's smaller towns.",
+            slug: "epic",
+            file: "content/build/epic.html",
+            thumbnail: "content/build/media/epic-card.png"   // the hero image without its black background; card picture on home and the I build stuff page
         },
         {
             featured: false,
@@ -190,7 +190,7 @@ const contentData = {
         {
             featured: false,
             title: "ArguMend",
-            company: "Side project",
+            company: "Independent project",
             years: "2026",
             outcome: "Helps couples work through fights with relationship research, not an AI that takes sides.",
             slug: "argumend",
@@ -200,7 +200,7 @@ const contentData = {
         {
             featured: false,
             title: "CraveCheck",
-            company: "Side project",
+            company: "Independent project",
             years: "2026",
             outcome: "A pause before you order food on impulse: open Swiggy and first see a dish you could make at home.",
             slug: "cravecheck",
@@ -210,7 +210,7 @@ const contentData = {
         {
             featured: false,
             title: "Simple Exam Timer",
-            company: "Side project",
+            company: "Independent project",
             years: "2026",
             outcome: "A free timer for exam practice that shows how long you spend on each question.",
             slug: "simple-exam-timer",
