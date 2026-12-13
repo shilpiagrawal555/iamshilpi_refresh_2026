@@ -14,7 +14,7 @@
 <p>A lot of the data they needed existed, but it was scattered: government surveys, census data, state websites. Some was from 2019, some from 2021; some covered 680 districts, some 740; for some states, there was nothing.</p>
 
 <h2>The prototype</h2>
-<p><strong>What we did:</strong> I designed the algorithm to pull points of interest (schools, clinics, hospitals, pharmacies, grocery shops) from the Google Maps Places API and sort them into categories that mattered to our users. We combined them with the government data.</p>
+<p><strong>What we did:</strong> I designed the algorithm to pull points of interest (schools, clinics, hospitals, pharmacies, grocery shops) from the Google Maps Places API and sort them into categories that mattered to our users. Google Maps returns at most 60 results per search. Searching for hospitals in Kheda district, Gujarat gave 58, though one of its 11 sub-districts alone had 47. So I searched every sub-category in every village, kept only places inside the district boundary, removed duplicates and classified the rest. For healthcare in Kheda, that found 1,500+ operating facilities. This became the base of our data engine: 2.5M+ points of interest. We combined them with the government data.</p>
 <p><strong>A small trick:</strong> the Places API has no date for when a place opened, so I used each place's first Google review as a stand-in, which worked for about a third of places. That became growth charts: where pharmacies grew fast but clinics didn't, there might be unmet demand for a clinic.</p>
 <p><strong>Prototype first:</strong> before building anything into the product, I built a map-based dashboard in Looker on BigQuery, comparing population with hospitals, clinics, pharmacies and insurance, from districts down to PIN codes and villages. We shared it with beta users, and their feedback shaped the MVP.</p>
 <figure class="image-group image-group--full">
@@ -75,6 +75,14 @@
 
 <h3>Wireframes before code</h3>
 <p>I introduced wireframing and prototyping on Balsamiq. We later bought a licence, and our designer adopted it too. I also did a lot of wireframing on Excalidraw. I mapped user journeys with all their branches before we designed anything.</p>
+
+<h2>How I worked</h2>
+<ul>
+    <li>I wrote my own SQL pipelines in BigQuery for data processing and customer deep dives.</li>
+    <li>I generated synthetic data in SQL so we could build and demo features without exposing customer data.</li>
+    <li>I automated small workflows: daily stand-up notes to Slack (Apps Script) and Linear issue creation (Zapier).</li>
+    <li>When I left, I wrote a series of letters and recorded walkthrough videos for the next PM.</li>
+</ul>
 
 <h2>Photos</h2>
 <div class="photo-gallery">
